@@ -1,4 +1,52 @@
-/* Tisk dne na jednu A4 – doladěno v etapě „tisk“. */
+/* Tisk / PDF – stránka dne se musí vejít na jednu A4 (ověřuje scripts/check-print.ts). */
+@page { size: A4 portrait; margin: 7mm; }
 @media print {
-  .site-header, .no-print, .skip { display: none !important; }
+  :root, :root[data-theme='dark'] {
+    color-scheme: light;
+    --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --text: #000; --muted: #444; --border: #999;
+    --accent: #7a1426; --new: #7a1426; --new-bg: #f6dcd9; --ok: #1f5c34; --warn-bg: #fff3d0; --warn: #5a3e00;
+    --ezic: #5a1f6a; --ezic-bg: #f1e4f5; --deny-bg: #f6d6d6; --deny: #6d0d0d; --search-bg: #fbe9cc; --search: #5a3400;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 7.2pt; line-height: 1.25; background: #fff; }
+  .site-header, .no-print, .skip, .site-footer p + p, .ezic-meter .btn { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .site-footer { padding: 1mm 0 0; border: 0; font-size: 6pt; text-align: left; }
+  .site-footer p { margin: 0; }
+  h1 { font-size: 12pt; }
+  h2 { font-size: 7.5pt; margin-bottom: 0.8mm; }
+  h3 { font-size: 7pt; margin: 0.8mm 0 0.4mm; }
+  .icon { width: 9px; height: 9px; }
+  .day-head { position: static; padding: 0; margin-bottom: 1.2mm; }
+  .page-head { margin-bottom: 1.2mm; }
+  .day-cols { columns: 3; column-gap: 2mm; }
+  .day-cols > .panel { margin-bottom: 1.5mm; }
+  .panel { padding: 1.2mm 1.6mm; border-radius: 2px; }
+  .list-plain li { padding: 0; }
+  table { font-size: 6.6pt; }
+  th, td { padding: 0.2mm 0.8mm; }
+  .badge { font-size: 5.5pt; padding: 0 0.6mm; }
+  .tag { font-size: 5.8pt; padding: 0 0.6mm; }
+  .q { font-size: 5pt; }
+  .check { padding: 0; gap: 1mm; }
+  .check input { width: 8px; height: 8px; }
+  .ezic-meter .count { font-size: 8pt; }
+  .ezic-meter .dots span { width: 6px; height: 6px; border-width: 1px; }
+  .ezic-msg { font-size: 6.4pt; }
+  .seals { grid-template-columns: repeat(4, 1fr); gap: 1mm; }
+  .seals li { font-size: 5.8pt; gap: 0; }
+  .seals .seal { width: 22px; height: 22px; }
+  .geo { gap: 0; font-size: 6.4pt; }
+  .geo .country { grid-template-columns: 19mm 1fr; padding: 0 0.8mm; }
+  .districts { font-size: 6.2pt; margin-top: 0.5mm; gap: 0.6mm; }
+  .districts li { padding: 0 0.8mm; }
+  .warn-list li { padding: 0 1mm; margin-bottom: 0.4mm; }
+  .docs-h { margin: 0 0 1mm; }
+  .docs-grid { grid-template-columns: repeat(5, 1fr); gap: 1.5mm; margin: 0; }
+  .doc-card { padding: 1mm; break-inside: avoid; }
+  .doc-title { font-size: 6.8pt; margin-bottom: 0.5mm; }
+  .doc-svg { margin-bottom: 0.5mm; }
+  .checks { font-size: 6pt; padding-left: 3mm; }
+  a { color: inherit; text-decoration: none; }
+  .ending, .panel, .doc-card { break-inside: avoid; }
 }

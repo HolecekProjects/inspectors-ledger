@@ -1,0 +1,10 @@
+{
+  "_info": "Mapování klíčů cs.json (names.<skupina>.<id>) na klíče z herního loc souboru. Hodnotu doplň podle skutečných klíčů ve složce loc; prázdné se přeskočí.",
+  "docs": { "passport": "", "entryTicket": "", "entryPermit": "", "idCard": "", "workPass": "", "diplomaticAuth": "", "idSupplement": "", "grantOfAsylum": "", "vaccination": "", "accessPermit": "" },
+  "fields": {},
+  "rules": {},
+  "cities": {},
+  "countries": {},
+  "districts": {},
+  "seals": {}
+}

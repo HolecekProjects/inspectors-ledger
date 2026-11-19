@@ -3,3 +3,5 @@ dist/
 .astro/
 loc/
 *.pdf
+src/i18n/cs.backup.json
+dist-print/
