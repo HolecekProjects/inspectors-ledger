@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Seal from '../components/Seal.astro';
+import DocCard from '../components/DocCard.astro';
+import Check from '../components/Check.astro';
+import EzicCounter from '../components/EzicCounter.astro';
+import { data, dateShort } from '../data/model';
+import type { Doc } from '../data/model';
+import { t, n as nm } from '../i18n';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const q = t('ui.unverified');
+---
+<Base title={t('ui.reference.heading')} current="reference">
+  <div class="page-head"><h1>{t('ui.reference.heading')}</h1></div>
+  <div class="ref-grid">
+    <section class="panel" aria-labelledby="r-c">
+      <h2 id="r-c"><Icon name="city" />{t('ui.reference.countries')}</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">{t('ui.reference.country')}</th><th scope="col">{t('ui.reference.cities')}</th></tr></thead>
+        <tbody>{data.countries.map((c) => <tr><th scope="row">{nm('countries', c.id)}</th><td>{c.cities.map((x) => nm('cities', x)).join(', ')}</td></tr>)}</tbody>
+      </table></div>
+      <h3 style="margin-top:.6rem">{t('ui.reference.districts')}</h3>
+      <ul class="districts">{data.districts.map((x) => <li>{nm('districts', x)}</li>)}</ul>
+    </section>
+
+    <section class="panel" aria-labelledby="r-s">
+      <h2 id="r-s"><Icon name="seal" />{t('ui.reference.seals')}</h2>
+      <ul class="seals">
+        {data.seals.map((s) => (
+          <li class={s.id === 'forgery' ? 'forgery' : ''}><Seal id={s.id} size={56} label={nm('seals', s.id)} /><strong>{nm('seals', s.id)}</strong><span class="muted">{nm('sealHints', s.id)}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="panel wide" aria-labelledby="r-r">
+      <h2 id="r-r"><Icon name="rule" />{t('ui.reference.rules')}</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">{t('ui.reference.rule')}</th><th scope="col">{t('ui.reference.from')}</th><th scope="col">{t('ui.reference.to')}</th></tr></thead>
+        <tbody>
+          {data.rules.map((r) => (
+            <tr>
+              <td>{nm('rules', r.id)}{r.overit && <span class="q" title={q}>?</span>}</td>
+              <td><a href={`${base}/den/${r.from}/`}>{r.from}</a></td>
+              <td>{r.to ? <a href={`${base}/den/${r.to}/`}>{r.to}</a> : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="panel ezic-box" aria-labelledby="r-e">
+      <h2 id="r-e"><Icon name="ezic" />{t('ui.reference.ezic')}</h2>
+      {data.ezic.map((e) => (
+        <Check id={e.id} ezic={e.counts}><a href={`${base}/den/${e.day}/`}>{t('ui.reference.day')} {e.day}</a> ({dateShort(e.day)}): {e.task}{e.overit && <span class="q" title={q}>?</span>}</Check>
+      ))}
+      <EzicCounter />
+    </section>
+
+    <section class="panel" aria-labelledby="r-t">
+      <h2 id="r-t"><Icon name="token" />{t('ui.reference.tokens')}</h2>
+      {data.tokens.map((x) => (
+        <Check id={x.id}><a href={`${base}/den/${x.day}/`}>{t('ui.reference.day')} {x.day}</a>: <strong>{x.name}</strong> – {x.how}{x.overit && <span class="q" title={q}>?</span>}</Check>
+      ))}
+    </section>
+
+    <section class="wide" aria-labelledby="r-d">
+      <h2 id="r-d" class="docs-h"><Icon name="doc" />{t('ui.reference.docs')}</h2>
+      <div class="docs-grid">
+        {(data.documents as Doc[]).map((d) => <DocCard doc={d} />)}
+      </div>
+    </section>
+  </div>
+</Base>

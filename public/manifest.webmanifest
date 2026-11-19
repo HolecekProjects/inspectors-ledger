@@ -1,0 +1,11 @@
+{
+  "name": "Papers, Please – cheat sheet po dnech",
+  "short_name": "PP cheat sheet",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171412",
+  "theme_color": "#3a2f2a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

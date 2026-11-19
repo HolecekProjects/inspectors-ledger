@@ -1,5 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
-export const prerender = true;
+import Icon from '../components/Icon.astro';
+import { days, dayInfo, dateShort, character } from '../data/model';
+import { t, n as nm } from '../i18n';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const flagIcons = { rule: 'rule', doc: 'doc', ezic: 'ezic', token: 'token', wanted: 'wanted' } as const;
+const tiles = days.map((d) => {
+  const i = dayInfo(d);
+  const newRules = i.rules.filter((r) => r.status === 'new' || r.status === 'todayOnly').map((r) => nm('rules', r.id));
+  const newDocs = i.docs.filter((x) => x.status === 'new' || x.status === 'todayOnly').map((x) => nm('docs', x.id));
+  const text = [
+    ...i.rules.map((r) => nm('rules', r.id)), ...i.docs.map((x) => nm('docs', x.id)),
+    ...i.day.events, ...i.day.characters.map((c) => character(c.id)?.name ?? ''),
+    ...i.ezic.map((e) => e.task), ...i.tokens.map((x) => x.name), i.date,
+  ].join(' ').toLowerCase();
+  const summary = [...newDocs, ...newRules][0] ?? i.day.events[0] ?? '';
+  return { d, i, text, summary, flags: (Object.keys(i.flags) as (keyof typeof flagIcons)[]).filter((k) => i.flags[k]) };
+});
 ---
-<Base><p>…</p></Base>
+<Base current="home">
+  <div class="page-head">
+    <h1>{t('ui.home.heading')}</h1>
+    <p class="muted">{t('ui.home.intro')}</p>
+  </div>
+  <div class="controls" role="search">
+    <label class="sr" for="q">{t('ui.home.search')}</label>
+    <input id="q" type="search" placeholder={t('ui.home.search')} autocomplete="off" />
+    <div class="chips" role="group" aria-label={t('ui.home.filters')}>
+      <button type="button" class="btn" aria-pressed="false" data-filter="ezic"><Icon name="ezic" />{t('ui.home.fEzic')}</button>
+      <button type="button" class="btn" aria-pressed="false" data-filter="token"><Icon name="token" />{t('ui.home.fToken')}</button>
+      <button type="button" class="btn" aria-pressed="false" data-filter="rule"><Icon name="rule" />{t('ui.home.fRule')}</button>
+    </div>
+  </div>
+  <ul class="legend" aria-label={t('ui.home.legend')}>
+    {Object.entries(flagIcons).map(([k, ic]) => (
+      <li><span class={`flag flag-${k}`}><Icon name={ic} /></span>{t(`ui.flags.${k}`)}</li>
+    ))}
+  </ul>
+  <p class="muted" id="count" aria-live="polite"></p>
+  <ul class="day-grid" id="days">
+    {tiles.map(({ d, i, text, summary, flags }) => (
+      <li class="day-tile" data-flags={flags.join(' ')} data-text={text}>
+        <a href={`${base}/den/${d}/`}>
+          <span class="num">{t('ui.day.title', { n: d })}</span>
+          <span class="date">{dateShort(d)} {i.date.split(' ').pop()}</span>
+          <span class="summary">{summary}</span>
+          <span class="flags">
+            {flags.map((k) => (
+              <span class={`flag flag-${k}`} title={t(`ui.flags.${k}`)}><Icon name={flagIcons[k]} label={t(`ui.flags.${k}`)} size={16} /></span>
+            ))}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="muted" id="empty" hidden>{t('ui.home.noResults')}</p>
+  <script>
+    import '../scripts/filter';
+  </script>
+</Base>
