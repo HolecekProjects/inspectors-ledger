@@ -60,7 +60,7 @@ const q = t('ui.unverified');
     <section class="panel" aria-labelledby="r-t">
       <h2 id="r-t"><Icon name="token" />{t('ui.reference.tokens')}</h2>
       {data.tokens.map((x) => (
-        <Check id={x.id}><a href={`${base}/den/${x.day}/`}>{t('ui.reference.day')} {x.day}</a>: <strong>{x.name}</strong> – {x.how}{x.overit && <span class="q" title={q}>?</span>}</Check>
+        <Check id={x.id}>{x.day ? <a href={`${base}/den/${x.day}/`}>{t('ui.reference.day')} {x.day}</a> : '—'}: <strong>{x.name}</strong> – {x.how}{x.overit && <span class="q" title={q}>?</span>}</Check>
       ))}
     </section>
 

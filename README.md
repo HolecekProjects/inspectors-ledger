@@ -87,7 +87,8 @@ parser bere `KEY=text`, `KEY: text`, TSV, CSV i JSON; po dodání složky může
 
 ## Achievementy ze Steamu
 
-Zkopíruj seznam ze stránky achievementů hry na Steamu do textového souboru (procento / název / popis po řádcích,
+Hra má 13 achievementů (7 tokenů + 6 příběhových); aktuální data jsou shrnuta z externích průvodců (zdroje jsou na stránce `/achievementy`).
+Kolechia a United Federation token nemají zatím postup. Oficiální popisy můžeš doplnit: zkopíruj seznam ze stránky achievementů hry na Steamu do textového souboru (procento / název / popis po řádcích,
 nebo CSV `Název;Popis`) a spusť `npm run import-achievements -- seznam.txt --dry`. Párování na připravené návody
 nastav v `scripts/achievements-map.json` (`{"Oficiální název": "ach-elisa"}`); nespárované se přidají jako nové položky.
 

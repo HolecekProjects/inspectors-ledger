@@ -72,6 +72,10 @@ const dayRange = (ds: number[]) => (ds.length > 6 ? `${ds[0]}–${ds[ds.length -
       </li>
     ))}
   </ul>
+  <section class="panel" style="margin-top:var(--gap)" aria-labelledby="a-s">
+    <h2 id="a-s"><Icon name="search" />{t('ui.ach.sources')}</h2>
+    <ul>{data.achievementsMeta.sources.map((x) => <li><a href={x.url} rel="noopener noreferrer">{x.label}</a></li>)}</ul>
+  </section>
   <script>
     const cbtn = [...document.querySelectorAll<HTMLButtonElement>('[data-acat]')];
     const open = document.querySelector<HTMLButtonElement>('[data-aopen]')!;

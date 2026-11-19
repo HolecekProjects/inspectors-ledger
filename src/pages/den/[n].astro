@@ -24,7 +24,7 @@ const badge = (s: string | null) =>
   s === 'todayOnly' ? { cls: 'today', text: t('ui.day.todayOnly') } :
   s === 'lastDay' ? { cls: 'last', text: t('ui.day.lastDay') } : null;
 const banFor = (kind: string, target: string) => info.bans.find((b) => b.kind === kind && b.target === target);
-const dayAch = (info.achievements as Achievement[]).filter((a) => a.days.length <= 8);
+const dayAch = (info.achievements as Achievement[]).filter((a) => a.days.length <= 8 && a.cat !== 'tokens');
 const day = info.day as typeof info.day & { overit?: boolean; wanted?: number };
 ---
 <Base title={t('ui.day.title', { n: d })} current="day" description={`${t('ui.day.title', { n: d })} – ${info.date}`}>
