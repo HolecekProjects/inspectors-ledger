@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import '../styles/print.css';
+import Icon from '../components/Icon.astro';
+import { t } from '../i18n';
+interface Props { title?: string; description?: string; current?: 'home' | 'endings' | 'reference' | 'day' }
+const { title, description = t('ui.siteDescription'), current } = Astro.props;
+const fullTitle = title ? `${title} · ${t('ui.siteShort')}` : t('ui.siteTitle');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [
+  { href: `${base}/`, key: 'home', label: t('ui.nav.home') },
+  { href: `${base}/endingy/`, key: 'endings', label: t('ui.nav.endings') },
+  { href: `${base}/reference/`, key: 'reference', label: t('ui.nav.reference') },
+];
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#3a2f2a" />
+    <link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    <script is:inline>
+      try { var th = localStorage.getItem('pp-theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('ui.skip')}</a>
+    <header class="site-header">
+      <a class="brand" href={`${base}/`}>{t('ui.siteShort')}</a>
+      <nav aria-label={t('ui.nav.main')}>
+        <ul>
+          {links.map((l) => (
+            <li><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label={t('ui.theme.toggle')} title={t('ui.theme.toggle')}>
+        <span class="theme-dark"><Icon name="moon" /></span><span class="theme-light"><Icon name="sun" /></span>
+      </button>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p><strong>{t('ui.disclaimer')}</strong></p>
+      <p>{t('ui.dataNote')} {t('ui.offline')}</p>
+    </footer>
+    <script is:inline define:vars={{ base }}>
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var r = document.documentElement;
+        var dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        r.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('pp-theme', r.dataset.theme); } catch (e) {}
+      });
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        addEventListener('load', function () { navigator.serviceWorker.register(base + '/sw.js').catch(function () {}); });
+      }
+    </script>
+  </body>
+</html>

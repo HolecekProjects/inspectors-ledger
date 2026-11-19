@@ -1,0 +1,212 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import DocCard from '../../components/DocCard.astro';
+import Seal from '../../components/Seal.astro';
+import Check from '../../components/Check.astro';
+import EzicCounter from '../../components/EzicCounter.astro';
+import { data, dayInfo, days, character, DAY_COUNT } from '../../data/model';
+import { t, n as nm } from '../../i18n';
+
+export function getStaticPaths() {
+  return days.map((d) => ({ params: { n: String(d) } }));
+}
+
+const d = Number(Astro.params.n);
+const info = dayInfo(d);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cur = data.economy.currency;
+const prev = d > 1 ? `${base}/den/${d - 1}/` : null;
+const next = d < DAY_COUNT ? `${base}/den/${d + 1}/` : null;
+const badge = (s: string | null) =>
+  s === 'new' ? { cls: '', text: t('ui.day.new') } :
+  s === 'todayOnly' ? { cls: 'today', text: t('ui.day.todayOnly') } :
+  s === 'lastDay' ? { cls: 'last', text: t('ui.day.lastDay') } : null;
+const banFor = (kind: string, target: string) => info.bans.find((b) => b.kind === kind && b.target === target);
+const day = info.day as typeof info.day & { overit?: boolean; wanted?: number };
+---
+<Base title={t('ui.day.title', { n: d })} current="day" description={`${t('ui.day.title', { n: d })} – ${info.date}`}>
+  <div class="page-head day-head">
+    <h1>{t('ui.day.title', { n: d })} <span class="date">· {info.date}</span>{day.overit && <span class="q" title={t('ui.unverified')}>?</span>}</h1>
+    <span class="spacer"></span>
+    <nav class="chips no-print" aria-label={`${t('ui.day.prev')} / ${t('ui.day.next')}`}>
+      <a class="btn" href={prev ?? '#'} rel="prev" aria-disabled={prev ? undefined : 'true'} data-nav-prev={prev ?? undefined}>
+        <Icon name="prev" /><span>{t('ui.day.prev')}</span>
+      </a>
+      <a class="btn" href={next ?? '#'} rel="next" aria-disabled={next ? undefined : 'true'} data-nav-next={next ?? undefined}>
+        <span>{t('ui.day.next')}</span><Icon name="next" />
+      </a>
+      <button type="button" class="btn" data-print><Icon name="print" /><span>{t('ui.day.print')}</span></button>
+    </nav>
+    <p class="sr">{t('ui.day.keys')}</p>
+  </div>
+
+  <div class="day-cols">
+    <section class="panel" aria-labelledby="h-rules">
+      <h2 id="h-rules"><Icon name="rule" />{t('ui.day.rules')}</h2>
+      <ul class="list-plain">
+        {info.rules.map((r) => {
+          const b = badge(r.status);
+          return (
+            <li class={r.status === 'new' || r.status === 'todayOnly' ? 'rule-new' : ''}>
+              <span>{nm('rules', r.id)}{b && <span class={`badge ${b.cls}`}>{b.text}</span>}{r.overit && <span class="q" title={t('ui.unverified')}>?</span>}</span>
+            </li>
+          );
+        })}
+      </ul>
+      {info.rulesEnded.length > 0 && (
+        <>
+          <h3 class="muted">{t('ui.day.rulesEnded')}</h3>
+          <ul class="list-plain">
+            {info.rulesEnded.map((r) => <li class="rule-ended">{nm('rules', r.id)}</li>)}
+          </ul>
+        </>
+      )}
+    </section>
+
+    <section class="panel" aria-labelledby="h-who">
+      <h2 id="h-who"><Icon name="person" />{t('ui.day.who')}</h2>
+      <div class="table-wrap">
+        <table class="who">
+          <thead>
+            <tr><th scope="col">{t('ui.day.doc')}</th>{data.entrants.map((w) => <th scope="col" title={nm('entrants', w)}><span aria-hidden="true">{nm('entrants', w).slice(0, 4)}.</span><span class="sr">{nm('entrants', w)}</span></th>)}</tr>
+          </thead>
+          <tbody>
+            {info.reqDocs.map((x, i) => (
+              <tr>
+                <th scope="row">{nm('docs', x.id)}</th>
+                {info.matrix.map((row) => <td>{row.docs[i] ? <span class="yes" aria-label="ano">✓</span> : <span class="muted" aria-label="ne">–</span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {day.warnings.length > 0 && (
+      <section class="panel" aria-labelledby="h-warn">
+        <h2 id="h-warn"><Icon name="warning" />{t('ui.day.warnings')}</h2>
+        <ul class="warn-list">{day.warnings.map((w) => <li>{w}</li>)}</ul>
+      </section>
+    )}
+
+    <section class="panel" aria-labelledby="h-events">
+      <h2 id="h-events"><Icon name="event" />{t('ui.day.events')}</h2>
+      {day.events.length ? <ul>{day.events.map((e) => <li>{e}</li>)}</ul> : <p class="muted">{t('ui.day.nothing')}</p>}
+      {day.characters.length > 0 && (
+        <>
+          <h3>{t('ui.day.characters')}</h3>
+          <ul class="list-plain">
+            {day.characters.map((c) => {
+              const ch = character(c.id);
+              return <li><Icon name="person" /><span><strong>{ch?.name ?? c.id}</strong>{ch?.from && <span class="muted"> ({nm('countries', ch.from)})</span>} – {c.note}{c.overit && <span class="q" title={t('ui.unverified')}>?</span>}</span></li>;
+            })}
+          </ul>
+        </>
+      )}
+      {info.wanted > 0 && (
+        <p><span class="tag deny"><Icon name="wanted" /> {t('ui.day.wanted')}</span> {t('ui.day.wantedText', { count: info.wanted })}</p>
+      )}
+    </section>
+
+    <section class="panel" aria-labelledby="h-tools">
+      <h2 id="h-tools"><Icon name="stamp" />{t('ui.day.tools')}</h2>
+      <ul class="list-plain">
+        {info.tools.map((x) => (
+          <li class={x.status === 'new' ? 'rule-new' : ''}>
+            <Icon name={x.icon} /><span>{nm('tools', x.id)}{x.status === 'new' && <span class="badge">{t('ui.day.new')}</span>}{x.overit && <span class="q" title={t('ui.unverified')}>?</span>}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {(info.ezic.length > 0 || d >= 7) && (
+      <section class="panel ezic-box" aria-labelledby="h-ezic">
+        <h2 id="h-ezic"><Icon name="ezic" />{t('ui.day.ezic')}</h2>
+        {info.ezic.map((e) => (
+          <Check id={e.id} ezic={e.counts}>{e.task}{e.overit && <span class="q" title={t('ui.unverified')}>?</span>}</Check>
+        ))}
+        <EzicCounter />
+      </section>
+    )}
+
+    {info.tokens.length > 0 && (
+      <section class="panel" aria-labelledby="h-tokens">
+        <h2 id="h-tokens"><Icon name="token" />{t('ui.day.tokens')}</h2>
+        {info.tokens.map((x) => (
+          <Check id={x.id}><strong>{x.name}</strong> – {x.how}{x.overit && <span class="q" title={t('ui.unverified')}>?</span>}</Check>
+        ))}
+      </section>
+    )}
+
+    <section class="panel" aria-labelledby="h-geo">
+      <h2 id="h-geo"><Icon name="map" />{t('ui.day.geo')}</h2>
+      <div class="geo">
+        {data.countries.map((c) => {
+          const ban = banFor('country', c.id);
+          const allowed = d >= 2 || c.id === 'arstotzka';
+          const cls = ban ? ban.action : !allowed ? 'deny' : '';
+          return (
+            <div class={`country ${cls}`}>
+              <strong>{nm('countries', c.id)}{ban && <> <span class={`tag ${ban.action}`}>{t(`ui.actions.${ban.action}`)}</span></>}{!ban && !allowed && <> <span class="tag deny">{t('ui.actions.deny')}</span></>}</strong>
+              <span>{c.cities.map((x) => nm('cities', x)).join(', ')}</span>
+            </div>
+          );
+        })}
+      </div>
+      {d >= 6 && (
+        <>
+          <h3>{t('ui.day.districts')}</h3>
+          <ul class="districts">
+            {data.districts.map((x) => {
+              const ban = banFor('district', x);
+              return <li class={ban ? ban.action : ''}>{nm('districts', x)}{ban && <span class="sr"> – {t(`ui.actions.${ban.action}`)}</span>}</li>;
+            })}
+          </ul>
+        </>
+      )}
+    </section>
+
+    {info.sealsOn && (
+      <section class="panel" aria-labelledby="h-seals">
+        <h2 id="h-seals"><Icon name="seal" />{t('ui.day.seals')}{d === data.meta.sealsFrom && <span class="badge">{t('ui.day.new')}</span>}</h2>
+        <ul class="seals">
+          {data.seals.map((s) => (
+            <li class={s.id === 'forgery' ? 'forgery' : ''}>
+              <Seal id={s.id} size={48} label={nm('seals', s.id)} />
+              <strong>{nm('seals', s.id)}</strong>
+              <span class="muted">{nm('sealHints', s.id)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="panel" aria-labelledby="h-budget">
+      <h2 id="h-budget"><Icon name="coin" />{t('ui.day.budget')}</h2>
+      <p>{t('ui.day.salaryLine', { amount: info.salary, cur })}<br />{t('ui.day.citationLine', { free: data.economy.citation.freeWarnings, penalty: data.economy.citation.penalty, cur })}</p>
+      <table class="budget">
+        <tbody>
+          {info.costs.map((c) => (
+            <tr>
+              <th scope="row">{nm('costs', c.id)}</th>
+              <td class="muted">{c.required ? t('ui.day.required') : t('ui.day.optional')}{c.note && ` · ${c.note}`}</td>
+              <td>−{c.amount} {cur}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-docs">
+    <h2 id="h-docs" class="docs-h"><Icon name="doc" />{t('ui.day.docs')}</h2>
+    <div class="docs-grid">
+      {info.docs.map((x) => <DocCard doc={x} />)}
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/daynav';
+  </script>
+</Base>

@@ -1,0 +1,21 @@
+{
+  "name": "papers-please-cheatsheet",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:print": "tsx scripts/check-print.ts",
+    "import-loc": "tsx scripts/import-loc.ts"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15"
+  }
+}

@@ -1,0 +1,46 @@
+---
+import Seal from './Seal.astro';
+import { n, t } from '../i18n';
+import type { Doc, Status } from '../data/model';
+interface Props { doc: Doc & { status?: Status }; showChecks?: boolean; headingLevel?: 'h3' | 'h4' }
+const { doc, showChecks = true, headingLevel: H = 'h3' } = Astro.props;
+const name = n('docs', doc.id);
+const fill = doc.color === 'country' ? '#7d5a50' : doc.color;
+const W = 120, Hh = 80;
+const titleId = `doc-${doc.id}-${Math.random().toString(36).slice(2, 7)}`;
+const badge = doc.status === 'new' ? t('ui.day.new') : doc.status === 'todayOnly' ? t('ui.day.todayOnly') : doc.status === 'lastDay' ? t('ui.day.lastDay') : '';
+---
+<article class={`doc-card ${doc.status ? 'is-' + doc.status : ''}`}>
+  <H class="doc-title">
+    {name}
+    {badge && <span class="badge">{badge}</span>}
+    {doc.overit && <span class="q" title={t('ui.unverified')}>?<span class="sr">{t('ui.unverified')}</span></span>}
+  </H>
+  <svg viewBox={`0 0 ${W} ${Hh}`} class="doc-svg" role="img" aria-labelledby={titleId}>
+    <title id={titleId}>{`${t('ui.day.doc')}: ${name} – ${doc.fields.map((f) => n('fields', f.id)).join(', ')}`}</title>
+    <rect x="0.5" y="0.5" width={W - 1} height={Hh - 1} rx="3" fill={fill} fill-opacity="0.22" stroke={fill} stroke-width="1" />
+    <rect x="0.5" y="0.5" width={W - 1} height="11" rx="3" fill={fill} />
+    <text x="6" y="8" font-size="5.2" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">{name.toUpperCase()}</text>
+    {doc.color === 'country' && <text x={W - 6} y="8" font-size="4" text-anchor="end" fill="#fff" font-family="system-ui,sans-serif">{n('fields', 'country').toUpperCase()}</text>}
+    {doc.photoBox && (
+      <g>
+        <rect x={doc.photoBox.x} y={doc.photoBox.y} width={doc.photoBox.w} height={doc.photoBox.h} fill="#fff" fill-opacity="0.55" stroke="currentColor" stroke-opacity="0.5" stroke-width="0.6" />
+        <circle cx={doc.photoBox.x + doc.photoBox.w / 2} cy={doc.photoBox.y + doc.photoBox.h * 0.38} r={doc.photoBox.w * 0.2} fill="currentColor" fill-opacity="0.35" />
+        <path d={`M${doc.photoBox.x + 3} ${doc.photoBox.y + doc.photoBox.h - 1} q${doc.photoBox.w / 2 - 3} -${doc.photoBox.h * 0.42} ${doc.photoBox.w - 6} 0`} fill="currentColor" fill-opacity="0.35" />
+      </g>
+    )}
+    {doc.fields.map((f) => (
+      <g>
+        <rect x={f.x} y={f.y} width={f.w} height={f.h} fill="#fff" fill-opacity="0.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.5" rx="0.8" />
+        <text x={f.x + 1.5} y={f.y + 3.6} font-size="3.2" fill="currentColor" font-family="system-ui,sans-serif">{n('fields', f.id)}</text>
+        <path d={`M${f.x + 1.5} ${f.y + f.h - 2} h${Math.min(f.w - 3, 30)}`} stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8" />
+      </g>
+    ))}
+    {doc.sealBox && doc.seal && <Seal inline id={doc.seal} x={doc.sealBox.x} y={doc.sealBox.y} r={doc.sealBox.r} />}
+  </svg>
+  {showChecks && (
+    <ul class="checks">
+      {doc.checks.map((c) => <li>{n('checks', c)}</li>)}
+    </ul>
+  )}
+</article>

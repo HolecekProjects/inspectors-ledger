@@ -1,0 +1,4 @@
+/* Tisk dne na jednu A4 – doladěno v etapě „tisk“. */
+@media print {
+  .site-header, .no-print, .skip { display: none !important; }
+}

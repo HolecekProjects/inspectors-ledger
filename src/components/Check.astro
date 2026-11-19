@@ -1,0 +1,13 @@
+---
+/** Odškrtávací položka; stav ukládá scripts/checklist.ts do localStorage. */
+interface Props { id: string; ezic?: boolean }
+const { id, ezic = false } = Astro.props;
+const inputId = `ck-${id}`;
+---
+<div class="check">
+  <input type="checkbox" id={inputId} data-ck={id} data-ezic={ezic ? '1' : undefined} />
+  <label for={inputId}><slot /></label>
+</div>
+<script>
+  import '../scripts/checklist';
+</script>

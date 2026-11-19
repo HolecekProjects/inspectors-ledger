@@ -1,0 +1,29 @@
+---
+/** Vlastní geometrické pečetě (bez herních motivů). Lze vložit samostatně nebo do SVG dokladu (inline=true). */
+interface Props { id: string; x?: number; y?: number; r?: number; inline?: boolean; size?: number; label?: string }
+const { id, x = 50, y = 50, r = 40, inline = false, size = 64, label } = Astro.props;
+const shapes: Record<string, { text: string; color: string }> = {
+  moa: { text: 'M.O.A.', color: '#8e1f2f' },
+  mol: { text: 'M.O.L.', color: '#1f4e8e' },
+  foreign: { text: 'GOV', color: '#2d6b3c' },
+  forgery: { text: 'M.0.A.', color: '#b0476a' },
+};
+const s = shapes[id] ?? shapes.moa;
+const pts = (n: number, ro: number, ri: number, rot = -90, skip = -1) =>
+  Array.from({ length: n * 2 }, (_, i) => {
+    if (i === skip) return null;
+    const rad = i % 2 ? ri : ro;
+    const a = ((rot + (i * 180) / n) * Math.PI) / 180;
+    return `${(x + rad * Math.cos(a)).toFixed(2)},${(y + rad * Math.sin(a)).toFixed(2)}`;
+  }).filter(Boolean).join(' ');
+let outline = '';
+if (id === 'moa') outline = `<polygon points="${pts(8, r, r * 0.8)}" />`;
+else if (id === 'mol') outline = `<polygon points="${pts(12, r, r * 0.86, -90)}" />`;
+else if (id === 'foreign') outline = `<polygon points="${pts(3, r, r * 0.866, -90)}" />`;
+else outline = `<polygon points="${pts(8, r, r * 0.8, -78, 4)}" />`;
+const inner = `<g fill="none" stroke="${s.color}" stroke-width="${(r * 0.07).toFixed(2)}" opacity="0.9">${outline}<circle cx="${x}" cy="${y}" r="${(r * 0.62).toFixed(2)}"/></g>` +
+  `<text x="${x}" y="${(y + r * 0.13).toFixed(2)}" text-anchor="middle" font-size="${(r * 0.34).toFixed(2)}" font-family="system-ui,sans-serif" font-weight="700" fill="${s.color}">${s.text}</text>`;
+---
+{inline ? <g set:html={inner} /> : (
+  <svg class="seal" viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={label ?? s.text} set:html={inner} />
+)}

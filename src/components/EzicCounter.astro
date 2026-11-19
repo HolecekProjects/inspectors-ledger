@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { data } from '../data/model';
+import { t } from '../i18n';
+const max = data.meta.ezicMax;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="ezic-meter" data-ezic-meter data-max={max} data-ezic-ids={data.ezic.filter((e) => e.counts).map((e) => e.id).join(",")}>
+  <span class="sr" aria-live="polite" data-ezic-live></span>
+  <span>{t('ui.ezic.counter')}:</span>
+  <span class="count"><span data-ezic-count>0</span>/{max}</span>
+  <span class="dots" aria-hidden="true">{Array.from({ length: max }, () => <span />)}</span>
+  <button type="button" class="btn no-print" data-ck-reset data-confirm={t('ui.ezic.resetConfirm')}>
+    <Icon name="reset" /> {t('ui.ezic.reset')}
+  </button>
+</div>
+{data.ezicOutcomes.map((o) => (
+  <p class="ezic-msg" data-ezic-outcome data-min={o.min} data-max={o.max} hidden={o.min !== 0}>
+    {o.text} {o.endings.map((e, i) => <>{i ? ', ' : ''}<a href={`${base}/endingy/#ending-${e}`}>#{e}</a></>)}
+  </p>
+))}
+<script>
+  import '../scripts/checklist';
+</script>
