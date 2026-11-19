@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:print": "tsx scripts/check-print.ts",
-    "import-loc": "tsx scripts/import-loc.ts"
+    "import-loc": "tsx scripts/import-loc.ts",
+    "import-achievements": "tsx scripts/import-achievements.ts"
   },
   "dependencies": {
     "astro": "^5.18.2",

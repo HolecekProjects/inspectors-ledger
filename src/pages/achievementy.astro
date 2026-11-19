@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Check from '../components/Check.astro';
+import { data, achName, dateShort } from '../data/model';
+import type { Achievement } from '../data/model';
+import { t } from '../i18n';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const list = data.achievements as Achievement[];
+const byId = new Map(list.map((a) => [a.id, a]));
+const cats = [...new Set(list.map((a) => a.cat))];
+const q = t('ui.unverified');
+const dayRange = (ds: number[]) => (ds.length > 6 ? `${ds[0]}–${ds[ds.length - 1]}` : ds.join(', '));
+---
+<Base title={t('ui.ach.heading')} current="achievements">
+  <div class="page-head">
+    <h1>{t('ui.ach.heading')}</h1>
+    <p class="muted">{t('ui.ach.intro')}</p>
+  </div>
+
+  <section class="panel ach-progress" aria-label={t('ui.ach.progress')}>
+    <div class="ezic-meter" data-progress data-ids={list.map((a) => a.id).join(',')}>
+      <span>{t('ui.ach.progress')}:</span>
+      <span class="count"><span data-progress-count>0</span>/{list.length}</span>
+      <progress max={list.length} value="0" data-progress-bar aria-label={t('ui.ach.progress')}></progress>
+      <button type="button" class="btn no-print" data-ck-reset data-confirm={t('ui.ezic.resetConfirm')}><Icon name="reset" /> {t('ui.ezic.reset')}</button>
+    </div>
+    <p class="muted ach-note">{data.achievementsMeta.note}</p>
+  </section>
+
+  <div class="ref-grid" style="margin-top:var(--gap)">
+    <section class="panel" aria-labelledby="a-g">
+      <h2 id="a-g"><Icon name="book" />{t('ui.ach.general')}</h2>
+      <ul>{data.achievementsMeta.general.map((x) => <li>{x}</li>)}</ul>
+    </section>
+    <section class="panel" aria-labelledby="a-r">
+      <h2 id="a-r"><Icon name="map" />{t('ui.ach.routes')}</h2>
+      {data.achievementRoutes.map((r) => (
+        <div class="route">
+          <h3>{r.title}</h3>
+          <ol>{r.steps.map((s) => <li>{s}</li>)}</ol>
+          <p class="muted">{t('ui.ach.covers')}: {r.covers.map((id, i) => <>{i ? ', ' : ''}<a href={`#${id}`}>{achName(byId.get(id)!)}</a></>)}</p>
+        </div>
+      ))}
+    </section>
+  </div>
+
+  <h2 class="docs-h" style="margin-top:var(--gap)"><Icon name="check" />{t('ui.ach.list')}</h2>
+  <div class="controls no-print">
+    <div class="chips" role="group" aria-label={t('ui.home.filters')}>
+      <button type="button" class="btn" aria-pressed="true" data-acat="">{t('ui.ach.all')}</button>
+      {cats.map((c) => <button type="button" class="btn" aria-pressed="false" data-acat={c}>{t(`ui.ach.cats.${c}`)}</button>)}
+    </div>
+    <button type="button" class="btn" aria-pressed="false" data-aopen>{t('ui.ach.onlyOpen')}</button>
+  </div>
+  <ul class="endings" id="ach-list">
+    {list.map((a) => (
+      <li class={`ending ach cat-${a.cat}`} id={a.id} data-cat={a.cat}>
+        <Check id={a.id}><strong>{achName(a)}</strong>{!a.official && <span class="muted"> ({t('ui.ach.working')})</span>}{a.overit && <span class="q" title={q}>?</span>}</Check>
+        {a.officialDesc && <p class="muted">{a.officialDesc}</p>}
+        <p class="chips">
+          <span class="tag detain">{t(`ui.ach.cats.${a.cat}`)}</span>
+          {a.missable && <span class="tag deny">{t('ui.ach.missable')}</span>}
+          <span class="muted">{t('ui.ach.days')}: {a.days.length <= 6 ? a.days.map((d, i) => <>{i ? ', ' : ''}<a href={`${base}/den/${d}/`}>{d}</a></>) : dayRange(a.days)}</span>
+        </p>
+        <details>
+          <summary>{t('ui.ach.steps')}</summary>
+          <ol>{a.steps.map((s) => <li>{s}</li>)}</ol>
+          {a.tip && <p><strong>{t('ui.ach.tip')}:</strong> {a.tip}</p>}
+          {a.endings && <p>{t('ui.ach.endings')}: {a.endings.map((e, i) => <>{i ? ', ' : ''}<a href={`${base}/endingy/#ending-${e}`}>#{e}</a></>)}</p>}
+        </details>
+      </li>
+    ))}
+  </ul>
+  <script>
+    const cbtn = [...document.querySelectorAll<HTMLButtonElement>('[data-acat]')];
+    const open = document.querySelector<HTMLButtonElement>('[data-aopen]')!;
+    const items = [...document.querySelectorAll<HTMLElement>('#ach-list > li')];
+    let cat = '';
+    const apply = () => {
+      const onlyOpen = open.getAttribute('aria-pressed') === 'true';
+      items.forEach((li) => {
+        const done = li.querySelector<HTMLInputElement>('input[data-ck]')?.checked;
+        li.hidden = (!!cat && li.dataset.cat !== cat) || (onlyOpen && !!done);
+      });
+    };
+    cbtn.forEach((b) => b.addEventListener('click', () => { cat = b.dataset.acat!; cbtn.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply(); }));
+    open.addEventListener('click', () => { open.setAttribute('aria-pressed', String(open.getAttribute('aria-pressed') !== 'true')); apply(); });
+    document.addEventListener('change', () => setTimeout(apply));
+  </script>
+</Base>

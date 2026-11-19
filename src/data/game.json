@@ -6,318 +6,2287 @@
     "ezicMax": 5,
     "dataNote": "Data sestavena z paměti, ne z herních souborů. Položky s \"overit\": true ověř; po importu lokalizace se přepíšou názvy."
   },
-
   "countries": [
-    { "id": "arstotzka", "color": "#7a2b2b", "cities": ["orvech-vonor", "east-grestin", "paradizna"] },
-    { "id": "antegria", "color": "#2f5d3a", "cities": ["st-marmero", "glorian", "outer-grouse"] },
-    { "id": "impor", "color": "#8a3d1c", "cities": ["enkyo", "haihan", "tsunkeido"] },
-    { "id": "kolechia", "color": "#5a3f6e", "cities": ["yurko-city", "vedor", "west-grestin"] },
-    { "id": "obristan", "color": "#8c2f39", "cities": ["skal", "lorndaz", "mergerous"] },
-    { "id": "republia", "color": "#6b4a24", "cities": ["true-glorian", "lesrenadi", "bostan"] },
-    { "id": "united-federation", "color": "#27476e", "cities": ["great-rapid", "shingleton", "korista-city"] }
-  ],
-
-  "districts": ["altan", "vescillo", "burnton", "octovalis", "gennistora", "lendiforma", "wozenfield", "fardesto"],
-
-  "entrants": ["citizen", "foreigner", "worker", "diplomat", "asylum"],
-
-  "tools": [
-    { "id": "stamps", "icon": "stamp", "from": 1 },
-    { "id": "rulebook", "icon": "book", "from": 1 },
-    { "id": "bulletin", "icon": "bulletin", "from": 1 },
-    { "id": "inspect", "icon": "inspect", "from": 2 },
-    { "id": "interrogate", "icon": "talk", "from": 2 },
-    { "id": "detain", "icon": "detain", "from": 7, "overit": true },
-    { "id": "scanner", "icon": "scanner", "from": 9, "overit": true },
-    { "id": "scale", "icon": "scale", "from": 12, "overit": true },
-    { "id": "fingerprints", "icon": "fingerprint", "from": 15, "overit": true },
-    { "id": "locker", "icon": "rifle", "from": 17, "overit": true },
-    { "id": "confiscate", "icon": "confiscate", "from": 26, "overit": true }
-  ],
-
-  "seals": [
-    { "id": "moa", "shape": "star", "label": "M.O.A." },
-    { "id": "mol", "shape": "gear", "label": "M.O.L." },
-    { "id": "foreign", "shape": "hex", "label": "GOV" },
-    { "id": "forgery", "shape": "fake", "label": "M.0.A." }
-  ],
-
-  "documents": [
     {
-      "id": "passport", "from": 1, "to": null, "color": "country", "photo": true,
-      "fields": [
-        { "id": "name", "x": 40, "y": 16, "w": 74, "h": 9 },
-        { "id": "dob", "x": 40, "y": 27, "w": 35, "h": 9 },
-        { "id": "sex", "x": 78, "y": 27, "w": 36, "h": 9 },
-        { "id": "issuingCity", "x": 40, "y": 38, "w": 74, "h": 9 },
-        { "id": "expiry", "x": 40, "y": 49, "w": 74, "h": 9 },
-        { "id": "passNumber", "x": 6, "y": 66, "w": 108, "h": 9 }
-      ],
-      "photoBox": { "x": 6, "y": 16, "w": 30, "h": 42 },
-      "checks": ["expiry", "issuingCity", "photoMatch", "sexMatch", "nameMatch"]
+      "id": "arstotzka",
+      "color": "#7a2b2b",
+      "cities": [
+        "orvech-vonor",
+        "east-grestin",
+        "paradizna"
+      ]
     },
     {
-      "id": "entryTicket", "from": 3, "to": 3, "color": "#b9a46a", "photo": false,
-      "fields": [
-        { "id": "validDate", "x": 14, "y": 34, "w": 92, "h": 14 }
-      ],
-      "checks": ["ticketDate"]
+      "id": "antegria",
+      "color": "#2f5d3a",
+      "cities": [
+        "st-marmero",
+        "glorian",
+        "outer-grouse"
+      ]
     },
     {
-      "id": "entryPermit", "from": 4, "to": 24, "color": "#c9b98f", "photo": false, "seal": "moa",
-      "fields": [
-        { "id": "name", "x": 8, "y": 16, "w": 104, "h": 9 },
-        { "id": "passNumber", "x": 8, "y": 27, "w": 104, "h": 9 },
-        { "id": "purpose", "x": 8, "y": 38, "w": 50, "h": 9 },
-        { "id": "duration", "x": 62, "y": 38, "w": 50, "h": 9 },
-        { "id": "enterBy", "x": 8, "y": 49, "w": 50, "h": 9 }
-      ],
-      "sealBox": { "x": 76, "y": 52, "r": 11 },
-      "checks": ["nameMatch", "passNumberMatch", "enterBy", "purposeMatch", "sealValid"]
+      "id": "impor",
+      "color": "#8a3d1c",
+      "cities": [
+        "enkyo",
+        "haihan",
+        "tsunkeido"
+      ]
     },
     {
-      "id": "idCard", "from": 6, "to": null, "color": "#c98f8f", "photo": true,
-      "fields": [
-        { "id": "district", "x": 6, "y": 15, "w": 108, "h": 9 },
-        { "id": "name", "x": 40, "y": 27, "w": 74, "h": 9 },
-        { "id": "dob", "x": 40, "y": 38, "w": 74, "h": 9 },
-        { "id": "height", "x": 40, "y": 49, "w": 35, "h": 9 },
-        { "id": "weight", "x": 79, "y": 49, "w": 35, "h": 9 }
-      ],
-      "photoBox": { "x": 6, "y": 27, "w": 30, "h": 40 },
-      "checks": ["district", "nameMatch", "dobMatch", "photoMatch", "weightMatch"]
+      "id": "kolechia",
+      "color": "#5a3f6e",
+      "cities": [
+        "yurko-city",
+        "vedor",
+        "west-grestin"
+      ]
     },
     {
-      "id": "workPass", "from": 6, "to": null, "color": "#b7c49a", "photo": false, "seal": "mol",
-      "fields": [
-        { "id": "name", "x": 8, "y": 16, "w": 104, "h": 9 },
-        { "id": "workField", "x": 8, "y": 27, "w": 104, "h": 9 },
-        { "id": "workUntil", "x": 8, "y": 38, "w": 60, "h": 9 }
-      ],
-      "sealBox": { "x": 88, "y": 56, "r": 12 },
-      "checks": ["nameMatch", "workUntil", "workPurpose", "sealValid"]
+      "id": "obristan",
+      "color": "#8c2f39",
+      "cities": [
+        "skal",
+        "lorndaz",
+        "mergerous"
+      ]
     },
     {
-      "id": "diplomaticAuth", "from": 8, "to": null, "color": "#a9bfd0", "photo": false, "seal": "foreign", "overit": true,
-      "fields": [
-        { "id": "name", "x": 8, "y": 16, "w": 104, "h": 9 },
-        { "id": "passNumber", "x": 8, "y": 27, "w": 104, "h": 9 },
-        { "id": "issuedBy", "x": 8, "y": 38, "w": 60, "h": 9 },
-        { "id": "accessList", "x": 8, "y": 49, "w": 60, "h": 22 }
-      ],
-      "sealBox": { "x": 92, "y": 58, "r": 12 },
-      "checks": ["nameMatch", "passNumberMatch", "accessArstotzka", "foreignSeal"]
+      "id": "republia",
+      "color": "#6b4a24",
+      "cities": [
+        "true-glorian",
+        "lesrenadi",
+        "bostan"
+      ]
     },
     {
-      "id": "idSupplement", "from": 12, "to": 24, "color": "#d8d1bd", "photo": false, "seal": "moa", "overit": true,
-      "fields": [
-        { "id": "height", "x": 8, "y": 16, "w": 50, "h": 9 },
-        { "id": "weight", "x": 62, "y": 16, "w": 50, "h": 9 },
-        { "id": "description", "x": 8, "y": 27, "w": 104, "h": 16 },
-        { "id": "expiry", "x": 8, "y": 45, "w": 50, "h": 9 },
-        { "id": "thumbprint", "x": 8, "y": 57, "w": 30, "h": 18 }
-      ],
-      "sealBox": { "x": 92, "y": 62, "r": 11 },
-      "checks": ["weightMatch", "heightMatch", "descriptionMatch", "expiry", "sealValid"]
-    },
-    {
-      "id": "grantOfAsylum", "from": 15, "to": null, "color": "#d3b5a0", "photo": true, "seal": "moa", "overit": true,
-      "fields": [
-        { "id": "name", "x": 40, "y": 15, "w": 74, "h": 9 },
-        { "id": "country", "x": 40, "y": 26, "w": 74, "h": 9 },
-        { "id": "passNumber", "x": 40, "y": 37, "w": 74, "h": 9 },
-        { "id": "dob", "x": 40, "y": 48, "w": 35, "h": 9 },
-        { "id": "expiry", "x": 79, "y": 48, "w": 35, "h": 9 },
-        { "id": "fingerprintsField", "x": 6, "y": 60, "w": 64, "h": 15 }
-      ],
-      "photoBox": { "x": 6, "y": 15, "w": 30, "h": 42 },
-      "sealBox": { "x": 96, "y": 66, "r": 10 },
-      "checks": ["nameMatch", "passNumberMatch", "fingerprintMatch", "expiry", "sealValid"]
-    },
-    {
-      "id": "vaccination", "from": 20, "to": null, "color": "#e3d59b", "photo": false, "overit": true,
-      "fields": [
-        { "id": "name", "x": 8, "y": 16, "w": 104, "h": 9 },
-        { "id": "passNumber", "x": 8, "y": 27, "w": 104, "h": 9 },
-        { "id": "vaccines", "x": 8, "y": 38, "w": 104, "h": 34 }
-      ],
-      "checks": ["nameMatch", "passNumberMatch", "polio", "vaccineDate"]
-    },
-    {
-      "id": "accessPermit", "from": 25, "to": null, "color": "#c2b07c", "photo": false, "seal": "moa", "overit": true,
-      "fields": [
-        { "id": "name", "x": 8, "y": 15, "w": 104, "h": 8 },
-        { "id": "nationality", "x": 8, "y": 25, "w": 50, "h": 8 },
-        { "id": "passNumber", "x": 62, "y": 25, "w": 50, "h": 8 },
-        { "id": "purpose", "x": 8, "y": 35, "w": 50, "h": 8 },
-        { "id": "duration", "x": 62, "y": 35, "w": 50, "h": 8 },
-        { "id": "height", "x": 8, "y": 45, "w": 32, "h": 8 },
-        { "id": "weight", "x": 44, "y": 45, "w": 32, "h": 8 },
-        { "id": "description", "x": 8, "y": 55, "w": 68, "h": 9 },
-        { "id": "expiry", "x": 8, "y": 66, "w": 50, "h": 8 }
-      ],
-      "sealBox": { "x": 96, "y": 60, "r": 11 },
-      "checks": ["nameMatch", "passNumberMatch", "weightMatch", "descriptionMatch", "expiry", "sealValid"]
+      "id": "united-federation",
+      "color": "#27476e",
+      "cities": [
+        "great-rapid",
+        "shingleton",
+        "korista-city"
+      ]
     }
   ],
-
+  "districts": [
+    "altan",
+    "vescillo",
+    "burnton",
+    "octovalis",
+    "gennistora",
+    "lendiforma",
+    "wozenfield",
+    "fardesto"
+  ],
+  "entrants": [
+    "citizen",
+    "foreigner",
+    "worker",
+    "diplomat",
+    "asylum"
+  ],
+  "tools": [
+    {
+      "id": "stamps",
+      "icon": "stamp",
+      "from": 1
+    },
+    {
+      "id": "rulebook",
+      "icon": "book",
+      "from": 1
+    },
+    {
+      "id": "bulletin",
+      "icon": "bulletin",
+      "from": 1
+    },
+    {
+      "id": "inspect",
+      "icon": "inspect",
+      "from": 2
+    },
+    {
+      "id": "interrogate",
+      "icon": "talk",
+      "from": 2
+    },
+    {
+      "id": "detain",
+      "icon": "detain",
+      "from": 7,
+      "overit": true
+    },
+    {
+      "id": "scanner",
+      "icon": "scanner",
+      "from": 9,
+      "overit": true
+    },
+    {
+      "id": "scale",
+      "icon": "scale",
+      "from": 12,
+      "overit": true
+    },
+    {
+      "id": "fingerprints",
+      "icon": "fingerprint",
+      "from": 15,
+      "overit": true
+    },
+    {
+      "id": "locker",
+      "icon": "rifle",
+      "from": 17,
+      "overit": true
+    },
+    {
+      "id": "confiscate",
+      "icon": "confiscate",
+      "from": 26,
+      "overit": true
+    }
+  ],
+  "seals": [
+    {
+      "id": "moa",
+      "shape": "star",
+      "label": "M.O.A."
+    },
+    {
+      "id": "mol",
+      "shape": "gear",
+      "label": "M.O.L."
+    },
+    {
+      "id": "foreign",
+      "shape": "hex",
+      "label": "GOV"
+    },
+    {
+      "id": "forgery",
+      "shape": "fake",
+      "label": "M.0.A."
+    }
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "from": 1,
+      "to": null,
+      "color": "country",
+      "photo": true,
+      "fields": [
+        {
+          "id": "name",
+          "x": 40,
+          "y": 16,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "dob",
+          "x": 40,
+          "y": 27,
+          "w": 35,
+          "h": 9
+        },
+        {
+          "id": "sex",
+          "x": 78,
+          "y": 27,
+          "w": 36,
+          "h": 9
+        },
+        {
+          "id": "issuingCity",
+          "x": 40,
+          "y": 38,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "expiry",
+          "x": 40,
+          "y": 49,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "passNumber",
+          "x": 6,
+          "y": 66,
+          "w": 108,
+          "h": 9
+        }
+      ],
+      "photoBox": {
+        "x": 6,
+        "y": 16,
+        "w": 30,
+        "h": 42
+      },
+      "checks": [
+        "expiry",
+        "issuingCity",
+        "photoMatch",
+        "sexMatch",
+        "nameMatch"
+      ]
+    },
+    {
+      "id": "entryTicket",
+      "from": 3,
+      "to": 3,
+      "color": "#b9a46a",
+      "photo": false,
+      "fields": [
+        {
+          "id": "validDate",
+          "x": 14,
+          "y": 34,
+          "w": 92,
+          "h": 14
+        }
+      ],
+      "checks": [
+        "ticketDate"
+      ]
+    },
+    {
+      "id": "entryPermit",
+      "from": 4,
+      "to": 24,
+      "color": "#c9b98f",
+      "photo": false,
+      "seal": "moa",
+      "fields": [
+        {
+          "id": "name",
+          "x": 8,
+          "y": 16,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "passNumber",
+          "x": 8,
+          "y": 27,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "purpose",
+          "x": 8,
+          "y": 38,
+          "w": 50,
+          "h": 9
+        },
+        {
+          "id": "duration",
+          "x": 62,
+          "y": 38,
+          "w": 50,
+          "h": 9
+        },
+        {
+          "id": "enterBy",
+          "x": 8,
+          "y": 49,
+          "w": 50,
+          "h": 9
+        }
+      ],
+      "sealBox": {
+        "x": 76,
+        "y": 52,
+        "r": 11
+      },
+      "checks": [
+        "nameMatch",
+        "passNumberMatch",
+        "enterBy",
+        "purposeMatch",
+        "sealValid"
+      ]
+    },
+    {
+      "id": "idCard",
+      "from": 6,
+      "to": null,
+      "color": "#c98f8f",
+      "photo": true,
+      "fields": [
+        {
+          "id": "district",
+          "x": 6,
+          "y": 15,
+          "w": 108,
+          "h": 9
+        },
+        {
+          "id": "name",
+          "x": 40,
+          "y": 27,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "dob",
+          "x": 40,
+          "y": 38,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "height",
+          "x": 40,
+          "y": 49,
+          "w": 35,
+          "h": 9
+        },
+        {
+          "id": "weight",
+          "x": 79,
+          "y": 49,
+          "w": 35,
+          "h": 9
+        }
+      ],
+      "photoBox": {
+        "x": 6,
+        "y": 27,
+        "w": 30,
+        "h": 40
+      },
+      "checks": [
+        "district",
+        "nameMatch",
+        "dobMatch",
+        "photoMatch",
+        "weightMatch"
+      ]
+    },
+    {
+      "id": "workPass",
+      "from": 6,
+      "to": null,
+      "color": "#b7c49a",
+      "photo": false,
+      "seal": "mol",
+      "fields": [
+        {
+          "id": "name",
+          "x": 8,
+          "y": 16,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "workField",
+          "x": 8,
+          "y": 27,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "workUntil",
+          "x": 8,
+          "y": 38,
+          "w": 60,
+          "h": 9
+        }
+      ],
+      "sealBox": {
+        "x": 88,
+        "y": 56,
+        "r": 12
+      },
+      "checks": [
+        "nameMatch",
+        "workUntil",
+        "workPurpose",
+        "sealValid"
+      ]
+    },
+    {
+      "id": "diplomaticAuth",
+      "from": 8,
+      "to": null,
+      "color": "#a9bfd0",
+      "photo": false,
+      "seal": "foreign",
+      "overit": true,
+      "fields": [
+        {
+          "id": "name",
+          "x": 8,
+          "y": 16,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "passNumber",
+          "x": 8,
+          "y": 27,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "issuedBy",
+          "x": 8,
+          "y": 38,
+          "w": 60,
+          "h": 9
+        },
+        {
+          "id": "accessList",
+          "x": 8,
+          "y": 49,
+          "w": 60,
+          "h": 22
+        }
+      ],
+      "sealBox": {
+        "x": 92,
+        "y": 58,
+        "r": 12
+      },
+      "checks": [
+        "nameMatch",
+        "passNumberMatch",
+        "accessArstotzka",
+        "foreignSeal"
+      ]
+    },
+    {
+      "id": "idSupplement",
+      "from": 12,
+      "to": 24,
+      "color": "#d8d1bd",
+      "photo": false,
+      "seal": "moa",
+      "overit": true,
+      "fields": [
+        {
+          "id": "height",
+          "x": 8,
+          "y": 16,
+          "w": 50,
+          "h": 9
+        },
+        {
+          "id": "weight",
+          "x": 62,
+          "y": 16,
+          "w": 50,
+          "h": 9
+        },
+        {
+          "id": "description",
+          "x": 8,
+          "y": 27,
+          "w": 104,
+          "h": 16
+        },
+        {
+          "id": "expiry",
+          "x": 8,
+          "y": 45,
+          "w": 50,
+          "h": 9
+        },
+        {
+          "id": "thumbprint",
+          "x": 8,
+          "y": 57,
+          "w": 30,
+          "h": 18
+        }
+      ],
+      "sealBox": {
+        "x": 92,
+        "y": 62,
+        "r": 11
+      },
+      "checks": [
+        "weightMatch",
+        "heightMatch",
+        "descriptionMatch",
+        "expiry",
+        "sealValid"
+      ]
+    },
+    {
+      "id": "grantOfAsylum",
+      "from": 15,
+      "to": null,
+      "color": "#d3b5a0",
+      "photo": true,
+      "seal": "moa",
+      "overit": true,
+      "fields": [
+        {
+          "id": "name",
+          "x": 40,
+          "y": 15,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "country",
+          "x": 40,
+          "y": 26,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "passNumber",
+          "x": 40,
+          "y": 37,
+          "w": 74,
+          "h": 9
+        },
+        {
+          "id": "dob",
+          "x": 40,
+          "y": 48,
+          "w": 35,
+          "h": 9
+        },
+        {
+          "id": "expiry",
+          "x": 79,
+          "y": 48,
+          "w": 35,
+          "h": 9
+        },
+        {
+          "id": "fingerprintsField",
+          "x": 6,
+          "y": 60,
+          "w": 64,
+          "h": 15
+        }
+      ],
+      "photoBox": {
+        "x": 6,
+        "y": 15,
+        "w": 30,
+        "h": 42
+      },
+      "sealBox": {
+        "x": 96,
+        "y": 66,
+        "r": 10
+      },
+      "checks": [
+        "nameMatch",
+        "passNumberMatch",
+        "fingerprintMatch",
+        "expiry",
+        "sealValid"
+      ]
+    },
+    {
+      "id": "vaccination",
+      "from": 20,
+      "to": null,
+      "color": "#e3d59b",
+      "photo": false,
+      "overit": true,
+      "fields": [
+        {
+          "id": "name",
+          "x": 8,
+          "y": 16,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "passNumber",
+          "x": 8,
+          "y": 27,
+          "w": 104,
+          "h": 9
+        },
+        {
+          "id": "vaccines",
+          "x": 8,
+          "y": 38,
+          "w": 104,
+          "h": 34
+        }
+      ],
+      "checks": [
+        "nameMatch",
+        "passNumberMatch",
+        "polio",
+        "vaccineDate"
+      ]
+    },
+    {
+      "id": "accessPermit",
+      "from": 25,
+      "to": null,
+      "color": "#c2b07c",
+      "photo": false,
+      "seal": "moa",
+      "overit": true,
+      "fields": [
+        {
+          "id": "name",
+          "x": 8,
+          "y": 15,
+          "w": 104,
+          "h": 8
+        },
+        {
+          "id": "nationality",
+          "x": 8,
+          "y": 25,
+          "w": 50,
+          "h": 8
+        },
+        {
+          "id": "passNumber",
+          "x": 62,
+          "y": 25,
+          "w": 50,
+          "h": 8
+        },
+        {
+          "id": "purpose",
+          "x": 8,
+          "y": 35,
+          "w": 50,
+          "h": 8
+        },
+        {
+          "id": "duration",
+          "x": 62,
+          "y": 35,
+          "w": 50,
+          "h": 8
+        },
+        {
+          "id": "height",
+          "x": 8,
+          "y": 45,
+          "w": 32,
+          "h": 8
+        },
+        {
+          "id": "weight",
+          "x": 44,
+          "y": 45,
+          "w": 32,
+          "h": 8
+        },
+        {
+          "id": "description",
+          "x": 8,
+          "y": 55,
+          "w": 68,
+          "h": 9
+        },
+        {
+          "id": "expiry",
+          "x": 8,
+          "y": 66,
+          "w": 50,
+          "h": 8
+        }
+      ],
+      "sealBox": {
+        "x": 96,
+        "y": 60,
+        "r": 11
+      },
+      "checks": [
+        "nameMatch",
+        "passNumberMatch",
+        "weightMatch",
+        "descriptionMatch",
+        "expiry",
+        "sealValid"
+      ]
+    }
+  ],
   "rules": [
-    { "id": "citizensOnly", "from": 1, "to": 1 },
-    { "id": "passportRequired", "from": 1, "to": null },
-    { "id": "foreignersAllowed", "from": 2, "to": null },
-    { "id": "passportValid", "from": 2, "to": null },
-    { "id": "entryTicket", "from": 3, "to": 3 },
-    { "id": "entryPermit", "from": 4, "to": 24 },
-    { "id": "citizenId", "from": 6, "to": null },
-    { "id": "workPass", "from": 6, "to": null },
-    { "id": "contraband", "from": 7, "to": null, "overit": true },
-    { "id": "diplomatAuth", "from": 8, "to": null, "overit": true },
-    { "id": "kolechiaSearch", "from": 9, "to": 24, "overit": true },
-    { "id": "sealsValid", "from": 11, "to": null },
-    { "id": "idSupplement", "from": 12, "to": 24, "overit": true },
-    { "id": "wantedDetain", "from": 14, "to": null, "overit": true },
-    { "id": "asylumGrant", "from": 15, "to": null, "overit": true },
-    { "id": "polio", "from": 20, "to": null, "overit": true },
-    { "id": "imporBan", "from": 21, "to": null, "overit": true },
-    { "id": "accessPermit", "from": 25, "to": null, "overit": true },
-    { "id": "altanConfiscate", "from": 26, "to": null, "overit": true },
-    { "id": "unitedFedBan", "from": 28, "to": null, "overit": true }
+    {
+      "id": "citizensOnly",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "id": "passportRequired",
+      "from": 1,
+      "to": null
+    },
+    {
+      "id": "foreignersAllowed",
+      "from": 2,
+      "to": null
+    },
+    {
+      "id": "passportValid",
+      "from": 2,
+      "to": null
+    },
+    {
+      "id": "entryTicket",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "id": "entryPermit",
+      "from": 4,
+      "to": 24
+    },
+    {
+      "id": "citizenId",
+      "from": 6,
+      "to": null
+    },
+    {
+      "id": "workPass",
+      "from": 6,
+      "to": null
+    },
+    {
+      "id": "contraband",
+      "from": 7,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "diplomatAuth",
+      "from": 8,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "kolechiaSearch",
+      "from": 9,
+      "to": 24,
+      "overit": true
+    },
+    {
+      "id": "sealsValid",
+      "from": 11,
+      "to": null
+    },
+    {
+      "id": "idSupplement",
+      "from": 12,
+      "to": 24,
+      "overit": true
+    },
+    {
+      "id": "wantedDetain",
+      "from": 14,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "asylumGrant",
+      "from": 15,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "polio",
+      "from": 20,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "imporBan",
+      "from": 21,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "accessPermit",
+      "from": 25,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "altanConfiscate",
+      "from": 26,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "unitedFedBan",
+      "from": 28,
+      "to": null,
+      "overit": true
+    }
   ],
-
   "requirements": [
-    { "who": "citizen", "doc": "passport", "from": 1 },
-    { "who": "citizen", "doc": "idCard", "from": 6 },
-    { "who": "foreigner", "doc": "passport", "from": 2 },
-    { "who": "foreigner", "doc": "entryTicket", "from": 3, "to": 3 },
-    { "who": "foreigner", "doc": "entryPermit", "from": 4, "to": 24 },
-    { "who": "foreigner", "doc": "idSupplement", "from": 12, "to": 24 },
-    { "who": "foreigner", "doc": "accessPermit", "from": 25 },
-    { "who": "foreigner", "doc": "vaccination", "from": 20 },
-    { "who": "worker", "doc": "passport", "from": 2 },
-    { "who": "worker", "doc": "entryTicket", "from": 3, "to": 3 },
-    { "who": "worker", "doc": "entryPermit", "from": 4, "to": 24 },
-    { "who": "worker", "doc": "idSupplement", "from": 12, "to": 24 },
-    { "who": "worker", "doc": "accessPermit", "from": 25 },
-    { "who": "worker", "doc": "workPass", "from": 6 },
-    { "who": "worker", "doc": "vaccination", "from": 20 },
-    { "who": "diplomat", "doc": "passport", "from": 2 },
-    { "who": "diplomat", "doc": "entryPermit", "from": 4, "to": 7 },
-    { "who": "diplomat", "doc": "diplomaticAuth", "from": 8 },
-    { "who": "diplomat", "doc": "vaccination", "from": 20 },
-    { "who": "asylum", "doc": "passport", "from": 15 },
-    { "who": "asylum", "doc": "grantOfAsylum", "from": 15 },
-    { "who": "asylum", "doc": "vaccination", "from": 20 }
+    {
+      "who": "citizen",
+      "doc": "passport",
+      "from": 1
+    },
+    {
+      "who": "citizen",
+      "doc": "idCard",
+      "from": 6
+    },
+    {
+      "who": "foreigner",
+      "doc": "passport",
+      "from": 2
+    },
+    {
+      "who": "foreigner",
+      "doc": "entryTicket",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "who": "foreigner",
+      "doc": "entryPermit",
+      "from": 4,
+      "to": 24
+    },
+    {
+      "who": "foreigner",
+      "doc": "idSupplement",
+      "from": 12,
+      "to": 24
+    },
+    {
+      "who": "foreigner",
+      "doc": "accessPermit",
+      "from": 25
+    },
+    {
+      "who": "foreigner",
+      "doc": "vaccination",
+      "from": 20
+    },
+    {
+      "who": "worker",
+      "doc": "passport",
+      "from": 2
+    },
+    {
+      "who": "worker",
+      "doc": "entryTicket",
+      "from": 3,
+      "to": 3
+    },
+    {
+      "who": "worker",
+      "doc": "entryPermit",
+      "from": 4,
+      "to": 24
+    },
+    {
+      "who": "worker",
+      "doc": "idSupplement",
+      "from": 12,
+      "to": 24
+    },
+    {
+      "who": "worker",
+      "doc": "accessPermit",
+      "from": 25
+    },
+    {
+      "who": "worker",
+      "doc": "workPass",
+      "from": 6
+    },
+    {
+      "who": "worker",
+      "doc": "vaccination",
+      "from": 20
+    },
+    {
+      "who": "diplomat",
+      "doc": "passport",
+      "from": 2
+    },
+    {
+      "who": "diplomat",
+      "doc": "entryPermit",
+      "from": 4,
+      "to": 7
+    },
+    {
+      "who": "diplomat",
+      "doc": "diplomaticAuth",
+      "from": 8
+    },
+    {
+      "who": "diplomat",
+      "doc": "vaccination",
+      "from": 20
+    },
+    {
+      "who": "asylum",
+      "doc": "passport",
+      "from": 15
+    },
+    {
+      "who": "asylum",
+      "doc": "grantOfAsylum",
+      "from": 15
+    },
+    {
+      "who": "asylum",
+      "doc": "vaccination",
+      "from": 20
+    }
   ],
-
   "bans": [
-    { "id": "ban-kolechia", "kind": "country", "target": "kolechia", "action": "search", "from": 9, "to": 24, "overit": true },
-    { "id": "ban-impor", "kind": "country", "target": "impor", "action": "deny", "from": 21, "to": null, "overit": true },
-    { "id": "ban-uf", "kind": "country", "target": "united-federation", "action": "deny", "from": 28, "to": null, "overit": true },
-    { "id": "ban-altan", "kind": "district", "target": "altan", "action": "confiscate", "from": 26, "to": null, "overit": true }
+    {
+      "id": "ban-kolechia",
+      "kind": "country",
+      "target": "kolechia",
+      "action": "search",
+      "from": 9,
+      "to": 24,
+      "overit": true
+    },
+    {
+      "id": "ban-impor",
+      "kind": "country",
+      "target": "impor",
+      "action": "deny",
+      "from": 21,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "ban-uf",
+      "kind": "country",
+      "target": "united-federation",
+      "action": "deny",
+      "from": 28,
+      "to": null,
+      "overit": true
+    },
+    {
+      "id": "ban-altan",
+      "kind": "district",
+      "target": "altan",
+      "action": "confiscate",
+      "from": 26,
+      "to": null,
+      "overit": true
+    }
   ],
-
   "economy": {
     "currency": "kr",
     "startSavings": 0,
-    "salary": [{ "from": 1, "amount": 5 }],
-    "citation": { "freeWarnings": 2, "penalty": 5 },
+    "salary": [
+      {
+        "from": 1,
+        "amount": 5
+      }
+    ],
+    "citation": {
+      "freeWarnings": 2,
+      "penalty": 5
+    },
     "costs": [
-      { "id": "rent", "from": 1, "amount": 20, "required": true },
-      { "id": "food", "from": 1, "amount": 10, "required": false },
-      { "id": "heat", "from": 1, "amount": 10, "required": false },
-      { "id": "medicine", "from": 2, "amount": 5, "required": false, "note": "za každého nemocného", "overit": true }
+      {
+        "id": "rent",
+        "from": 1,
+        "amount": 20,
+        "required": true
+      },
+      {
+        "id": "food",
+        "from": 1,
+        "amount": 10,
+        "required": false
+      },
+      {
+        "id": "heat",
+        "from": 1,
+        "amount": 10,
+        "required": false
+      },
+      {
+        "id": "medicine",
+        "from": 2,
+        "amount": 5,
+        "required": false,
+        "note": "za každého nemocného",
+        "overit": true
+      }
     ]
   },
-
   "days": [
-    { "n": 1, "events": ["Nástup na hraniční přechod Grestin po výhře v pracovní loterii.", "Rodina bydlí v bytě třídy 8 ve Východním Grestinu."], "characters": [], "warnings": ["Pouze občané Arstotzky – každého cizince zamítni."] },
-    { "n": 2, "events": ["Hranice se otevírá cizincům.", "Nový režim kontroly: označ dvě nesouhlasící položky a zeptej se."], "characters": [], "warnings": ["Prošlý pas nebo neexistující město vydání → zamítnout."] },
-    { "n": 3, "events": ["Cizinci potřebují vstupní lístek s dnešním datem."], "characters": [{ "id": "jorji", "note": "Přijde bez pasu. Zamítnout.", "overit": true }], "warnings": ["Datum na lístku musí být 25. 11."] },
-    { "n": 4, "events": ["Lístek nahrazuje vstupní povolení (M.O.A.)."], "characters": [{ "id": "sergiu", "note": "Strážný prosí, ať pustíš jeho ženu.", "overit": true }, { "id": "elisa", "note": "Doklady nejsou kompletní – pustíš = citace.", "overit": true }], "warnings": ["Číslo pasu na povolení musí sedět s pasem."] },
-    { "n": 5, "events": ["Útok na přechod, směna může skončit dřív."], "characters": [], "warnings": ["Pracuj rychle, plat je za každého odbaveného."], "overit": true },
-    { "n": 6, "events": ["Občané předkládají občanský průkaz.", "Pracovníci předkládají pracovní povolení (M.O.L.)."], "characters": [], "warnings": ["Okres na OP musí být jeden z 8 okrsků."] },
-    { "n": 7, "events": ["Možnost zadržet osobu (tlačítko u stolu).", "První kontakt EZIC – posel předá vzkaz."], "characters": [{ "id": "jorji", "note": "Ručně kreslený pas – zamítnout nebo zadržet.", "overit": true }, { "id": "messenger", "note": "Nech si vzkaz.", "overit": true }], "warnings": ["Pašované zbraně / drogy → zadržet."] },
-    { "n": 8, "events": ["Diplomaté potřebují diplomatickou autorizaci."], "characters": [], "warnings": ["Autorizace musí uvádět Arstotzku v seznamu přístupu."] },
-    { "n": 9, "events": ["Všechny Kolechijce prohledej skenerem."], "characters": [], "warnings": ["Kolechie = vždy skener, nález zbraně → zadržet."] },
-    { "n": 10, "events": ["EZIC předá šifru a požádá o první úkol."], "characters": [], "warnings": [], "overit": true },
-    { "n": 11, "events": ["Kontrola pečetí na dokladech (viz panel pečetí)."], "characters": [{ "id": "vonel", "note": "Inspektor ministerstva sleduje tvou práci.", "overit": true }], "warnings": ["Chybějící nebo cizí pečeť = padělek → zamítnout."] },
-    { "n": 12, "events": ["Cizinci předkládají doplněk k průkazu (výška, váha, popis).", "Na stole přibyla váha."], "characters": [{ "id": "jorji", "note": "Platný pas, chybí povolení.", "overit": true }], "warnings": ["Rozdíl hmotnosti vůči dokladu → skener."] },
-    { "n": 13, "events": [], "characters": [{ "id": "dari", "note": "Nabízí vizitku podniku – token.", "overit": true }], "warnings": [] },
-    { "n": 14, "events": ["Bulletin obsahuje fotky hledaných osob.", "EZIC: úkol s jedem."], "characters": [], "warnings": ["Hledaný → zadržet, i když má doklady v pořádku."], "wanted": 3 },
-    { "n": 15, "events": ["Žadatelé o azyl předkládají udělení azylu.", "Otisky prstů: porovnej s dokladem."], "characters": [], "warnings": ["Otisky nesedí → zadržet."], "wanted": 3 },
-    { "n": 16, "events": [], "characters": [{ "id": "calensk", "note": "Požádá o zadržení konkrétních lidí za úplatek.", "overit": true }], "warnings": ["Úplatky = riziko při auditu."], "wanted": 3 },
-    { "n": 17, "events": ["Útok u přechodu – otevřena zbrojní skříňka (uspávací a ostrá puška)."], "characters": [], "warnings": ["Střelba na nevinné → trest. Mířit jen na útočníky."], "wanted": 3, "overit": true },
-    { "n": 18, "events": ["EZIC: třetí úkol."], "characters": [], "warnings": [], "wanted": 3, "overit": true },
-    { "n": 19, "events": [], "characters": [{ "id": "jorji", "note": "Vrací se s dalším dokladem.", "overit": true }], "warnings": [], "wanted": 3 },
-    { "n": 20, "events": ["Epidemie obrny – všichni cizinci předkládají očkovací průkaz."], "characters": [], "warnings": ["Očkování proti obrně musí být platné (do 3 let)."], "wanted": 3, "overit": true },
-    { "n": 21, "events": ["Embargo: žádný vstup občanů Imporu."], "characters": [], "warnings": ["Impor → zamítnout bez ohledu na doklady."], "wanted": 3, "overit": true },
-    { "n": 22, "events": [], "characters": [], "warnings": [], "wanted": 3 },
-    { "n": 23, "events": ["EZIC: čtvrtý úkol."], "characters": [], "warnings": [], "wanted": 3, "overit": true },
-    { "n": 24, "events": ["Poslední den vstupního povolení a doplňku k průkazu.", "Poslední den povinné prohlídky Kolechijců."], "characters": [], "warnings": [], "wanted": 3 },
-    { "n": 25, "events": ["Přístupové povolení nahrazuje vstupní povolení i doplněk."], "characters": [{ "id": "sergiu", "note": "Další setkání se strážným.", "overit": true }], "warnings": ["Na přístupovém povolení kontroluj váhu i popis."], "wanted": 3, "overit": true },
-    { "n": 26, "events": ["Pasy občanů z okrsku Altan zabav (razítko zabavení)."], "characters": [], "warnings": ["Zabavené pasy se dají využít při útěku (endingy)."], "wanted": 3, "overit": true },
-    { "n": 27, "events": ["EZIC: pátý úkol."], "characters": [], "warnings": [], "wanted": 3, "overit": true },
-    { "n": 28, "events": ["Žádný vstup ze Spojené federace."], "characters": [], "warnings": [], "wanted": 3, "overit": true },
-    { "n": 29, "events": [], "characters": [], "warnings": ["Připrav se na konec měsíce – zkontroluj rozpočet a rodinu."], "wanted": 3 },
-    { "n": 30, "events": ["Poslední šance připravit útěk (pasy + lístky)."], "characters": [{ "id": "jorji", "note": "Může pomoci s útěkem do Obristánu.", "overit": true }], "warnings": [], "wanted": 3, "overit": true },
-    { "n": 31, "events": ["Poslední den. Útok EZIC na přechod – rozhodne ending."], "characters": [], "warnings": ["Výsledek závisí na počtu splněných EZIC úkolů a tvých rozhodnutích."], "wanted": 3, "overit": true }
+    {
+      "n": 1,
+      "events": [
+        "Nástup na hraniční přechod Grestin po výhře v pracovní loterii.",
+        "Rodina bydlí v bytě třídy 8 ve Východním Grestinu."
+      ],
+      "characters": [],
+      "warnings": [
+        "Pouze občané Arstotzky – každého cizince zamítni."
+      ]
+    },
+    {
+      "n": 2,
+      "events": [
+        "Hranice se otevírá cizincům.",
+        "Nový režim kontroly: označ dvě nesouhlasící položky a zeptej se."
+      ],
+      "characters": [],
+      "warnings": [
+        "Prošlý pas nebo neexistující město vydání → zamítnout."
+      ]
+    },
+    {
+      "n": 3,
+      "events": [
+        "Cizinci potřebují vstupní lístek s dnešním datem."
+      ],
+      "characters": [
+        {
+          "id": "jorji",
+          "note": "Přijde bez pasu. Zamítnout.",
+          "overit": true
+        }
+      ],
+      "warnings": [
+        "Datum na lístku musí být 25. 11."
+      ]
+    },
+    {
+      "n": 4,
+      "events": [
+        "Lístek nahrazuje vstupní povolení (M.O.A.)."
+      ],
+      "characters": [
+        {
+          "id": "sergiu",
+          "note": "Strážný prosí, ať pustíš jeho ženu.",
+          "overit": true
+        },
+        {
+          "id": "elisa",
+          "note": "Doklady nejsou kompletní – pustíš = citace.",
+          "overit": true
+        }
+      ],
+      "warnings": [
+        "Číslo pasu na povolení musí sedět s pasem."
+      ]
+    },
+    {
+      "n": 5,
+      "events": [
+        "Útok na přechod, směna může skončit dřív."
+      ],
+      "characters": [],
+      "warnings": [
+        "Pracuj rychle, plat je za každého odbaveného."
+      ],
+      "overit": true
+    },
+    {
+      "n": 6,
+      "events": [
+        "Občané předkládají občanský průkaz.",
+        "Pracovníci předkládají pracovní povolení (M.O.L.)."
+      ],
+      "characters": [],
+      "warnings": [
+        "Okres na OP musí být jeden z 8 okrsků."
+      ]
+    },
+    {
+      "n": 7,
+      "events": [
+        "Možnost zadržet osobu (tlačítko u stolu).",
+        "První kontakt EZIC – posel předá vzkaz."
+      ],
+      "characters": [
+        {
+          "id": "jorji",
+          "note": "Ručně kreslený pas – zamítnout nebo zadržet.",
+          "overit": true
+        },
+        {
+          "id": "messenger",
+          "note": "Nech si vzkaz.",
+          "overit": true
+        }
+      ],
+      "warnings": [
+        "Pašované zbraně / drogy → zadržet."
+      ]
+    },
+    {
+      "n": 8,
+      "events": [
+        "Diplomaté potřebují diplomatickou autorizaci."
+      ],
+      "characters": [],
+      "warnings": [
+        "Autorizace musí uvádět Arstotzku v seznamu přístupu."
+      ]
+    },
+    {
+      "n": 9,
+      "events": [
+        "Všechny Kolechijce prohledej skenerem."
+      ],
+      "characters": [],
+      "warnings": [
+        "Kolechie = vždy skener, nález zbraně → zadržet."
+      ]
+    },
+    {
+      "n": 10,
+      "events": [
+        "EZIC předá šifru a požádá o první úkol."
+      ],
+      "characters": [],
+      "warnings": [],
+      "overit": true
+    },
+    {
+      "n": 11,
+      "events": [
+        "Kontrola pečetí na dokladech (viz panel pečetí)."
+      ],
+      "characters": [
+        {
+          "id": "vonel",
+          "note": "Inspektor ministerstva sleduje tvou práci.",
+          "overit": true
+        }
+      ],
+      "warnings": [
+        "Chybějící nebo cizí pečeť = padělek → zamítnout."
+      ]
+    },
+    {
+      "n": 12,
+      "events": [
+        "Cizinci předkládají doplněk k průkazu (výška, váha, popis).",
+        "Na stole přibyla váha."
+      ],
+      "characters": [
+        {
+          "id": "jorji",
+          "note": "Platný pas, chybí povolení.",
+          "overit": true
+        }
+      ],
+      "warnings": [
+        "Rozdíl hmotnosti vůči dokladu → skener."
+      ]
+    },
+    {
+      "n": 13,
+      "events": [],
+      "characters": [
+        {
+          "id": "dari",
+          "note": "Nabízí vizitku podniku – token.",
+          "overit": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "n": 14,
+      "events": [
+        "Bulletin obsahuje fotky hledaných osob.",
+        "EZIC: úkol s jedem."
+      ],
+      "characters": [],
+      "warnings": [
+        "Hledaný → zadržet, i když má doklady v pořádku."
+      ],
+      "wanted": 3
+    },
+    {
+      "n": 15,
+      "events": [
+        "Žadatelé o azyl předkládají udělení azylu.",
+        "Otisky prstů: porovnej s dokladem."
+      ],
+      "characters": [],
+      "warnings": [
+        "Otisky nesedí → zadržet."
+      ],
+      "wanted": 3
+    },
+    {
+      "n": 16,
+      "events": [],
+      "characters": [
+        {
+          "id": "calensk",
+          "note": "Požádá o zadržení konkrétních lidí za úplatek.",
+          "overit": true
+        }
+      ],
+      "warnings": [
+        "Úplatky = riziko při auditu."
+      ],
+      "wanted": 3
+    },
+    {
+      "n": 17,
+      "events": [
+        "Útok u přechodu – otevřena zbrojní skříňka (uspávací a ostrá puška)."
+      ],
+      "characters": [],
+      "warnings": [
+        "Střelba na nevinné → trest. Mířit jen na útočníky."
+      ],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 18,
+      "events": [
+        "EZIC: třetí úkol."
+      ],
+      "characters": [],
+      "warnings": [],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 19,
+      "events": [],
+      "characters": [
+        {
+          "id": "jorji",
+          "note": "Vrací se s dalším dokladem.",
+          "overit": true
+        }
+      ],
+      "warnings": [],
+      "wanted": 3
+    },
+    {
+      "n": 20,
+      "events": [
+        "Epidemie obrny – všichni cizinci předkládají očkovací průkaz."
+      ],
+      "characters": [],
+      "warnings": [
+        "Očkování proti obrně musí být platné (do 3 let)."
+      ],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 21,
+      "events": [
+        "Embargo: žádný vstup občanů Imporu."
+      ],
+      "characters": [],
+      "warnings": [
+        "Impor → zamítnout bez ohledu na doklady."
+      ],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 22,
+      "events": [],
+      "characters": [],
+      "warnings": [],
+      "wanted": 3
+    },
+    {
+      "n": 23,
+      "events": [
+        "EZIC: čtvrtý úkol."
+      ],
+      "characters": [],
+      "warnings": [],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 24,
+      "events": [
+        "Poslední den vstupního povolení a doplňku k průkazu.",
+        "Poslední den povinné prohlídky Kolechijců."
+      ],
+      "characters": [],
+      "warnings": [],
+      "wanted": 3
+    },
+    {
+      "n": 25,
+      "events": [
+        "Přístupové povolení nahrazuje vstupní povolení i doplněk."
+      ],
+      "characters": [
+        {
+          "id": "sergiu",
+          "note": "Další setkání se strážným.",
+          "overit": true
+        }
+      ],
+      "warnings": [
+        "Na přístupovém povolení kontroluj váhu i popis."
+      ],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 26,
+      "events": [
+        "Pasy občanů z okrsku Altan zabav (razítko zabavení)."
+      ],
+      "characters": [],
+      "warnings": [
+        "Zabavené pasy se dají využít při útěku (endingy)."
+      ],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 27,
+      "events": [
+        "EZIC: pátý úkol."
+      ],
+      "characters": [],
+      "warnings": [],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 28,
+      "events": [
+        "Žádný vstup ze Spojené federace."
+      ],
+      "characters": [],
+      "warnings": [],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 29,
+      "events": [],
+      "characters": [],
+      "warnings": [
+        "Připrav se na konec měsíce – zkontroluj rozpočet a rodinu."
+      ],
+      "wanted": 3
+    },
+    {
+      "n": 30,
+      "events": [
+        "Poslední šance připravit útěk (pasy + lístky)."
+      ],
+      "characters": [
+        {
+          "id": "jorji",
+          "note": "Může pomoci s útěkem do Obristánu.",
+          "overit": true
+        }
+      ],
+      "warnings": [],
+      "wanted": 3,
+      "overit": true
+    },
+    {
+      "n": 31,
+      "events": [
+        "Poslední den. Útok EZIC na přechod – rozhodne ending."
+      ],
+      "characters": [],
+      "warnings": [
+        "Výsledek závisí na počtu splněných EZIC úkolů a tvých rozhodnutích."
+      ],
+      "wanted": 3,
+      "overit": true
+    }
   ],
-
   "characters": [
-    { "id": "jorji", "name": "Jorji Costava", "from": "obristan" },
-    { "id": "sergiu", "name": "Sergiu Volda", "from": "arstotzka" },
-    { "id": "elisa", "name": "Elisa Katsenja", "from": "republia" },
-    { "id": "messenger", "name": "Posel EZIC", "from": null },
-    { "id": "vonel", "name": "M. Vonel", "from": "arstotzka" },
-    { "id": "dari", "name": "Dari Ludum", "from": "arstotzka" },
-    { "id": "calensk", "name": "Calensk", "from": "arstotzka" }
+    {
+      "id": "jorji",
+      "name": "Jorji Costava",
+      "from": "obristan"
+    },
+    {
+      "id": "sergiu",
+      "name": "Sergiu Volda",
+      "from": "arstotzka"
+    },
+    {
+      "id": "elisa",
+      "name": "Elisa Katsenja",
+      "from": "republia"
+    },
+    {
+      "id": "messenger",
+      "name": "Posel EZIC",
+      "from": null
+    },
+    {
+      "id": "vonel",
+      "name": "M. Vonel",
+      "from": "arstotzka"
+    },
+    {
+      "id": "dari",
+      "name": "Dari Ludum",
+      "from": "arstotzka"
+    },
+    {
+      "id": "calensk",
+      "name": "Calensk",
+      "from": "arstotzka"
+    }
   ],
-
   "ezic": [
-    { "id": "ezic-0", "day": 7, "counts": false, "task": "Přijmi vzkaz od posla (nic nespouštíš).", "overit": true },
-    { "id": "ezic-1", "day": 10, "counts": true, "task": "Pusť agenty, kteří se prokážou šifrou.", "overit": true },
-    { "id": "ezic-2", "day": 14, "counts": true, "task": "Vlož jed do dokladů označené osoby.", "overit": true },
-    { "id": "ezic-3", "day": 18, "counts": true, "task": "Pusť agenta bez kompletních dokladů.", "overit": true },
-    { "id": "ezic-4", "day": 23, "counts": true, "task": "Zastřel označeného muže zbraní ze skříňky.", "overit": true },
-    { "id": "ezic-5", "day": 27, "counts": true, "task": "Pusť posledního agenta před útokem.", "overit": true }
+    {
+      "id": "ezic-0",
+      "day": 7,
+      "counts": false,
+      "task": "Přijmi vzkaz od posla (nic nespouštíš).",
+      "overit": true
+    },
+    {
+      "id": "ezic-1",
+      "day": 10,
+      "counts": true,
+      "task": "Pusť agenty, kteří se prokážou šifrou.",
+      "overit": true
+    },
+    {
+      "id": "ezic-2",
+      "day": 14,
+      "counts": true,
+      "task": "Vlož jed do dokladů označené osoby.",
+      "overit": true
+    },
+    {
+      "id": "ezic-3",
+      "day": 18,
+      "counts": true,
+      "task": "Pusť agenta bez kompletních dokladů.",
+      "overit": true
+    },
+    {
+      "id": "ezic-4",
+      "day": 23,
+      "counts": true,
+      "task": "Zastřel označeného muže zbraní ze skříňky.",
+      "overit": true
+    },
+    {
+      "id": "ezic-5",
+      "day": 27,
+      "counts": true,
+      "task": "Pusť posledního agenta před útokem.",
+      "overit": true
+    }
   ],
-
   "ezicOutcomes": [
-    { "min": 0, "max": 1, "level": "low", "text": "EZIC tě nepovažuje za spojence. Cesta k endingu „Sláva Arstotzce“ nebo útěk.", "endings": [19, 20] },
-    { "min": 2, "max": 3, "level": "mid", "text": "Polovičatá spolupráce – riziko, že tě EZIC nebo ministerstvo odhalí.", "endings": [14, 15, 16] },
-    { "min": 4, "max": 5, "level": "high", "text": "EZIC ti věří. Ve dni 31 rozhoduje ending „Sláva EZIC“.", "endings": [18] }
+    {
+      "min": 0,
+      "max": 1,
+      "level": "low",
+      "text": "EZIC tě nepovažuje za spojence. Cesta k endingu „Sláva Arstotzce“ nebo útěk.",
+      "endings": [
+        19,
+        20
+      ]
+    },
+    {
+      "min": 2,
+      "max": 3,
+      "level": "mid",
+      "text": "Polovičatá spolupráce – riziko, že tě EZIC nebo ministerstvo odhalí.",
+      "endings": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "min": 4,
+      "max": 5,
+      "level": "high",
+      "text": "EZIC ti věří. Ve dni 31 rozhoduje ending „Sláva EZIC“.",
+      "endings": [
+        18
+      ]
+    }
   ],
-
   "tokens": [
-    { "id": "tok-ezic-note", "day": 7, "name": "Vzkaz EZIC", "how": "Ponech si vzkaz od posla.", "overit": true },
-    { "id": "tok-cipher", "day": 10, "name": "Šifra EZIC", "how": "Dostaneš od EZIC, slouží k rozpoznání agentů.", "overit": true },
-    { "id": "tok-pink-card", "day": 13, "name": "Vizitka podniku", "how": "Nech Dariho projít, nechá ti vizitku.", "overit": true },
-    { "id": "tok-poison", "day": 14, "name": "Jed EZIC", "how": "Součást EZIC úkolu.", "overit": true },
-    { "id": "tok-locker-key", "day": 17, "name": "Klíč od zbrojní skříňky", "how": "Po útoku na přechod.", "overit": true },
-    { "id": "tok-altan-pass", "day": 26, "name": "Zabavené pasy", "how": "Ponech si pasy z Altanu pro útěk.", "overit": true },
-    { "id": "tok-obr-tickets", "day": 30, "name": "Lístky do Obristánu", "how": "Pomoc od Jorjiho.", "overit": true }
+    {
+      "id": "tok-ezic-note",
+      "day": 7,
+      "name": "Vzkaz EZIC",
+      "how": "Ponech si vzkaz od posla.",
+      "overit": true
+    },
+    {
+      "id": "tok-cipher",
+      "day": 10,
+      "name": "Šifra EZIC",
+      "how": "Dostaneš od EZIC, slouží k rozpoznání agentů.",
+      "overit": true
+    },
+    {
+      "id": "tok-pink-card",
+      "day": 13,
+      "name": "Vizitka podniku",
+      "how": "Nech Dariho projít, nechá ti vizitku.",
+      "overit": true
+    },
+    {
+      "id": "tok-poison",
+      "day": 14,
+      "name": "Jed EZIC",
+      "how": "Součást EZIC úkolu.",
+      "overit": true
+    },
+    {
+      "id": "tok-locker-key",
+      "day": 17,
+      "name": "Klíč od zbrojní skříňky",
+      "how": "Po útoku na přechod.",
+      "overit": true
+    },
+    {
+      "id": "tok-altan-pass",
+      "day": 26,
+      "name": "Zabavené pasy",
+      "how": "Ponech si pasy z Altanu pro útěk.",
+      "overit": true
+    },
+    {
+      "id": "tok-obr-tickets",
+      "day": 30,
+      "name": "Lístky do Obristánu",
+      "how": "Pomoc od Jorjiho.",
+      "overit": true
+    }
   ],
-
   "endings": [
-    { "n": 1, "cat": "arrest", "title": "Dluhy", "condition": "Na konci dne máš záporný zůstatek.", "overit": true },
-    { "n": 2, "cat": "death", "title": "Prázdný byt", "condition": "Zemřou všichni členové rodiny.", "overit": true },
-    { "n": 3, "cat": "arrest", "title": "Nedbalost", "condition": "Příliš mnoho citací během jednoho dne/měsíce.", "overit": true },
-    { "n": 4, "cat": "ezic", "title": "Nalezený vzkaz", "condition": "Při prohlídce bytu najdou materiály EZIC.", "overit": true },
-    { "n": 5, "cat": "arrest", "title": "Nelegální příjem", "condition": "Audit odhalí úplatky / nevysvětlitelné peníze.", "overit": true },
-    { "n": 6, "cat": "death", "title": "Útok", "condition": "Zahyneš při útoku na přechod.", "overit": true },
-    { "n": 7, "cat": "arrest", "title": "Vražda", "condition": "Zastřelíš nevinného zbraní ze skříňky.", "overit": true },
-    { "n": 8, "cat": "arrest", "title": "Pašované doklady", "condition": "U tebe najdou zabavené pasy bez důvodu.", "overit": true },
-    { "n": 9, "cat": "ezic", "title": "Zrádce", "condition": "Ministerstvo odhalí spolupráci s EZIC.", "overit": true },
-    { "n": 10, "cat": "escape", "title": "Zadržen na hranici", "condition": "Útěk bez platných dokladů pro všechny.", "overit": true },
-    { "n": 11, "cat": "escape", "title": "Útěk sám", "condition": "Utečeš do Obristánu bez rodiny.", "overit": true },
-    { "n": 12, "cat": "escape", "title": "Útěk s částí rodiny", "condition": "Doklady jen pro část rodiny.", "overit": true },
-    { "n": 13, "cat": "escape", "title": "Útěk s rodinou", "condition": "Pasy a lístky pro celou rodinu.", "overit": true },
-    { "n": 14, "cat": "ezic", "title": "Pomsta EZIC", "condition": "Zradíš EZIC poté, co jsi začal spolupracovat.", "overit": true },
-    { "n": 15, "cat": "ezic", "title": "Neúspěšný převrat", "condition": "Málo splněných EZIC úkolů, útok selže.", "overit": true },
-    { "n": 16, "cat": "death", "title": "Poprava", "condition": "Zadržen jako spoluviník útoku.", "overit": true },
-    { "n": 17, "cat": "arrest", "title": "Odhalený útěk", "condition": "Plán útěku prozrazen před dnem 31.", "overit": true },
-    { "n": 18, "cat": "ezic", "title": "Sláva EZIC", "condition": "Splníš (téměř) všechny EZIC úkoly a útok uspěje.", "overit": true },
-    { "n": 19, "cat": "loyal", "title": "Věrný služebník", "condition": "Zůstaneš loajální, ale s výhradami (citace / ztráty).", "overit": true },
-    { "n": 20, "cat": "loyal", "title": "Sláva Arstotzce", "condition": "Přežiješ do dne 31 a zůstaneš věrný státu.", "overit": true }
+    {
+      "n": 1,
+      "cat": "arrest",
+      "title": "Dluhy",
+      "condition": "Na konci dne máš záporný zůstatek.",
+      "overit": true
+    },
+    {
+      "n": 2,
+      "cat": "death",
+      "title": "Prázdný byt",
+      "condition": "Zemřou všichni členové rodiny.",
+      "overit": true
+    },
+    {
+      "n": 3,
+      "cat": "arrest",
+      "title": "Nedbalost",
+      "condition": "Příliš mnoho citací během jednoho dne/měsíce.",
+      "overit": true
+    },
+    {
+      "n": 4,
+      "cat": "ezic",
+      "title": "Nalezený vzkaz",
+      "condition": "Při prohlídce bytu najdou materiály EZIC.",
+      "overit": true
+    },
+    {
+      "n": 5,
+      "cat": "arrest",
+      "title": "Nelegální příjem",
+      "condition": "Audit odhalí úplatky / nevysvětlitelné peníze.",
+      "overit": true
+    },
+    {
+      "n": 6,
+      "cat": "death",
+      "title": "Útok",
+      "condition": "Zahyneš při útoku na přechod.",
+      "overit": true
+    },
+    {
+      "n": 7,
+      "cat": "arrest",
+      "title": "Vražda",
+      "condition": "Zastřelíš nevinného zbraní ze skříňky.",
+      "overit": true
+    },
+    {
+      "n": 8,
+      "cat": "arrest",
+      "title": "Pašované doklady",
+      "condition": "U tebe najdou zabavené pasy bez důvodu.",
+      "overit": true
+    },
+    {
+      "n": 9,
+      "cat": "ezic",
+      "title": "Zrádce",
+      "condition": "Ministerstvo odhalí spolupráci s EZIC.",
+      "overit": true
+    },
+    {
+      "n": 10,
+      "cat": "escape",
+      "title": "Zadržen na hranici",
+      "condition": "Útěk bez platných dokladů pro všechny.",
+      "overit": true
+    },
+    {
+      "n": 11,
+      "cat": "escape",
+      "title": "Útěk sám",
+      "condition": "Utečeš do Obristánu bez rodiny.",
+      "overit": true
+    },
+    {
+      "n": 12,
+      "cat": "escape",
+      "title": "Útěk s částí rodiny",
+      "condition": "Doklady jen pro část rodiny.",
+      "overit": true
+    },
+    {
+      "n": 13,
+      "cat": "escape",
+      "title": "Útěk s rodinou",
+      "condition": "Pasy a lístky pro celou rodinu.",
+      "overit": true
+    },
+    {
+      "n": 14,
+      "cat": "ezic",
+      "title": "Pomsta EZIC",
+      "condition": "Zradíš EZIC poté, co jsi začal spolupracovat.",
+      "overit": true
+    },
+    {
+      "n": 15,
+      "cat": "ezic",
+      "title": "Neúspěšný převrat",
+      "condition": "Málo splněných EZIC úkolů, útok selže.",
+      "overit": true
+    },
+    {
+      "n": 16,
+      "cat": "death",
+      "title": "Poprava",
+      "condition": "Zadržen jako spoluviník útoku.",
+      "overit": true
+    },
+    {
+      "n": 17,
+      "cat": "arrest",
+      "title": "Odhalený útěk",
+      "condition": "Plán útěku prozrazen před dnem 31.",
+      "overit": true
+    },
+    {
+      "n": 18,
+      "cat": "ezic",
+      "title": "Sláva EZIC",
+      "condition": "Splníš (téměř) všechny EZIC úkoly a útok uspěje.",
+      "overit": true
+    },
+    {
+      "n": 19,
+      "cat": "loyal",
+      "title": "Věrný služebník",
+      "condition": "Zůstaneš loajální, ale s výhradami (citace / ztráty).",
+      "overit": true
+    },
+    {
+      "n": 20,
+      "cat": "loyal",
+      "title": "Sláva Arstotzce",
+      "condition": "Přežiješ do dne 31 a zůstaneš věrný státu.",
+      "overit": true
+    }
+  ],
+  "achievementsMeta": {
+    "note": "Názvy jsou popisné (pracovní), ne oficiální. Oficiální názvy a popisy doplň importem: npm run import-achievements -- seznam.txt",
+    "general": [
+      "Hra si pamatuje každý odehraný den – z menu příběhu můžeš začít znovu od libovolného dosaženého dne. Před větvením (EZIC, útěk, střelba) si zapamatuj den a vrať se.",
+      "Nejdřív dohraj čistý věrný průchod (ending 20), pak větvi z pozdějších dnů – ušetříš desítky hodin.",
+      "Endingy, které hru ukončí (zatčení, smrt rodiny, dluhy), dělej až nakonec z co nejpozdějšího dne.",
+      "Achievementy označené „lze propásnout“ hlídej v den, kdy nastanou – jinak musíš den opakovat.",
+      "Odškrtávej si splněné zde – stav se ukládá v prohlížeči stejně jako EZIC checklist."
+    ]
+  },
+  "achievements": [
+    {
+      "id": "ach-glory",
+      "name": "Věrný až do konce",
+      "cat": "ending",
+      "days": [
+        31
+      ],
+      "missable": false,
+      "endings": [
+        20
+      ],
+      "steps": [
+        "Neplň žádný EZIC úkol (nebo je zraď).",
+        "Udrž rodinu naživu a rozpočet v plusu až do dne 31.",
+        "Ve dni 31 zastav útok / neotevírej EZIC cestu."
+      ],
+      "tip": "Základní průchod – udělej ho jako první.",
+      "overit": true
+    },
+    {
+      "id": "ach-ezic",
+      "name": "Vítězství EZIC",
+      "cat": "ezic",
+      "days": [
+        10,
+        14,
+        18,
+        23,
+        27,
+        31
+      ],
+      "missable": true,
+      "endings": [
+        18
+      ],
+      "steps": [
+        "Splň všech 5 EZIC úkolů (viz počítadlo EZIC).",
+        "Nenech se odhalit při auditu (neschovávej doma důkazy).",
+        "Ve dni 31 pomoz útoku."
+      ],
+      "tip": "Větvi od dne 7 po prvním kontaktu EZIC.",
+      "overit": true
+    },
+    {
+      "id": "ach-escape-family",
+      "name": "Útěk s celou rodinou",
+      "cat": "escape",
+      "days": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "missable": true,
+      "endings": [
+        13
+      ],
+      "steps": [
+        "Od dne 26 si nech zabavené pasy z Altanu – potřebuješ jeden pro každého člena rodiny.",
+        "Získej vstupní lístky do Obristánu (Jorji).",
+        "Před koncem dne 30/31 zvol útěk."
+      ],
+      "tip": "Pasy se vybírají podle pohlaví/věku členů rodiny – ověř ve hře.",
+      "overit": true
+    },
+    {
+      "id": "ach-escape-alone",
+      "name": "Útěk o samotě",
+      "cat": "escape",
+      "days": [
+        30,
+        31
+      ],
+      "missable": false,
+      "endings": [
+        11
+      ],
+      "steps": [
+        "Měj pas a lístek jen pro sebe.",
+        "Zvol útěk."
+      ],
+      "tip": "Udělej po ach-escape-family ze stejného dne.",
+      "overit": true
+    },
+    {
+      "id": "ach-all-endings",
+      "name": "Všech 20 konců",
+      "cat": "ending",
+      "days": [
+        31
+      ],
+      "missable": false,
+      "endings": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "steps": [
+        "Projdi seznam na stránce Endingy a odškrtávej.",
+        "Krátké neúspěšné konce (dluhy, zatčení) dělej z pozdních dnů."
+      ],
+      "tip": "Viz sekce Doporučený postup.",
+      "overit": true
+    },
+    {
+      "id": "ach-endless",
+      "name": "Nekonečný režim",
+      "cat": "other",
+      "days": [
+        31
+      ],
+      "missable": false,
+      "endings": [
+        20
+      ],
+      "steps": [
+        "Dohraj příběh dobrým koncem – odemkne se kód / režim nekonečné směny.",
+        "V menu otevři nekonečný režim a odehraj směnu."
+      ],
+      "tip": "Kód z dobrého konce si zapiš.",
+      "overit": true
+    },
+    {
+      "id": "ach-family",
+      "name": "Nikdo nezemřel",
+      "cat": "family",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "missable": false,
+      "steps": [
+        "Každý večer plať jídlo a topení, nemocným kup léky.",
+        "Nenechej klesnout rozpočet – při problémech vynech topení jen na 1 noc.",
+        "Na konci měsíce musí žít celá rodina."
+      ],
+      "tip": "Ve dnech s nízkým výdělkem pracuj rychleji – plat je za kus.",
+      "overit": true
+    },
+    {
+      "id": "ach-money",
+      "name": "Úspory",
+      "cat": "money",
+      "days": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "missable": false,
+      "steps": [
+        "Odbav co nejvíc lidí denně (rychlá kontrola, méně výslechů).",
+        "Vyhýbej se citacím po 2. upozornění.",
+        "Úplatky zvyšují příjem, ale riskuješ audit (ending)."
+      ],
+      "tip": "Přesnou částku ověř v oficiálním popisu achievementu.",
+      "overit": true
+    },
+    {
+      "id": "ach-perfect",
+      "name": "Den bez chyby",
+      "cat": "work",
+      "days": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "missable": false,
+      "steps": [
+        "Odehraj celý den bez jediné citace.",
+        "Nejsnazší v raných dnech (málo dokladů)."
+      ],
+      "tip": "Den 2–4 je ideální.",
+      "overit": true
+    },
+    {
+      "id": "ach-elisa",
+      "name": "Pomoc strážnému",
+      "cat": "story",
+      "days": [
+        4
+      ],
+      "missable": true,
+      "steps": [
+        "Ve dni 4 pusť Sergiuovu ženu Elisu, i když jí chybí doklad.",
+        "Vezmi si citaci."
+      ],
+      "tip": "Lze propásnout – jen jeden den.",
+      "overit": true
+    },
+    {
+      "id": "ach-jorji",
+      "name": "Jorjiho přítel",
+      "cat": "story",
+      "days": [
+        3,
+        7,
+        12,
+        19,
+        30
+      ],
+      "missable": true,
+      "steps": [
+        "Při každé návštěvě Jorjiho rozhodni ve shodě s achievementem (pustit / nezadržet).",
+        "Ve dni 30 přijmi jeho pomoc."
+      ],
+      "tip": "Jorji přichází opakovaně, sleduj dny v seznamu.",
+      "overit": true
+    },
+    {
+      "id": "ach-detain",
+      "name": "Zadržení",
+      "cat": "work",
+      "days": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "missable": false,
+      "steps": [
+        "Od dne 7 zadržuj osoby s padělky, kontrabandem nebo hledané z bulletinu.",
+        "Za zadržení může být odměna od strážných (bonus)."
+      ],
+      "tip": "Kombinuj s kontrolou hledaných od dne 14.",
+      "overit": true
+    },
+    {
+      "id": "ach-sniper",
+      "name": "Ostrostřelec",
+      "cat": "weapons",
+      "days": [
+        17,
+        23,
+        31
+      ],
+      "missable": true,
+      "steps": [
+        "Po otevření zbrojní skříňky (den 17) zastřel útočníka ostrou puškou dřív, než doběhne.",
+        "Nestřílej do nevinných (ending 7)."
+      ],
+      "tip": "Míři na pohyblivé cíle s předstihem.",
+      "overit": true
+    },
+    {
+      "id": "ach-tranq",
+      "name": "Uspávačka",
+      "cat": "weapons",
+      "days": [
+        17,
+        23,
+        31
+      ],
+      "missable": true,
+      "steps": [
+        "Při útoku použij uspávací pušku místo ostré.",
+        "Zasáhni všechny útočníky."
+      ],
+      "tip": "Stejné dny jako Ostrostřelec – opakuj den pro druhou variantu.",
+      "overit": true
+    },
+    {
+      "id": "ach-tokens",
+      "name": "Sběratel",
+      "cat": "tokens",
+      "days": [
+        7,
+        10,
+        13,
+        14,
+        17,
+        26,
+        30
+      ],
+      "missable": true,
+      "steps": [
+        "Odškrtej všechny tokeny v referenci.",
+        "Tokeny zmizí, pokud je vyhodíš nebo je najdou při auditu."
+      ],
+      "tip": "Sbírej v čistém průchodu, kde neriskuješ prohlídku.",
+      "overit": true
+    },
+    {
+      "id": "ach-pinkvice",
+      "name": "Vizitka podniku",
+      "cat": "story",
+      "days": [
+        13
+      ],
+      "missable": true,
+      "steps": [
+        "Ve dni 13 pusť Dariho Luduma a nech si vizitku.",
+        "Další návštěvy podniku řeš podle dialogů."
+      ],
+      "overit": true
+    },
+    {
+      "id": "ach-bribe",
+      "name": "Úplatek",
+      "cat": "money",
+      "days": [
+        16
+      ],
+      "missable": true,
+      "steps": [
+        "Přijmi úplatek od Calenska (zadržení na objednávku).",
+        "Pozor: peníze navíc riskují audit."
+      ],
+      "tip": "Udělej až po čistém průchodu.",
+      "overit": true
+    },
+    {
+      "id": "ach-confiscate",
+      "name": "Zabavovač",
+      "cat": "work",
+      "days": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "missable": false,
+      "steps": [
+        "Zabav pasy všech občanů z Altanu.",
+        "Část si nech pro útěk (rodina)."
+      ],
+      "overit": true
+    },
+    {
+      "id": "ach-wanted",
+      "name": "Lovec hledaných",
+      "cat": "work",
+      "days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "missable": false,
+      "steps": [
+        "Každý den porovnej tváře s fotkami v bulletinu.",
+        "Zadrž všechny hledané osoby v jednom dni."
+      ],
+      "tip": "Hledaní mají obvykle správné doklady – rozhoduje foto.",
+      "overit": true
+    },
+    {
+      "id": "ach-scanner",
+      "name": "Kontraband",
+      "cat": "work",
+      "days": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "missable": false,
+      "steps": [
+        "Kolechijce prohledej skenerem (den 9–24).",
+        "Najdi zbraň / kontraband a zadrž."
+      ],
+      "overit": true
+    },
+    {
+      "id": "ach-family-escape-partial",
+      "name": "Část rodiny",
+      "cat": "escape",
+      "days": [
+        30,
+        31
+      ],
+      "missable": false,
+      "endings": [
+        12
+      ],
+      "steps": [
+        "Útěk s doklady jen pro část rodiny."
+      ],
+      "overit": true
+    }
+  ],
+  "achievementRoutes": [
+    {
+      "id": "route-1",
+      "title": "1. Čistý věrný průchod (den 1–31)",
+      "steps": [
+        "Bez EZIC, bez úplatků, rodina naživu, sbírej tokeny.",
+        "Ve dni 4 pomoz Elise, ve dni 13 vezmi vizitku, bez citací ve dni 2–4.",
+        "Ve dnech útoku (17, 23, 31) jednou ostrá, jednou uspávací puška – opakuj den.",
+        "Konec: ending 20 + nekonečný režim."
+      ],
+      "covers": [
+        "ach-glory",
+        "ach-endless",
+        "ach-family",
+        "ach-money",
+        "ach-perfect",
+        "ach-elisa",
+        "ach-pinkvice",
+        "ach-tokens",
+        "ach-sniper",
+        "ach-tranq",
+        "ach-detain",
+        "ach-wanted",
+        "ach-scanner",
+        "ach-confiscate"
+      ]
+    },
+    {
+      "id": "route-2",
+      "title": "2. Větev EZIC (od dne 7)",
+      "steps": [
+        "Načti den 7, přijmi vzkaz.",
+        "Splň všech 5 úkolů (dny 10, 14, 18, 23, 27).",
+        "Den 31 → ending 18."
+      ],
+      "covers": [
+        "ach-ezic"
+      ]
+    },
+    {
+      "id": "route-3",
+      "title": "3. Útěky (od dne 26)",
+      "steps": [
+        "Načti den 26, nech si pasy z Altanu.",
+        "Den 30: lístky od Jorjiho.",
+        "Útěk s celou rodinou → 13, opakuj s částí → 12, sám → 11, bez dokladů → 10."
+      ],
+      "covers": [
+        "ach-escape-family",
+        "ach-escape-alone",
+        "ach-family-escape-partial",
+        "ach-jorji"
+      ]
+    },
+    {
+      "id": "route-4",
+      "title": "4. Úklid zbylých endingů",
+      "steps": [
+        "Z pozdních dnů: dluhy (1), smrt rodiny (2), citace (3), úplatek + audit (5), střelba do nevinného (7)…",
+        "Odškrtávej na stránce Endingy."
+      ],
+      "covers": [
+        "ach-bribe",
+        "ach-all-endings"
+      ]
+    }
   ]
 }

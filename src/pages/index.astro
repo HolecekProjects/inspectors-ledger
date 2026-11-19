@@ -5,7 +5,7 @@ import { days, dayInfo, dateShort, character } from '../data/model';
 import { t, n as nm } from '../i18n';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const flagIcons = { rule: 'rule', doc: 'doc', ezic: 'ezic', token: 'token', wanted: 'wanted' } as const;
+const flagIcons = { rule: 'rule', doc: 'doc', ezic: 'ezic', token: 'token', wanted: 'wanted', ach: 'trophy' } as const;
 const tiles = days.map((d) => {
   const i = dayInfo(d);
   const newRules = i.rules.filter((r) => r.status === 'new' || r.status === 'todayOnly').map((r) => nm('rules', r.id));
@@ -13,7 +13,7 @@ const tiles = days.map((d) => {
   const text = [
     ...i.rules.map((r) => nm('rules', r.id)), ...i.docs.map((x) => nm('docs', x.id)),
     ...i.day.events, ...i.day.characters.map((c) => character(c.id)?.name ?? ''),
-    ...i.ezic.map((e) => e.task), ...i.tokens.map((x) => x.name), i.date,
+    ...i.ezic.map((e) => e.task), ...i.achievements.map((a) => a.name), ...i.tokens.map((x) => x.name), i.date,
   ].join(' ').toLowerCase();
   const summary = [...newDocs, ...newRules][0] ?? i.day.events[0] ?? '';
   return { d, i, text, summary, flags: (Object.keys(i.flags) as (keyof typeof flagIcons)[]).filter((k) => i.flags[k]) };
@@ -30,6 +30,7 @@ const tiles = days.map((d) => {
     <div class="chips" role="group" aria-label={t('ui.home.filters')}>
       <button type="button" class="btn" aria-pressed="false" data-filter="ezic"><Icon name="ezic" />{t('ui.home.fEzic')}</button>
       <button type="button" class="btn" aria-pressed="false" data-filter="token"><Icon name="token" />{t('ui.home.fToken')}</button>
+      <button type="button" class="btn" aria-pressed="false" data-filter="ach"><Icon name="trophy" />{t('ui.home.fAch')}</button>
       <button type="button" class="btn" aria-pressed="false" data-filter="rule"><Icon name="rule" />{t('ui.home.fRule')}</button>
     </div>
   </div>

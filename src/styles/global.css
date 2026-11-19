@@ -244,3 +244,14 @@ th { font-weight: 700; }
   .btn, .day-tile a { transition: border-color 0.15s; }
 }
 .docs-h { display: flex; align-items: center; gap: 0.4rem; color: var(--accent); }
+.flag-ach { background: var(--surface-2); color: var(--ok); }
+.ach-progress progress { flex: 1 1 8rem; height: 0.8rem; accent-color: var(--ok); }
+.ach-note { font-size: 0.85rem; margin: 0.4rem 0 0; }
+.ending.cat-family, .ending.cat-money { border-left-color: var(--ok); }
+.ending.cat-weapons, .ending.cat-work { border-left-color: var(--warn); }
+.ending.cat-story, .ending.cat-tokens, .ending.cat-other, .ending.cat-ending { border-left-color: var(--accent); }
+.ending details { font-size: 0.88rem; }
+.ending summary { cursor: pointer; min-height: 32px; padding: 0.2rem 0; font-weight: 600; }
+.ending .chips { align-items: center; font-size: 0.85rem; margin: 0.3rem 0; }
+.route h3 { margin-top: 0.4rem; }
+.route ol { padding-left: 1.3em; margin: 0 0 0.3rem; }

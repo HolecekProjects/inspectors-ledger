@@ -7,8 +7,16 @@
     "dataNote": "Data jsou sestavena z paměti, položky s „?“ ověř ve hře.",
     "unverified": "neověřeno",
     "skip": "Přeskočit na obsah",
-    "nav": { "home": "Dny", "endings": "Endingy", "reference": "Reference", "main": "Hlavní navigace" },
-    "theme": { "toggle": "Přepnout tmavý / světlý režim" },
+    "nav": {
+      "home": "Dny",
+      "endings": "Endingy",
+      "reference": "Reference",
+      "main": "Hlavní navigace",
+      "achievements": "Achievementy"
+    },
+    "theme": {
+      "toggle": "Přepnout tmavý / světlý režim"
+    },
     "home": {
       "heading": "Měsíc na hranici",
       "intro": "31 dní, 23. 11. – 23. 12. 1982. Klikni na den pro tahák na jednu stránku A4.",
@@ -18,9 +26,17 @@
       "fToken": "Jen tokeny",
       "fRule": "Jen nová pravidla",
       "noResults": "Žádný den neodpovídá filtru.",
-      "legend": "Legenda"
+      "legend": "Legenda",
+      "fAch": "Jen achievementy"
     },
-    "flags": { "rule": "Nové pravidlo", "doc": "Nový doklad", "ezic": "EZIC", "token": "Token", "wanted": "Hledaní" },
+    "flags": {
+      "rule": "Nové pravidlo",
+      "doc": "Nový doklad",
+      "ezic": "EZIC",
+      "token": "Token",
+      "wanted": "Hledaní",
+      "ach": "Achievement"
+    },
     "day": {
       "title": "Den {n}",
       "prev": "Předchozí den",
@@ -52,21 +68,37 @@
       "new": "NOVÉ",
       "todayOnly": "jen dnes",
       "lastDay": "dnes naposledy",
-      "doc": "doklad"
+      "doc": "doklad",
+      "achievements": "Achievementy"
     },
-    "actions": { "deny": "zamítnout", "search": "prohledat", "confiscate": "zabavit pas", "detain": "zadržet" },
+    "actions": {
+      "deny": "zamítnout",
+      "search": "prohledat",
+      "confiscate": "zabavit pas",
+      "detain": "zadržet"
+    },
     "ezic": {
       "counter": "EZIC úkoly",
       "of": "z",
       "reset": "Reset checklistu",
       "resetConfirm": "Opravdu smazat všechna odškrtnutí?",
-      "levels": { "low": "nízká", "mid": "střední", "high": "vysoká" }
+      "levels": {
+        "low": "nízká",
+        "mid": "střední",
+        "high": "vysoká"
+      }
     },
     "endings": {
       "heading": "Endingy",
       "intro": "Všech 20 konců hry a co k nim vede.",
       "all": "Vše",
-      "cats": { "ezic": "EZIC", "escape": "Útěk", "death": "Smrt", "arrest": "Zatčení", "loyal": "Věrnost" }
+      "cats": {
+        "ezic": "EZIC",
+        "escape": "Útěk",
+        "death": "Smrt",
+        "arrest": "Zatčení",
+        "loyal": "Věrnost"
+      }
     },
     "reference": {
       "heading": "Reference",
@@ -86,9 +118,37 @@
       "docs": "Doklady",
       "seals": "Pečetě"
     },
-    "offline": "Funguje i offline po první návštěvě."
+    "offline": "Funguje i offline po první návštěvě.",
+    "ach": {
+      "heading": "Achievementy",
+      "intro": "Návod a postup na všechny achievementy: co udělat, ve kterých dnech a jak je spojit do co nejmenšího počtu průchodů.",
+      "progress": "Splněno",
+      "general": "Obecné tipy",
+      "routes": "Doporučený postup",
+      "covers": "Pokrývá",
+      "list": "Seznam",
+      "steps": "Postup",
+      "tip": "Tip",
+      "days": "Dny",
+      "endings": "Endingy",
+      "missable": "lze propásnout",
+      "working": "pracovní název",
+      "all": "Vše",
+      "onlyOpen": "Jen nesplněné",
+      "cats": {
+        "ending": "Endingy",
+        "ezic": "EZIC",
+        "escape": "Útěk",
+        "family": "Rodina",
+        "money": "Peníze",
+        "work": "Práce",
+        "story": "Příběh",
+        "weapons": "Zbraně",
+        "tokens": "Tokeny",
+        "other": "Ostatní"
+      }
+    }
   },
-
   "names": {
     "countries": {
       "arstotzka": "Arstotzka",

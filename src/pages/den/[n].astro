@@ -5,7 +5,8 @@ import DocCard from '../../components/DocCard.astro';
 import Seal from '../../components/Seal.astro';
 import Check from '../../components/Check.astro';
 import EzicCounter from '../../components/EzicCounter.astro';
-import { data, dayInfo, days, character, DAY_COUNT } from '../../data/model';
+import { data, dayInfo, days, character, DAY_COUNT, achName } from '../../data/model';
+import type { Achievement } from '../../data/model';
 import { t, n as nm } from '../../i18n';
 
 export function getStaticPaths() {
@@ -23,6 +24,7 @@ const badge = (s: string | null) =>
   s === 'todayOnly' ? { cls: 'today', text: t('ui.day.todayOnly') } :
   s === 'lastDay' ? { cls: 'last', text: t('ui.day.lastDay') } : null;
 const banFor = (kind: string, target: string) => info.bans.find((b) => b.kind === kind && b.target === target);
+const dayAch = (info.achievements as Achievement[]).filter((a) => a.days.length <= 8);
 const day = info.day as typeof info.day & { overit?: boolean; wanted?: number };
 ---
 <Base title={t('ui.day.title', { n: d })} current="day" description={`${t('ui.day.title', { n: d })} – ${info.date}`}>
@@ -135,6 +137,15 @@ const day = info.day as typeof info.day & { overit?: boolean; wanted?: number };
         <h2 id="h-tokens"><Icon name="token" />{t('ui.day.tokens')}</h2>
         {info.tokens.map((x) => (
           <Check id={x.id}><strong>{x.name}</strong> – {x.how}{x.overit && <span class="q" title={t('ui.unverified')}>?</span>}</Check>
+        ))}
+      </section>
+    )}
+
+    {dayAch.length > 0 && (
+      <section class="panel" aria-labelledby="h-ach">
+        <h2 id="h-ach"><Icon name="trophy" />{t('ui.day.achievements')}</h2>
+        {dayAch.map((a) => (
+          <Check id={a.id}><a href={`${base}/achievementy/#${a.id}`}><strong>{achName(a)}</strong></a>{a.missable && <span class="badge">{t('ui.ach.missable')}</span>} – {a.steps[0]}</Check>
         ))}
       </section>
     )}

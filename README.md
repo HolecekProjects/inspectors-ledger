@@ -12,6 +12,7 @@ npm run build        # statický build do dist/ (vč. dist/sw.js pro offline)
 npm run preview      # náhled buildu
 npm run check:print  # (při běžícím preview) ověří, že každý den = 1 strana A4; --pdf uloží PDF do dist-print/
 npm run import-loc -- <cesta/k/loc> [--dry]   # převezme názvy z herní lokalizace
+npm run import-achievements -- seznam.txt [--dry]   # doplní oficiální názvy a popisy achievementů
 ```
 
 ## Stránky
@@ -21,6 +22,7 @@ npm run import-loc -- <cesta/k/loc> [--dry]   # převezme názvy z herní lokali
 | `/` | 31 dlaždic, ikonky novinek, hledání, filtry (EZIC / tokeny / nová pravidla) |
 | `/den/1` … `/den/31` | tahák dne: nástroje, pravidla, kdo předkládá co, doklady (SVG), pečetě, události, EZIC, tokeny, mapa zákazů, rozpočet; ← → mezi dny; tisk na 1× A4 |
 | `/endingy` | 20 endingů, filtr podle kategorie, počítadlo EZIC |
+| `/achievementy` | návod ke všem achievementům: obecné tipy, doporučené pořadí průchodů, postup ke každému, dny, „lze propásnout“, checklist s progresem, filtry |
 | `/reference` | země a města, okrsky, tabulka pravidel, EZIC a tokeny (checklist), všechny doklady |
 
 Checklist (EZIC úkoly a tokeny) se ukládá do `localStorage` (`pp-checklist`), sdílený napříč stránkami, tlačítko reset.
@@ -69,6 +71,9 @@ Položka s `"overit": true` se na webu zobrazí s otazníkem.
 | `ezic[]` | `id`, `day`, `task`, `counts` (počítá se do 0–5) |
 | `ezicOutcomes[]` | rozsah `min`–`max` splněných úkolů → text a odkazy na endingy |
 | `tokens[]` | `id`, `day`, `name`, `how` |
+| `achievements[]` | `id`, `name` (pracovní), `official` / `officialDesc` (z importu), `cat`, `days[]`, `missable`, `steps[]`, `tip`, `endings[]` |
+| `achievementRoutes[]` | doporučené průchody: `title`, `steps[]`, `covers[]` (id achievementů) |
+| `achievementsMeta` | poznámka a obecné tipy |
 | `endings[]` | `n`, `cat` (ezic / escape / death / arrest / loyal), `title`, `condition` |
 
 **Texty:** rozhraní a názvy (doklady, pole, kontroly, pravidla, města, země, okrsky, pečetě, nástroje) jsou v `cs.json`.
@@ -79,6 +84,12 @@ Popisné texty událostí, EZIC úkolů, tokenů a endingů jsou přímo v `game
 `npm run import-loc -- ./loc --dry` vypíše, co by se přepsalo. Klíče se párují podle `scripts/loc-map.json`
 (`names.<skupina>.<id>` → klíč v loc), jinak automaticky podle shody id. Formát herních loc souborů zatím neznám,
 parser bere `KEY=text`, `KEY: text`, TSV, CSV i JSON; po dodání složky může být potřeba doladit `parseLine()`.
+
+## Achievementy ze Steamu
+
+Zkopíruj seznam ze stránky achievementů hry na Steamu do textového souboru (procento / název / popis po řádcích,
+nebo CSV `Název;Popis`) a spusť `npm run import-achievements -- seznam.txt --dry`. Párování na připravené návody
+nastav v `scripts/achievements-map.json` (`{"Oficiální název": "ach-elisa"}`); nespárované se přidají jako nové položky.
 
 ## Upozornění k datům
 

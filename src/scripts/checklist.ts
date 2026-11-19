@@ -25,6 +25,13 @@ function render() {
     const live = m.querySelector('[data-ezic-live]');
     if (live) live.textContent = `EZIC ${c}/${m.dataset.max}`;
   });
+  document.querySelectorAll<HTMLElement>('[data-progress]').forEach((m) => {
+    const ids = (m.dataset.ids ?? '').split(',').filter(Boolean);
+    const done = ids.filter((id) => s[id]).length;
+    m.querySelector('[data-progress-count]')!.textContent = String(done);
+    const bar = m.querySelector<HTMLProgressElement>('[data-progress-bar]');
+    if (bar) bar.value = done;
+  });
   document.querySelectorAll<HTMLElement>('[data-ezic-outcome]').forEach((p) => {
     p.hidden = !(c >= Number(p.dataset.min) && c <= Number(p.dataset.max));
   });

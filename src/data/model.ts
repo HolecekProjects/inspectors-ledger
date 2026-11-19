@@ -42,6 +42,9 @@ export const getDoc = (id: string) => docById.get(id)!;
 export const character = (id: string) => game.characters.find((c) => c.id === id);
 export const cityCountry = (city: string) => game.countries.find((c) => c.cities.includes(city));
 
+export type Achievement = Game['achievements'][number] & { official?: string; officialDesc?: string; tip?: string; endings?: number[] };
+export const achName = (a: Achievement) => a.official || a.name;
+
 export function dayInfo(d: number) {
   const day = game.days.find((x) => x.n === d)!;
   const rules = game.rules.filter((r) => active(r, d)).map((r) => ({ ...r, status: status(r, d) }));
@@ -57,6 +60,7 @@ export function dayInfo(d: number) {
   const bans = game.bans.filter((b) => active(b, d)).map((b) => ({ ...b, status: status(b, d) }));
   const ezic = game.ezic.filter((e) => e.day === d);
   const tokens = game.tokens.filter((t) => t.day === d);
+  const achievements = game.achievements.filter((a) => a.days.includes(d));
   const sealsOn = d >= game.meta.sealsFrom;
   const costs = game.economy.costs.filter((c) => active(c, d));
   const salary = [...game.economy.salary].reverse().find((s) => s.from <= d)!.amount;
@@ -67,7 +71,8 @@ export function dayInfo(d: number) {
     ezic: ezic.length > 0,
     token: tokens.length > 0,
     wanted: wanted > 0,
+    ach: achievements.some((a) => a.missable),
   };
-  return { n: d, date: dateLabel(d), day, rules, rulesEnded, tools, docs, reqDocs, matrix, bans, ezic, tokens, sealsOn, costs, salary, wanted, flags };
+  return { n: d, date: dateLabel(d), day, rules, rulesEnded, tools, docs, reqDocs, matrix, bans, ezic, tokens, achievements, sealsOn, costs, salary, wanted, flags };
 }
 export type DayInfo = ReturnType<typeof dayInfo>;
