@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence MIT (jen kód)" src="https://img.shields.io/badge/licence-MIT%20(k%C3%B3d)-3a2f2a"></a>
-  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.4.0-8e1f2f"></a>
+  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.4.1-8e1f2f"></a>
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-2d6b3c">
 </p>
 
@@ -93,7 +93,7 @@ Ostatní endingy hra ukládá jen do šifrovaných savů, takže se odškrtávaj
 - **Z herních souborů** (hra 1.4.11.124): pravidla a jejich dny (z denních bulletinů), pole dokladů, oficiální názvy, texty endingů, achievementy, byty.
 - **Podle [Papers Please Wiki](https://papersplease.fandom.com/)**, převedeno vlastními slovy: dny příběhových událostí, 5 úkolů EZIC a pásma endingů, podmínky endingů, náklady, tokeny, postavy.
 - Každá ověřená položka má v `game.json` pole `src`; seznam zdrojů je na stránce *Reference → Zdroje a ověření*.
-- **8 položek zatím nemá ověřený zdroj** a na webu mají „?“. Opravy vítám – viz [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Neověřená zůstává jen cena léků** (na webu „?“) – hra ji v textech neuvádí a wiki také ne. Opravy vítám – viz [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Příkazy
 

@@ -36,6 +36,31 @@
         "id": "wiki:Jorji_Costava",
         "label": "Papers Please Wiki – Jorji Costava",
         "url": "https://papersplease.fandom.com/wiki/Jorji_Costava"
+      },
+      {
+        "id": "wiki:Sergiu_Volda",
+        "label": "Papers Please Wiki – Sergiu Volda",
+        "url": "https://papersplease.fandom.com/wiki/Sergiu_Volda"
+      },
+      {
+        "id": "wiki:Elisa_Katsenja",
+        "label": "Papers Please Wiki – Elisa Katsenja",
+        "url": "https://papersplease.fandom.com/wiki/Elisa_Katsenja"
+      },
+      {
+        "id": "wiki:Dari_Ludum",
+        "label": "Papers Please Wiki – Dari Ludum",
+        "url": "https://papersplease.fandom.com/wiki/Dari_Ludum"
+      },
+      {
+        "id": "wiki:Official_bulletin",
+        "label": "Papers Please Wiki – Official Bulletin",
+        "url": "https://papersplease.fandom.com/wiki/Official_Bulletin"
+      },
+      {
+        "id": "wiki:Inspector's_booth",
+        "label": "Papers Please Wiki – Inspector's booth",
+        "url": "https://papersplease.fandom.com/wiki/Inspector%27s_booth"
       }
     ],
     "sourcesLicense": "Údaje z wiki jsou převedeny vlastními slovy; wiki je pod licencí CC-BY-SA."
@@ -166,8 +191,9 @@
     {
       "id": "scale",
       "icon": "scale",
-      "from": 7,
-      "overit": true
+      "from": 1,
+      "note": "Displej váhy je v budce od začátku; důležitý od dne 13 (doplněk k průkazu uvádí váhu).",
+      "src": "wiki:Inspector's_booth"
     },
     {
       "id": "locker",
@@ -183,7 +209,8 @@
       "id": "fingerprints",
       "icon": "fingerprint",
       "from": 21,
-      "overit": true
+      "note": "Od dne 21 (azyl): žádost o azyl vyžaduje vždy ověřit otisky prstů.",
+      "src": "wiki:Official_bulletin"
     },
     {
       "id": "confiscate",
@@ -809,7 +836,7 @@
       "id": "contraband",
       "from": 7,
       "to": null,
-      "overit": true
+      "src": "wiki:Official_bulletin"
     },
     {
       "id": "kolechiaSearch",
@@ -1162,18 +1189,7 @@
         "Přísnější požadavky: občané ukazují OBČANSKÝ PRŮKAZ, cizinci platné VSTUPNÍ POVOLENÍ – vstupenka už nestačí.",
         "Nová kapitola pravidel o rysech dokladů. K porovnání výpovědí slouží PŘEPIS ROZHOVORU."
       ],
-      "characters": [
-        {
-          "id": "sergiu",
-          "note": "Strážný se představí (z Nirsku).",
-          "overit": true
-        },
-        {
-          "id": "elisa",
-          "note": "Doklady nejsou kompletní – pustíš = citace.",
-          "overit": true
-        }
-      ],
+      "characters": [],
       "warnings": [
         "Číslo pasu na povolení musí sedět s pasem."
       ]
@@ -1194,7 +1210,13 @@
         "Ministerstvo práce: kdo přijíždí za prací, potřebuje PRACOVNÍ POVOLENÍ (WORK PASS).",
         "Večer bombový útok (z bulletinu dne 7: „včerejší bombardování“) – směna může skončit dřív."
       ],
-      "characters": [],
+      "characters": [
+        {
+          "id": "dari",
+          "note": "Druhá příchozí ti dá vzkaz: Dari Ludum (sedmý příchozí) ji chce nutit do nevěstince Pink Vice. Doklady má platné – zadržíš ho po označení jména na vzkazu a v pasu (nebo mu vzkaz dej). Nezadržíš-li ho, noviny druhý den hlásí mrtvé tanečnice.",
+          "src": "wiki:Dari_Ludum"
+        }
+      ],
       "warnings": [
         "Pracovní povolení musí mít pečeť M.O.L."
       ]
@@ -1284,13 +1306,7 @@
         "Nový ředitel M.O.A. zpřísňuje kontroly: cizinci předkládají aktuální DOPLNĚK K PRŮKAZU (výška, váha, popis).",
         "Kapitola DOKLADY v pravidlech je aktualizována."
       ],
-      "characters": [
-        {
-          "id": "dari",
-          "note": "Nabízí vizitku podniku – token.",
-          "overit": true
-        }
-      ],
+      "characters": [],
       "warnings": [
         "Na doplňku kontroluj výšku, váhu a popis; platnost je krátká."
       ]
@@ -1337,7 +1353,13 @@
     {
       "n": 17,
       "events": [],
-      "characters": [],
+      "characters": [
+        {
+          "id": "sergiu",
+          "note": "Nový strážný Sergiu (z Nirsku jako ty) se představí a slíbí, že tě bude chránit. Jeho přežití při útocích ovlivní příběh.",
+          "src": "wiki:Sergiu_Volda"
+        }
+      ],
       "warnings": [
         "Střelba na nevinné / strážné → zatčení (endingy)."
       ],
@@ -1438,8 +1460,8 @@
       "characters": [
         {
           "id": "sergiu",
-          "note": "Další setkání se strážným.",
-          "overit": true
+          "note": "Dá ti medailonek s fotkou Elisy a prosí, abys ji zítra pustil, i když nemá všechny doklady.",
+          "src": "wiki:Sergiu_Volda"
         }
       ],
       "warnings": [],
@@ -1452,7 +1474,13 @@
         "Občané Spojené federace smějí vstoupit s takovým potvrzením.",
         "Pokračuje zabavování pasů z Altanu."
       ],
-      "characters": [],
+      "characters": [
+        {
+          "id": "elisa",
+          "note": "Třetí příchozí, má jen pas – puštění znamená citaci. Žije-li Sergiu a přežije večerní útok, dostaneš od Elisy 100 kr (den 27).",
+          "src": "wiki:Elisa_Katsenja"
+        }
+      ],
       "warnings": [
         "Potvrzení: platné 3 roky, musí obsahovat obrnu."
       ],
@@ -1538,7 +1566,7 @@
     {
       "id": "elisa",
       "name": "Elisa Katsenja",
-      "from": "republia"
+      "from": "kolechia"
     },
     {
       "id": "corman",

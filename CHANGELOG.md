@@ -1,5 +1,10 @@
 # Změny
 
+## 1.4.1
+- **Ověřeno 7 z posledních 8 položek** (Papers Please Wiki), neověřená zůstává jen cena léků.
+- **Opravy:** Sergiu se představí ve dni 17 (ne 4) a ve dni 25 ti dá medailonek; Elisa (Kolečanka, ne Republijka) přijde ve dni 26; Dari Ludum je ve dni 6 (ne 13) – obchodník s lidmi, kterého můžeš zadržet; displej váhy je v budce od dne 1.
+- Kontrola přístupnosti (Lighthouse): 100 na přehledu, dni, endingech, achievementech i referenci, světlý i tmavý motiv, desktop i mobil.
+
 ## 1.4.0
 - **Dvě větve:** `windows` a `linux` (stejný kód, návod a CI pro daný systém).
 - **Linux:** hledání Steamu na Linuxu (nativní `~/.local/share/Steam`, `~/.steam`, Flatpak, Snap) i na macOS; nově i v `sync-progress`, který dřív hledal jen na Windows. Společný modul `scripts/steam.ts`.
