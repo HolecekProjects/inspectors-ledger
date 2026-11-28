@@ -1,0 +1,21 @@
+name: Chyba webu
+description: Něco nefunguje (zobrazení, tisk, import grafiky, postup ze Steamu…)
+title: "[Chyba] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: popis
+    attributes:
+      label: Co se stalo a co jsi čekal
+    validations:
+      required: true
+  - type: textarea
+    id: kroky
+    attributes:
+      label: Jak to zopakovat
+      placeholder: "1. npm run dev\n2. otevřít /den/5\n3. …"
+  - type: input
+    id: prostredi
+    attributes:
+      label: Prostředí
+      description: Systém, prohlížeč, verze Node.js; hra ze Steamu / GOG / bez hry

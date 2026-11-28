@@ -1,146 +1,163 @@
-# Papers, Please – cheat sheet po dnech
+<p align="center">
+  <img src="docs/screenshots/prehled.webp" alt="Přehled 31 dní na hranici v tmavém motivu" width="860">
+</p>
 
-Neoficiální fanouškovský tahák, není spojený s autorem hry. Kód je pod licencí MIT ([LICENSE](LICENSE)); grafika, texty a názvy ze hry
-patří Lucasi Popeovi / 3909 LLC a v repu nejsou (viz [NOTICE.md](NOTICE.md)).
-Šablony dokladů, pečetě a tlačítka nástrojů se berou z grafiky hry (© Lucas Pope / 3909 LLC). Ta **není v repu**
-a nikdy se necommituje: každý si ji vytáhne z **vlastní nainstalované kopie hry**.
+<h1 align="center">Papers, Please – cheat sheet po dnech</h1>
 
-## Rychlý start (stejný vzhled jako u autora)
+<p align="center">
+  Tahák na každý den hry: pravidla, doklady, pečetě, EZIC, tokeny, endingy a achievementy.<br>
+  Grafiku a texty si vezme z <strong>tvé vlastní</strong> nainstalované hry. Na jednu stránku A4 na den.
+</p>
 
-Potřebuješ Papers, Please nainstalované ve Steamu a Node.js.
+<p align="center">
+  <a href="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Licence MIT (jen kód)" src="https://img.shields.io/badge/licence-MIT%20(k%C3%B3d)-3a2f2a"></a>
+  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.3.0-8e1f2f"></a>
+  <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-2d6b3c">
+</p>
+
+> **Neoficiální fanouškovský projekt.** Není spojený s Lucasem Popem ani 3909 LLC. Repo neobsahuje žádnou grafiku, font ani doslovné texty ze hry – viz [NOTICE.md](NOTICE.md).
+>
+> *English: an unofficial, Czech-language day-by-day cheat sheet for Papers, Please. It ships no game assets; it extracts graphics and ending texts from your own installed copy of the game at startup.*
+
+---
+
+## Co umí
+
+| | |
+| --- | --- |
+| **31 dní na jedné stránce** | Pro každý den: platná pravidla (nová / jen dnes / naposledy), kdo předkládá jaké doklady, doklady s kontrolními body, pečetě, mapa zákazů a zabavování, nástroje, rozpočet a události. Šipkami ← → mezi dny. |
+| **Tisk na A4** | Každý den se vejde na jednu stranu A4 (ověřuje `npm run check:print`). |
+| **20 endingů** | Číslování jako ve hře (útěk se počítá dvakrát), přehledová mřížka „mám / nemám“, podmínky a originální text každého konce z tvé hry. |
+| **13 achievementů** | Postup ke každému, dny, co lze propásnout, doporučené pořadí průchodů. |
+| **Postup ze Steamu** | `npm run sync-progress` přečte odemčené achievementy z lokálního Steamu a sám je odškrtne. Nic neodesílá. |
+| **Ověřená data** | Dny událostí, úkoly EZIC a podmínky endingů ověřené podle herních souborů a wiki; neověřené položky mají „?“. |
+| **Offline a mobil** | Funguje offline (service worker), světlý i tmavý motiv, mobil first. |
+
+<p align="center">
+  <img src="docs/screenshots/den.webp" alt="Tahák jednoho dne ve světlém motivu" width="860">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/endingy.webp" alt="Přehled endingů: odškrtnuté a neodškrtnuté dlaždice" width="640">
+  &nbsp;
+  <img src="docs/screenshots/mobil.webp" alt="Endingy na mobilu" width="190">
+</p>
+
+<sub>Screenshoty jsou z verze bez herních souborů (vlastní SVG doklady a pixel-art ikony). S nainstalovanou hrou se místo nich zobrazí originální grafika.</sub>
+
+## Rychlý start
+
+Potřebuješ [Node.js](https://nodejs.org/) 22.23+ a (volitelně) *Papers, Please* nainstalované ve Steamu.
 
 ```bash
+git clone https://github.com/HolecekProjects/papers-please.git
+cd papers-please
 npm install
 npm run dev          # http://localhost:4321
 ```
 
-`npm run dev` sám (přes `predev`) najde hru ve Steamu, rozbalí z ní grafiku do gitignorovaného `public/game/` a načte
-odemčené achievementy do `public/progress.json`. Když hru nenajde (jiná složka Steamu: `npm run import-assets -- --steam "D:\Steam"`,
-nebo hra není nainstalovaná), web poběží dál s vlastními SVG doklady a pixel-art ikonami. Build s herní grafikou nikam nezveřejňuj.
+Při startu `npm run dev` sám najde hru ve Steamu (i v dalších knihovnách), rozbalí z ní grafiku a texty endingů do
+gitignorovaného `public/game/` a načte tvůj postup. Hru v jiné složce zadáš:
+
+```bash
+npm run import-assets -- --steam "D:\Steam"
+```
+
+Bez hry web funguje dál – jen s vlastními SVG doklady, pixel-art ikonami a bez textů endingů.
+
+## Grafika a texty ze hry
+
+Hra má grafiku i lokalizaci v `PapersPlease_Data/StreamingAssets/loc/<jazyk>.zip`. Skript `import-assets` z tohoto
+archivu **tvé** kopie hry vybere obrázky (doklady, pečetě M.O.A./M.O.L., tlačítka, razítka, ikony) a z `data/Loc.csv`
+texty endingů. Výsledek zůstává jen u tebe v `public/game/` (gitignorováno) – nic se nestahuje ani nesdílí.
+Build s herní grafikou proto nikam nezveřejňuj.
+
+Jazyk grafiky volíš přes `--lang` (výchozí `cs`, hra má i `en`, `de`, …). Vlastní čtečka ZIPu, bez dalších závislostí.
+
+## Postup ze hry
+
+`npm run sync-progress` (spouští se i s `npm run dev`) čte jen lokální soubory Steamu
+(`appcache/stats/UserGameStats_<účet>_239030.bin` a schéma) a zapíše gitignorovaný `public/progress.json`:
+
+- odemčené achievementy se odškrtnou a označí „ze hry“,
+- endingy se označí, jen když jim odpovídá konkrétní achievement (Too Honest, Hired Rifle, Member of the Order, Snowier Pastures, Glory to Arstotzka).
+
+Ostatní endingy hra ukládá jen do šifrovaných savů, takže se odškrtávají ručně. `--watch` soubor přepisuje při každé změně.
+
+## Ověřená data a zdroje
+
+- **Z herních souborů** (hra 1.4.11.124): pravidla a jejich dny (z denních bulletinů), pole dokladů, oficiální názvy, texty endingů, achievementy, byty.
+- **Podle [Papers Please Wiki](https://papersplease.fandom.com/)**, převedeno vlastními slovy: dny příběhových událostí, 5 úkolů EZIC a pásma endingů, podmínky endingů, náklady, tokeny, postavy.
+- Každá ověřená položka má v `game.json` pole `src`; seznam zdrojů je na stránce *Reference → Zdroje a ověření*.
+- **8 položek zatím nemá ověřený zdroj** a na webu mají „?“. Opravy vítám – viz [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Příkazy
 
-```bash
-npm install
-npm run dev          # vývojový server na http://localhost:4321 (před startem načte herní grafiku a postup)
-npm run build        # statický build do dist/ (vč. dist/sw.js pro offline)
-npm run preview      # náhled buildu
-npm run check:data   # kontrola dat: odkazy endingů/EZIC/achievementů, zdroje, meze spritů, žádné doslovné texty ze hry
-npm run check:print  # (při běžícím preview) ověří, že každý den = 1 strana A4; --pdf uloží PDF do dist-print/
-npm run import-loc -- <složka s rozbaleným loc> [--dry]   # převezme názvy z herní lokalizace (Loc.csv)
-npm run import-achievements -- seznam.txt [--dry]   # doplní oficiální názvy a popisy achievementů
-npm run import-assets [-- <složka s PNG | cs.zip>] [--lang cs] [--steam "D:\Steam"] [--dry]   # rozbalí grafiku z nainstalované hry (loc/<jazyk>.zip) do public/game/
-npm run sync-progress [-- --steam "D:\Steam"] [--watch]   # zapíše public/progress.json z lokálního Steamu
-```
-
-## Postup ze hry (`sync-progress`)
-
-Skript čte jen lokální soubory Steamu (`appcache/stats/UserGameStats_<účet>_239030.bin` + schéma), nic neposílá ven.
-Výsledek `public/progress.json` (gitignorovaný) web načte sám: odemčené achievementy se odškrtnou a označí „ze hry",
-endingy se označí jen tehdy, když jim odpovídá konkrétní achievement (Too Honest, Hired Rifle, Member of the Order,
-Snowier Pastures, Glory to Arstotzka). Zbylé endingy hra nešifrovaně neukládá (`AppData/Roaming/3909/PapersPlease/*.sav`
-jsou šifrované), takže se odškrtávají ručně. Bez `progress.json` je vše jako dřív. `--watch` soubor přepisuje při každé změně.
+| Příkaz | Co dělá |
+| --- | --- |
+| `npm run dev` | vývojový server na http://localhost:4321 (před startem načte herní grafiku a postup) |
+| `npm run build` / `npm run preview` | statický build do `dist/` (vč. `sw.js` pro offline) a jeho náhled |
+| `npm run check:data` | kontrola dat: odkazy endingů / EZIC / achievementů, zdroje, meze spritů, žádné doslovné texty ze hry |
+| `npm run check:print` | (při běžícím serveru) ověří, že každý den = 1 strana A4; `--pdf` uloží PDF do `dist-print/` |
+| `npm run import-assets` | grafika a texty endingů z nainstalované hry → `public/game/`; volby `--steam`, `--lang`, `--dry`, nebo cesta ke složce / `cs.zip` |
+| `npm run sync-progress` | postup ze Steamu → `public/progress.json`; volby `--steam`, `--account`, `--watch` |
+| `npm run import-loc -- <složka>` | převezme oficiální názvy z herního `Loc.csv` do `src/i18n/cs.json` (`--dry` jen vypíše změny) |
+| `npm run import-achievements -- seznam.txt` | doplní oficiální názvy a popisy achievementů |
 
 ## Stránky
 
 | URL | Obsah |
 | --- | --- |
-| `/` | 31 dlaždic, ikonky novinek, hledání, filtry (EZIC / tokeny / nová pravidla) |
-| `/den/1` … `/den/31` | tahák dne: nástroje, pravidla, kdo předkládá co, doklady (SVG), pečetě, události, EZIC, tokeny, mapa zákazů, rozpočet; ← → mezi dny; tisk na 1× A4 |
-| `/endingy` | přehled 20 endingů (číslování jako ve hře; útěk se počítá 2×: část / celá rodina), co už máš (ze hry / ručně), texty ze hry, filtr podle kategorie, počítadlo EZIC |
-| `/achievementy` | návod ke všem achievementům: obecné tipy, doporučené pořadí průchodů, postup ke každému, dny, „lze propásnout“, checklist s progresem, filtry |
-| `/reference` | země a města, okrsky, tabulka pravidel, byty, EZIC a tokeny (checklist), všechny doklady |
+| `/` | 31 dlaždic s příznaky novinek, hledání, filtry (EZIC / tokeny / achievementy / nová pravidla) |
+| `/den/1` … `/den/31` | tahák dne: pravidla, kdo předkládá co, doklady, pečetě, události a postavy, EZIC, tokeny, mapa, nástroje, rozpočet |
+| `/endingy` | přehled 20 endingů, co už máš (ze hry / ručně), podmínky, originální texty, počítadlo EZIC |
+| `/achievementy` | návod ke 13 achievementům, doporučené průchody, checklist s progresem |
+| `/reference` | země a města, okrsky, byty, EZIC a tokeny, všechny doklady, zdroje |
 
-Checklist (EZIC úkoly a tokeny) se ukládá do `localStorage` (`pp-checklist`), sdílený napříč stránkami, tlačítko reset.
-Motiv se ukládá do `pp-theme`. Po první návštěvě běží web offline (service worker precachuje všechny soubory).
+Checklisty se ukládají do `localStorage` (`pp-checklist`), motiv do `pp-theme`.
 
 ## Struktura
 
 ```
 src/
-  data/game.json      – veškerá herní data (viz níže)
-  data/model.ts       – typy a výpočty: co platí v den N, co je nové / jen dnes / naposledy / skončilo
-  i18n/cs.json        – texty rozhraní (ui.*) a názvy entit (names.*)
-  i18n/index.ts       – t('ui.day.title', {n}) a n('docs', 'passport')
-  components/         – Icon, DocCard (SVG doklad), Seal, Check, EzicCounter
-  layouts/Base.astro  – hlavička, přepínač motivu, patička s poznámkou, registrace SW
-  pages/              – index, den/[n], endingy, reference
-  scripts/            – klientský JS: checklist, daynav (klávesy, tisk), filter (přehled)
-  styles/             – global.css (mobil first, světlý/tmavý), print.css (A4)
-  sw-template.js      – šablona service workeru; seznam souborů doplní astro.config.mjs po buildu
-scripts/
-  import-loc.ts, loc-map.json – import lokalizace
-  check-print.ts              – kontrola tisku všech 31 dní
+  data/game.json        herní data (viz níže)          data/sprites.ts   výřezy herních spritů pro ikony
+  data/model.ts         co platí v den N (nové / jen dnes / naposledy / skončilo)
+  i18n/cs.json          texty rozhraní (ui.*) a oficiální názvy ze hry (names.*)
+  components/           DocCard, Seal, GameSprite, Icon (pixel art), Check, EzicCounter
+  layouts/Base.astro    hlavička, motiv, patička, registrace service workeru
+  pages/                index, den/[n], endingy, achievementy, reference
+  scripts/              klientský JS: checklist + postup ze hry, navigace mezi dny, filtr
+  styles/               global.css (motivy „Papír“ a „Kukaň“), print.css (A4)
+scripts/                import-assets, sync-progress, check-data, check-print, import-loc, import-achievements
+public/seals/           vlastní pixel-art pečetě (GOV, padělek)
+public/game/            ← vytvoří import-assets z tvé hry (gitignorováno)
 ```
 
 ## Datový model (`src/data/game.json`)
 
-Rozsahy dní: `from` (včetně) a `to` (včetně, `null` = do konce). Stav pro daný den se počítá automaticky:
-`from == to == den` → „jen dnes“, `from == den` → „NOVÉ“, `to == den` → „dnes naposledy“, `to == den-1` → „přestalo platit“.
-Položka s `"overit": true` se na webu zobrazí s otazníkem.
+Rozsahy dní: `from` (včetně) a `to` (včetně, `null` = do konce); stav pro den se počítá automaticky.
+`"overit": true` = na webu „?“, `"src"` = id zdroje z `meta.sources`.
 
 | Klíč | Popis |
 | --- | --- |
-| `meta` | počáteční datum, počet dní, `sealsFrom` (od kdy panel pečetí), `ezicMax` |
-| `countries[]` | `id`, `color`, `cities[]` (id měst vydání pasů) |
-| `districts[]` | id okrsků Arstotzky |
-| `entrants[]` | kategorie příchozích (citizen, foreigner, worker, diplomat, asylum) |
-| `tools[]` | `id`, `icon`, `from` – nástroje a razítka |
-| `seals[]` | pečetě (`moa`, `mol`, `foreign`, `forgery`) |
-| `documents[]` | `id`, `from`, `to`, `color` (`"country"` = barva podle země), `fields[]` s pozicí v SVG 120×80, `photoBox`, `seal` + `sealBox`, `checks[]` (id kontrol) |
-| `rules[]` | `id`, `from`, `to` – text je v `cs.json → names.rules` |
-| `requirements[]` | `who` + `doc` + rozsah dní → tabulka „kdo předkládá co“ |
-| `bans[]` | `kind` (`country` / `district`), `target`, `action` (`deny`, `search`, `confiscate`, `detain`) → zvýraznění v mapě |
-| `economy` | plat za odbaveného, citace, `costs[]` (nájem, jídlo, topení, léky), `apartments[]` (třída, nájem, topení – z herních textů) |
-| `days[]` | `n`, `events[]`, `characters[]` ({id, note}), `warnings[]`, `wanted` |
-| `characters[]` | postavy (`id`, `name`, `from`) |
-| `ezic[]` | `id`, `day`, `task`, `counts` (počítá se do 0–5) |
-| `ezicOutcomes[]` | rozsah `min`–`max` splněných úkolů → text a odkazy na endingy |
-| `tokens[]` | `id`, `day`, `name`, `how` |
-| `achievements[]` | `id`, `name`, `official` / `officialDesc` (anglicky) a `officialCs` / `officialDescCs` (česky) ze hry, `cat`, `days[]`, `missable`, `steps[]`, `tip`, `endings[]` |
-| `achievementRoutes[]` | doporučené průchody: `title`, `steps[]`, `covers[]` (id achievementů) |
-| `achievementsMeta` | poznámka a obecné tipy |
-| `endings[]` | `n`, `key` (klíč `end:<key>` v herním Loc.csv), `cat` (ezic / escape / death / arrest / loyal), `title`, `condition`, `lines[]` (český text konce ze hry) |
+| `meta` | počáteční datum, počet dní, `sealsFrom`, `ezicMax`, `sources[]` |
+| `countries[]`, `districts[]`, `entrants[]` | země a města vydání pasů, okrsky, kategorie příchozích |
+| `tools[]`, `seals[]`, `documents[]` | nástroje, pečetě, doklady (pole, fotka, pečeť, kontroly) |
+| `rules[]`, `requirements[]`, `bans[]` | pravidla, „kdo předkládá co“, zákazy a zabavování |
+| `economy` | plat, citace, `costs[]`, `apartments[]` |
+| `days[]`, `characters[]` | události, postavy a varování po dnech |
+| `ezic[]`, `ezicOutcomes[]` | úkoly EZIC (`counts` = počítá se do 0–5) a pásma → endingy |
+| `tokens[]`, `achievements[]`, `achievementRoutes[]` | tokeny, achievementy, doporučené průchody |
+| `endings[]` | `n` (číslo jako ve hře), `key` (= `end:<key>` v herním `Loc.csv`), `locKey`, `cat`, `title`, `condition` |
 
-**Texty:** rozhraní a názvy (doklady, pole, kontroly, pravidla, města, země, okrsky, pečetě, nástroje) jsou v `cs.json`.
-Popisné texty událostí, EZIC úkolů, tokenů a endingů jsou přímo v `game.json` u dat, ke kterým patří.
+Doslovné texty endingů v `game.json` nejsou (hlídá to `check:data`); načítají se z `public/game/loc.json`.
 
-## Lokalizace ze hry
+## Přispívání
 
-Hra (Unity, verze 1.4.11.124) drží texty v `PapersPlease_Data/StreamingAssets/loc/<jazyk>.zip`. Archiv rozbal do **vlastní složky mimo repozitář**
-(obsahuje i herní grafiku, ta se do webu nikdy nekopíruje) a spusť:
+Opravy dat se zdrojem, chyby i nápady jsou vítané – postup je v [CONTRIBUTING.md](CONTRIBUTING.md).
 
-```bash
-npm run import-loc -- ../gamedata/cs --dry   # vypíše, co by se přepsalo
-npm run import-loc -- ../gamedata/cs         # zapíše do src/i18n/cs.json (záloha cs.backup.json)
-```
+## Licence
 
-Skript čte `data/Loc.csv` (`CONTEXT`, `ID` = anglický text, `TEXT` = překlad) a páruje podle `scripts/loc-map.json`
-(`"names.<skupina>.<id>": "CONTEXT|ID"`). Názvy dokladů, polí, měst, okrsků, zemí a znění pravidel jsou tak oficiální české
-z herního překladu (včetně jeho zkratek, např. „Vých. Grestin“).
-
-## Achievementy
-
-Hra má 13 achievementů: 7 tokenů, 5 endingů a byt třídy 5. Názvy a popisy jsou z herního `Loc.csv` (`achievement:ACH_*`).
-Postupy a dny jsou shrnuty z externích průvodců (zdroje jsou na stránce `/achievementy`); Kolechia a United Federation token nemají zatím postup.
-Skript `import-achievements` zůstává pro případ, že chceš názvy doplnit ze Steamu ručně.
-
-## Původ dat a co je neověřené
-
-Z herních souborů (verze 1.4.11.124) jsou převzaty:
-
-- **dny pravidel a dokladů** – z denních bulletinů (`bulletin:1A` … `31B`): vstupenka 3, občanský průkaz a vstupní povolení 4, detence 5, pracovní povolení 6,
-  skener a prohlídka Kolečanů 7 (jen ten den), diplomaté 8, pečeti 11, doplněk k průkazu 13–26, hledaní 14, zbraň 16, důvod zamítnutí 18,
-  zákaz Imporu jen 19, azyl 21, zabavování pasů z Altanu 24–27, zákaz Spojené federace jen 25, očkování proti obrně 26, přístupové povolení 27,
-  zabavování všech domácích pasů od 28;
-- **pole dokladů** (z `*Inner` kontextů), **názvy** a **texty všech endingů** (`end:*`, 19 textů pro 20 endingů – útěk má jeden společný), **13 achievementů**, byty (nájem a topení), znění EZIC vzkazů.
-
-Herní soubory **neobsahují** dny příběhových událostí (EZIC úkoly, tokeny, postavy, hranice počtu EZIC úkolů pro jednotlivé endingy, den zavedení váhy a otisků prstů,
-počáteční nájem/jídlo/topení). To je v kódu hry, ne v textech – zůstává odvozené z průvodců a v UI označené `overit` („?“).
-Hra v textech nezmiňuje celkový počet endingů; nalezeno je 19 různých textů konců.
-Příjmení postav (Costava, Volda, Katsenja) v souborech nejsou; jména Corman Drex, Dimitri, Dari Ludum, Calensk a Khaled Istom ano.
-
-## Kvalita
-
-- Lighthouse (desktop, lokálně): výkon / přístupnost / best practices 100. SEO 60 jen kvůli záměrnému `noindex`.
-- Klientský JS jen: checklist, navigace mezi dny, filtr přehledu, přepínač motivu, registrace SW.
+Kód je pod licencí [MIT](LICENSE). *Papers, Please* a veškerá jeho grafika, texty a názvy patří Lucasi Popeovi / 3909 LLC
+a pod tuto licenci nespadají – viz [NOTICE.md](NOTICE.md).

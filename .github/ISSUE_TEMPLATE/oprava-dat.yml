@@ -1,0 +1,31 @@
+name: Oprava dat
+description: Něco v taháku neodpovídá hře (den, pravidlo, podmínka endingu, EZIC…)
+title: "[Data] "
+labels: ["data"]
+body:
+  - type: input
+    id: kde
+    attributes:
+      label: Kde
+      description: Stránka nebo den, např. „Den 14 – EZIC“ nebo „/endingy #12“
+    validations:
+      required: true
+  - type: textarea
+    id: spatne
+    attributes:
+      label: Co je teď špatně
+    validations:
+      required: true
+  - type: textarea
+    id: spravne
+    attributes:
+      label: Jak to má být správně
+    validations:
+      required: true
+  - type: input
+    id: zdroj
+    attributes:
+      label: Zdroj
+      description: Odkaz (wiki, video, screenshot ze hry) nebo „ověřeno ve hře, verze …“
+    validations:
+      required: true
