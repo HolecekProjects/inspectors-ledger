@@ -1,5 +1,11 @@
 # Změny
 
+## 1.5.0
+- **Anglická verze** na `/en/` (stejně jako hra): názvy dokladů, polí, měst a pravidel z anglické lokalizace hry, texty endingů a grafika (doklady, tlačítka, razítka, pečetě) z `en.zip` tvé hry; rozhraní a vlastní texty (podmínky, postupy, poznámky) přeložené. Datum jako v anglickém bulletinu (11.23.1982).
+- Přepínač jazyka v hlavičce, `hreflang`, postup (checklist) je společný pro oba jazyky.
+- `import-assets` rozbalí češtinu i angličtinu do `public/game/<jazyk>/`.
+- Kontroly: `check:data` hlídá shodu klíčů `cs.json`/`en.json` a zastaralé či chybějící překlady, `npm test` ověřuje oba jazyky, `check:print` tiskne oba jazyky.
+
 ## 1.4.1
 - **Ověřeno 7 z posledních 8 položek** (Papers Please Wiki), neověřená zůstává jen cena léků.
 - **Opravy:** Sergiu se představí ve dni 17 (ne 4) a ve dni 25 ti dá medailonek; Elisa (Kolečanka, ne Republijka) přijde ve dni 26; Dari Ludum je ve dni 6 (ne 13) – obchodník s lidmi, kterého můžeš zadržet; displej váhy je v budce od dne 1.

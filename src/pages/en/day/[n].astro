@@ -1,0 +1,9 @@
+---
+import Day from '../../../views/Day.astro';
+import { days } from '../../../data/model';
+
+export function getStaticPaths() {
+  return days.map((d) => ({ params: { n: String(d) } }));
+}
+---
+<Day n={Number(Astro.params.n)} />

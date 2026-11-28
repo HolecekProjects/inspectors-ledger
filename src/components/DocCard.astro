@@ -2,8 +2,10 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Seal from './Seal.astro';
-import { n, t } from '../i18n';
+import { i18n } from '../i18n';
+import { gameAsset } from '../data/assets';
 import type { Doc, Status } from '../data/model';
+const { n, t, url, lang } = i18n(Astro.currentLocale);
 interface Props { doc: Doc & { status?: Status }; showChecks?: boolean; headingLevel?: 'h3' | 'h4' }
 const { doc, showChecks = true, headingLevel: H = 'h3' } = Astro.props;
 const name = n('docs', doc.id);
@@ -23,8 +25,7 @@ const REAL: Record<string, [file: string, w: number, h: number]> = {
   accessPermit: ['AccessPermitInner', 147, 196],
 };
 const real = REAL[doc.id];
-const realSrc = real && existsSync(join(process.cwd(), 'public', 'game', 'papers', `${real[0]}.png`))
-  ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/game/papers/${real[0]}.png` : null;
+const realSrc = real ? gameAsset(lang, `papers/${real[0]}.png`) ?? null : null;
 const fill = doc.color === 'country' ? '#7d5a50' : doc.color;
 const W = 120, Hh = 80;
 const titleId = `doc-${doc.id}-${Math.random().toString(36).slice(2, 7)}`;

@@ -131,6 +131,10 @@
       "heat": "Topení"
     },
     "offline": "Funguje i offline po první návštěvě.",
+    "lang": {
+      "switch": "English",
+      "label": "Switch to English"
+    },
     "progress": {
       "fromGame": "ze hry",
       "fromGameTitle": "Odemčeno podle dat ze hry (Steam)",

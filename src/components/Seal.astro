@@ -1,6 +1,8 @@
 ---
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { langOf } from '../i18n';
+import { gameAsset } from '../data/assets';
 /** Pečeť: skutečný sprite ze hry (M.O.A., M.O.L.), jinak vlastní geometrické SVG. Lze vložit samostatně nebo do SVG dokladu (inline=true). */
 interface Props { id: string; x?: number; y?: number; r?: number; inline?: boolean; size?: number; label?: string }
 const { id, x = 50, y = 50, r = 40, inline = false, size = 64, label } = Astro.props;
@@ -35,8 +37,11 @@ const SPRITE: Record<string, { dir: string; file: string; col: number; row: numb
   forgery: { dir: 'seals', file: 'forgery', col: 0, row: 0, sheet: 35 },
 };
 const sp = SPRITE[id];
-const spriteSrc = !inline && sp && existsSync(join(process.cwd(), 'public', sp.dir, `${sp.file}.png`))
-  ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${sp.dir}/${sp.file}.png` : null;
+const lang = langOf(Astro.currentLocale);
+const spriteSrc = !inline && sp
+  ? (sp.dir === 'game' ? gameAsset(lang, `${sp.file}.png`)
+    : existsSync(join(process.cwd(), 'public', sp.dir, `${sp.file}.png`)) ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${sp.dir}/${sp.file}.png` : undefined) ?? null
+  : null;
 ---
 {spriteSrc && sp ? (
   <span class="seal-sprite" role="img" aria-label={label ?? s.text} style={`--sprite:url(${spriteSrc});--col:${sp.col};--row:${sp.row};--sw:${sp.sheet}`}></span>

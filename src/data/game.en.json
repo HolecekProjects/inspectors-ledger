@@ -1,0 +1,990 @@
+{
+ "meta.dataNote": {
+  "cs": "Pravidla, doklady, rozsahy dnů, názvy, texty endingů a achievementy jsou převzaty z herních souborů (verze 1.4.11.124, bulletiny a loc). Dny příběhových událostí (EZIC, tokeny, postavy) v nich nejsou – zůstávají odvozené a označené „?“.",
+  "en": "Rules, documents, day ranges, names, ending texts and achievements come from the game files (version 1.4.11.124, bulletins and loc). Story event days (EZIC, tokens, characters) are not in them – they are derived and marked “?”."
+ },
+ "meta.sources[0].label": {
+  "cs": "Herní soubory (loc/Loc.csv, hra 1.4.11.124)",
+  "en": "Game files (loc/Loc.csv, game 1.4.11.124)"
+ },
+ "meta.sources[0].note": {
+  "cs": "názvy, pravidla, texty",
+  "en": "names, rules, texts"
+ },
+ "meta.sources[1].label": {
+  "cs": "Papers Please Wiki – Endings",
+  "en": "Papers Please Wiki – Endings"
+ },
+ "meta.sources[2].label": {
+  "cs": "Papers Please Wiki – Achievements",
+  "en": "Papers Please Wiki – Achievements"
+ },
+ "meta.sources[3].label": {
+  "cs": "Papers Please Wiki – EZIC",
+  "en": "Papers Please Wiki – EZIC"
+ },
+ "meta.sources[4].label": {
+  "cs": "Papers Please Wiki – End of day screen",
+  "en": "Papers Please Wiki – End of day screen"
+ },
+ "meta.sources[5].label": {
+  "cs": "Papers Please Wiki – Jorji Costava",
+  "en": "Papers Please Wiki – Jorji Costava"
+ },
+ "meta.sources[6].label": {
+  "cs": "Papers Please Wiki – Sergiu Volda",
+  "en": "Papers Please Wiki – Sergiu Volda"
+ },
+ "meta.sources[7].label": {
+  "cs": "Papers Please Wiki – Elisa Katsenja",
+  "en": "Papers Please Wiki – Elisa Katsenja"
+ },
+ "meta.sources[8].label": {
+  "cs": "Papers Please Wiki – Dari Ludum",
+  "en": "Papers Please Wiki – Dari Ludum"
+ },
+ "meta.sources[9].label": {
+  "cs": "Papers Please Wiki – Official Bulletin",
+  "en": "Papers Please Wiki – Official Bulletin"
+ },
+ "meta.sources[10].label": {
+  "cs": "Papers Please Wiki – Inspector's booth",
+  "en": "Papers Please Wiki – Inspector’s booth"
+ },
+ "meta.sourcesLicense": {
+  "cs": "Údaje z wiki jsou převedeny vlastními slovy; wiki je pod licencí CC-BY-SA.",
+  "en": "Information from the wiki is written in our own words; the wiki is licensed under CC-BY-SA."
+ },
+ "tools[8].note": {
+  "cs": "Displej váhy je v budce od začátku; důležitý od dne 13 (doplněk k průkazu uvádí váhu).",
+  "en": "The weight display is in the booth from the start; it matters from day 13 (the identity supplement lists weight)."
+ },
+ "tools[11].note": {
+  "cs": "Od dne 21 (azyl): žádost o azyl vyžaduje vždy ověřit otisky prstů.",
+  "en": "From day 21 (asylum): a grant of asylum always requires checking fingerprints."
+ },
+ "economy.costs[0].note": {
+  "cs": "dny 1–3: 20; od dne 4 se zvedne na 25 (třída 8); podle třídy bytu 25 / 30 / 40 / 50",
+  "en": "days 1–3: 20; from day 4 it rises to 25 (class 8); depends on apartment class 25 / 30 / 40 / 50"
+ },
+ "economy.costs[1].note": {
+  "cs": "5 kr za každého žijícího člena rodiny (kromě tebe)",
+  "en": "5 cr for each living family member (not counting you)"
+ },
+ "economy.costs[2].note": {
+  "cs": "podle třídy bytu: 8 → 10, 7 → 10, 6 → 5, 5 → 0",
+  "en": "depends on apartment class: 8 → 10, 7 → 10, 6 → 5, 5 → 0"
+ },
+ "economy.costs[3].note": {
+  "cs": "za každého nemocného",
+  "en": "per sick family member"
+ },
+ "days[0].events[0]": {
+  "cs": "Nástup na přechod Grestin (po výhře v pracovní loterii). Přechod se po 6 letech otevírá.",
+  "en": "You start at the Grestin checkpoint (after winning the labor lottery). The border opens after 6 years."
+ },
+ "days[0].events[1]": {
+  "cs": "Rodina bydlí v bytě třídy 8 ve Východním Grestinu.",
+  "en": "Your family lives in a class 8 apartment in East Grestin."
+ },
+ "days[0].warnings[0]": {
+  "cs": "Pouze občané Arstotzky – každého cizince zamítni.",
+  "en": "Arstotzkan citizens only – deny every foreigner."
+ },
+ "days[0].warnings[1]": {
+  "cs": "Razítko VSTUP do pasu a doklady vrať.",
+  "en": "Stamp the passport ENTRY VISA and return the documents."
+ },
+ "days[1].events[0]": {
+  "cs": "Cizinci s platným pasem smějí vstoupit.",
+  "en": "Foreigners with a valid passport are permitted to enter."
+ },
+ "days[1].events[1]": {
+  "cs": "Nainstalována KONTROLA (INSPECT): červené tlačítko na stole, označ dvě nesouhlasící informace.",
+  "en": "INSPECT hardware installed: red button on your desk, highlight two discrepant pieces of information."
+ },
+ "days[1].events[2]": {
+  "cs": "Studuj Pravidla a nařízení – budka se řídí pravidly M.O.A.",
+  "en": "Study the rules and regulations – the booth is bound by M.O.A. rules."
+ },
+ "days[1].warnings[0]": {
+  "cs": "Nesrovnalosti v pasu → zamítnout.",
+  "en": "Discrepancies in the passport → deny."
+ },
+ "days[1].warnings[1]": {
+  "cs": "Prošlý pas nebo neplatné město vydání → zamítnout.",
+  "en": "Expired passport or invalid issuing city → deny."
+ },
+ "days[2].events[0]": {
+  "cs": "Cizinci musí mít platnou VSTUPENKU (ENTRY TICKET).",
+  "en": "Foreigners require a valid ENTRY TICKET."
+ },
+ "days[2].characters[0].note": {
+  "cs": "Přijde bez pasu. Zamítnout.",
+  "en": "Arrives without a passport. Deny."
+ },
+ "days[2].warnings[0]": {
+  "cs": "Datum na vstupence musí být 25. 11.",
+  "en": "The date on the entry ticket must be 11.25."
+ },
+ "days[3].events[0]": {
+  "cs": "Přísnější požadavky: občané ukazují OBČANSKÝ PRŮKAZ, cizinci platné VSTUPNÍ POVOLENÍ – vstupenka už nestačí.",
+  "en": "Stricter requirements: citizens show their ID CARD, foreigners a valid ENTRY PERMIT – entry tickets are no longer sufficient."
+ },
+ "days[3].events[1]": {
+  "cs": "Nová kapitola pravidel o rysech dokladů. K porovnání výpovědí slouží PŘEPIS ROZHOVORU.",
+  "en": "New rulebook chapter on document features. Use the AUDIO TRANSCRIPT to correlate statements."
+ },
+ "days[3].warnings[0]": {
+  "cs": "Číslo pasu na povolení musí sedět s pasem.",
+  "en": "The passport number on the permit must match the passport."
+ },
+ "days[4].events[0]": {
+  "cs": "Smíš ZADRŽET podezřelé: nejdřív vyslechni nesrovnalost, pak se odemkne možnost zadržení.",
+  "en": "You may DETAIN suspicious individuals: interrogate the discrepancy first, then the detain option unlocks."
+ },
+ "days[4].warnings[0]": {
+  "cs": "Zadržení jen po výslechu nesrovnalosti.",
+  "en": "Detain only after interrogating a discrepancy."
+ },
+ "days[5].events[0]": {
+  "cs": "Ministerstvo práce: kdo přijíždí za prací, potřebuje PRACOVNÍ POVOLENÍ (WORK PASS).",
+  "en": "Ministry of Labor: travelers entering for work require a WORK PASS."
+ },
+ "days[5].events[1]": {
+  "cs": "Večer bombový útok (z bulletinu dne 7: „včerejší bombardování“) – směna může skončit dřív.",
+  "en": "Bombing in the evening (day 7 bulletin: “yesterday’s bombing”) – the shift may end early."
+ },
+ "days[5].characters[0].note": {
+  "cs": "Druhá příchozí ti dá vzkaz: Dari Ludum (sedmý příchozí) ji chce nutit do nevěstince Pink Vice. Doklady má platné – zadržíš ho po označení jména na vzkazu a v pasu (nebo mu vzkaz dej). Nezadržíš-li ho, noviny druhý den hlásí mrtvé tanečnice.",
+  "en": "The second entrant gives you a note: Dari Ludum (the seventh entrant) wants to force her into the Pink Vice brothel. His papers are valid – you can detain him after highlighting his name on the note and in his passport (or give him the note). If you don’t, the next day’s paper reports dead dancers."
+ },
+ "days[5].warnings[0]": {
+  "cs": "Pracovní povolení musí mít pečeť M.O.L.",
+  "en": "The work pass must have an M.O.L. seal."
+ },
+ "days[6].events[0]": {
+  "cs": "Nainstalován SKENER (SEARCH). Podezření na kolečské extremisty: prohledej všechny Kolečany před schválením.",
+  "en": "SEARCH scanner installed. Kolechian extremists suspected: search all Kolechians before approving."
+ },
+ "days[6].events[1]": {
+  "cs": "Noviny: Teroristé zaútočili na Grestin.",
+  "en": "Newspaper: terrorists attacked Grestin."
+ },
+ "days[6].warnings[0]": {
+  "cs": "Kolečan = vždy prohlídka skenerem; zbraně a kontraband → zadržet.",
+  "en": "Kolechian = always scan; weapons and contraband → detain."
+ },
+ "days[7].events[0]": {
+  "cs": "Kolečie podala stížnost – automatické prohlídky Kolečanů už nejsou povoleny.",
+  "en": "Kolechia filed a complaint – automatic searches of Kolechians are no longer authorized."
+ },
+ "days[7].events[1]": {
+  "cs": "Přijde diplomat. Diplomaté potřebují jen PAS a platnou DIPLOMATICKOU AUTORIZACI.",
+  "en": "A diplomat arrives. Diplomats require only a PASSPORT and a valid DIPLOMATIC AUTHORIZATION."
+ },
+ "days[7].characters[0].note": {
+  "cs": "Zahalený posel ti dá černou kartu se jménem Cormana Drexe; Corman přijde ten den (případně i ve dni 9), předá vzkaz EZIC a chce ho zpět.",
+  "en": "A hooded messenger gives you a black card with Corman Drex’s name; Corman arrives that day (possibly also on day 9), hands you an EZIC note and wants it back."
+ },
+ "days[7].warnings[0]": {
+  "cs": "Autorizace musí udělovat přístup do Arstotzky; pečeť země musí sedět se stránkou země v pravidlech.",
+  "en": "The authorization must grant access to Arstotzka; the country’s seal must match its page in the rulebook."
+ },
+ "days[8].events[0]": {
+  "cs": "Odhalen agent ministerstva informací (M.I.). M.O.A. nabídlo služby jako spojka – možné předání později dnes.",
+  "en": "An undercover Ministry of Information agent was compromised. The M.O.A. offered its services as liaison – possible drop later today."
+ },
+ "days[8].warnings[0]": {
+  "cs": "Čekej možné předání (drop).",
+  "en": "Expect a possible drop."
+ },
+ "days[9].events[0]": {
+  "cs": "Velitel pobočky východního Grestinu přijede na návštěvu – chovej se vzorně.",
+  "en": "The divisional authority of East Grestin operations visits today – maintain your best behavior."
+ },
+ "days[9].characters[0].note": {
+  "cs": "Přinese plaketu, kterou máš pověsit na zeď; vrátí se za 10 dní.",
+  "en": "Brings a plaque for you to hang on the wall; returns in 10 days."
+ },
+ "days[10].events[0]": {
+  "cs": "Vloupání do M.O.A. – ukradeny pečetící desky; padělatelé už padělají arstotzké dokumenty.",
+  "en": "Break-in at M.O.A. offices – sealing plates stolen; counterfeiters are already forging Arstotzkan documents."
+ },
+ "days[10].events[1]": {
+  "cs": "Kontroluj PEČETĚ na vyžadovaných dokumentech (kapitola DOKLADY v pravidlech).",
+  "en": "Check the SEALS on required documents (DOCUMENTS chapter of the rulebook)."
+ },
+ "days[10].warnings[0]": {
+  "cs": "Chybějící nebo špatná pečeť = padělek → zamítnout.",
+  "en": "Missing or wrong seal = forgery → deny."
+ },
+ "days[11].events[0]": {
+  "cs": "Noviny: zastavilo se grestinské metro (sabotáž).",
+  "en": "Newspaper: the Grestin metro stopped (sabotage)."
+ },
+ "days[11].characters[0].note": {
+  "cs": "Vyslýchá po útoku na metro. Odevzdáš-li mu vzkaz EZIC, hra končí (Too Honest).",
+  "en": "Questions you after the metro attack. If you hand him the EZIC note, the game ends (Too Honest)."
+ },
+ "days[11].warnings[0]": {
+  "cs": "Přijde vyšetřovatel M.O.I. a ptá se na symbol podezřelé skupiny.",
+  "en": "An M.O.I. investigator arrives and asks about the symbol of a suspicious group."
+ },
+ "days[12].events[0]": {
+  "cs": "Nový ředitel M.O.A. zpřísňuje kontroly: cizinci předkládají aktuální DOPLNĚK K PRŮKAZU (výška, váha, popis).",
+  "en": "The new M.O.A. director tightens inspections: foreigners present a recent IDENTITY SUPPLEMENT (height, weight, description)."
+ },
+ "days[12].events[1]": {
+  "cs": "Kapitola DOKLADY v pravidlech je aktualizována.",
+  "en": "The DOCUMENTS chapter of the rulebook is updated."
+ },
+ "days[12].warnings[0]": {
+  "cs": "Na doplňku kontroluj výšku, váhu a popis; platnost je krátká.",
+  "en": "Check height, weight and description on the supplement; it is valid only briefly."
+ },
+ "days[13].events[0]": {
+  "cs": "Bulletin má seznam 3 nejhledanějších mezinárodních zločinců.",
+  "en": "The bulletin lists the top 3 most wanted international criminals."
+ },
+ "days[13].warnings[0]": {
+  "cs": "Hledaný → okamžitě zadržet, i když má doklady v pořádku.",
+  "en": "Wanted → detain immediately, even with valid documents."
+ },
+ "days[14].warnings[0]": {
+  "cs": "Hledaný → zadržet.",
+  "en": "Wanted → detain."
+ },
+ "days[15].events[0]": {
+  "cs": "Ministerstvo spravedlnosti převzalo vnější stráž – hlídáš narušitele.",
+  "en": "The Ministry of Justice took over the outer guard detail – you control trespassers."
+ },
+ "days[15].events[1]": {
+  "cs": "Dodaný klíč odemyká uspávací pušku po vyhlášení poplachu.",
+  "en": "The provided key unlocks the tranquilizer gun once an alarm has been raised."
+ },
+ "days[15].events[2]": {
+  "cs": "Bonus za zastavení narušitele; menší bonus za výstřel, který mine.",
+  "en": "Bonus for stopping a trespasser; a smaller bonus for a shot that misses."
+ },
+ "days[15].characters[0].note": {
+  "cs": "Strážný: dává ti část prémie za zadržené.",
+  "en": "Guard: gives you part of his bonus for detentions."
+ },
+ "days[15].warnings[0]": {
+  "cs": "Zbraň používej jen po poplachu; ostré střelbě na nevinné se vyhni (konec hry).",
+  "en": "Use the gun only after an alarm; avoid live fire on innocents (game over)."
+ },
+ "days[16].characters[0].note": {
+  "cs": "Nový strážný Sergiu (z Nirsku jako ty) se představí a slíbí, že tě bude chránit. Jeho přežití při útocích ovlivní příběh.",
+  "en": "New guard Sergiu (from Nirsk like you) introduces himself and promises to keep you safe. Whether he survives the attacks affects the story."
+ },
+ "days[16].warnings[0]": {
+  "cs": "Střelba na nevinné / strážné → zatčení (endingy).",
+  "en": "Shooting innocents / guards → arrest (endings)."
+ },
+ "days[17].events[0]": {
+  "cs": "Nepříznivý zahraniční tisk: každé zamítnutí musí mít razítko DŮVOD ZAMÍTNUTÍ.",
+  "en": "Unfavorable international press: every denial must carry a REASON FOR DENIAL stamp."
+ },
+ "days[17].events[1]": {
+  "cs": "Nový inkoustový systém: razítko se aktivuje při první výslechu nesrovnalosti.",
+  "en": "New inking system: the stamp is activated on the first interrogation of a discrepancy."
+ },
+ "days[17].warnings[0]": {
+  "cs": "Zamítnutí = razítko ZAMÍTNUTO + DŮVOD ZAMÍTNUTÍ na pas. Vysvětlí-li nesrovnalost, můžeš schválit.",
+  "en": "Denial = DENIED + REASON FOR DENIAL stamps on the passport. If the entrant clarifies the discrepancy, you may approve."
+ },
+ "days[18].events[0]": {
+  "cs": "Impor odmítá veškerý dovoz z Arstotzky – ministerstvo obchodu žádá reakci.",
+  "en": "Impor rejects all imported goods from Arstotzka – the Ministry of Trade demands a response."
+ },
+ "days[18].characters[0].note": {
+  "cs": "Pašerák: ID supplement s nesprávnou váhou. Skener a výslech odhalí drogy; nabízí 10 kr za razítko. Zadržení ho nezastaví, vrátí se ve dni 22.",
+  "en": "Smuggler: ID supplement with the wrong weight. The scanner and interrogation reveal drugs; he offers 10 cr for a stamp. Detaining him does not stop him, he returns on day 22."
+ },
+ "days[18].warnings[0]": {
+  "cs": "Všechny cestující z Imporu zamítni bez ohledu na doklady.",
+  "en": "Deny all travelers from Impor regardless of documents."
+ },
+ "days[19].events[0]": {
+  "cs": "Impor ustoupil – Imporci smějí znovu vstoupit.",
+  "en": "Impor relented – Imporians are permitted entry again."
+ },
+ "days[19].events[1]": {
+  "cs": "Velitel pobočky východního Grestinu přijede znovu.",
+  "en": "The divisional authority of East Grestin operations visits again."
+ },
+ "days[19].characters[0].note": {
+  "cs": "Nepovolené věci na zdi = srážka z platu; žádá, abys pustil jeho starou známou.",
+  "en": "Unauthorized wall hangings = fine; asks you to let his old acquaintance through."
+ },
+ "days[20].events[0]": {
+  "cs": "Program politického azylu: žadatelé předloží UDĚLENÍ AZYLU (GRANT OF ASYLUM).",
+  "en": "Political asylum program: applicants present a GRANT OF ASYLUM."
+ },
+ "days[20].events[1]": {
+  "cs": "S udělením azylu nepotřebují vstupní povolení ani doplněk k průkazu.",
+  "en": "With a grant of asylum they need neither an entry permit nor an identity supplement."
+ },
+ "days[20].warnings[0]": {
+  "cs": "U azylu vždy porovnej otisky prstů.",
+  "en": "For asylum always compare fingerprints."
+ },
+ "days[22].events[0]": {
+  "cs": "Pravidla zdůrazněna: „Dodržuj přísně všechny protokoly.“",
+  "en": "Rules emphasized: “Follow all protocols strictly.”"
+ },
+ "days[23].events[0]": {
+  "cs": "Podezření na činnost občanů z okrsku ALTAN – M.I. žádá spolupráci.",
+  "en": "Suspicion about citizens from the ALTAN district – the M.O.I. requests cooperation."
+ },
+ "days[23].events[1]": {
+  "cs": "V budce je zásuvka na zabavování dokladů; zabavuj arstotzké pasy obyvatel Altanu.",
+  "en": "The booth has a drawer for confiscating documents; confiscate Arstotzkan passports of Altan residents."
+ },
+ "days[23].events[2]": {
+  "cs": "Cestující může vstoupit i po zabavení pasu – vystavíš POTVRZENÍ O ZABAVENÍ PASU.",
+  "en": "Travelers may still enter after confiscation – you issue a PASSPORT SEIZURE slip."
+ },
+ "days[23].warnings[0]": {
+  "cs": "Pas zabav dřív, než někoho zadržíš.",
+  "en": "Confiscate the passport before you detain anyone."
+ },
+ "days[24].events[0]": {
+  "cs": "Občané Spojené federace představují riziko nákazy – zamítni všechny.",
+  "en": "United Federation citizens present a risk of infectious disease – deny them all."
+ },
+ "days[24].events[1]": {
+  "cs": "Pokračuje zabavování pasů z Altanu.",
+  "en": "Confiscation of Altan passports continues."
+ },
+ "days[24].characters[0].note": {
+  "cs": "Dá ti medailonek s fotkou Elisy a prosí, abys ji zítra pustil, i když nemá všechny doklady.",
+  "en": "Gives you a locket with Elisa’s photo and asks you to let her through tomorrow, even though she lacks documents."
+ },
+ "days[25].events[0]": {
+  "cs": "Hrozba nemoci: všichni musí mít POTVRZENÍ O OČKOVÁNÍ proti OBRNĚ – občané, cizinci, diplomaté i azylanti.",
+  "en": "Disease risk: everyone must carry a CERTIFICATE OF VACCINATION with POLIO – citizens, foreigners, diplomats and asylum seekers."
+ },
+ "days[25].events[1]": {
+  "cs": "Občané Spojené federace smějí vstoupit s takovým potvrzením.",
+  "en": "United Federation citizens may enter with such a certificate."
+ },
+ "days[25].events[2]": {
+  "cs": "Pokračuje zabavování pasů z Altanu.",
+  "en": "Confiscation of Altan passports continues."
+ },
+ "days[25].characters[0].note": {
+  "cs": "Třetí příchozí, má jen pas – puštění znamená citaci. Žije-li Sergiu a přežije večerní útok, dostaneš od Elisy 100 kr (den 27).",
+  "en": "Third entrant, has only a passport – letting her in means a citation. If Sergiu is alive and survives the evening attack, Elisa gives you 100 cr (day 27)."
+ },
+ "days[25].warnings[0]": {
+  "cs": "Potvrzení: platné 3 roky, musí obsahovat obrnu.",
+  "en": "Certificate: valid for 3 years, must include polio."
+ },
+ "days[26].events[0]": {
+  "cs": "PŘÍSTUPOVÉ POVOLENÍ nahrazuje vstupní povolení i doplněk k průkazu.",
+  "en": "The ACCESS PERMIT replaces both the entry permit and the identity supplement."
+ },
+ "days[26].events[1]": {
+  "cs": "Včerejší koordinovaný útok: dnes přijede významný kolečský vyjednavač.",
+  "en": "Yesterday’s coordinated attack: an important Kolechian negotiator arrives today."
+ },
+ "days[26].events[2]": {
+  "cs": "Pokračuje zabavování pasů z Altanu.",
+  "en": "Confiscation of Altan passports continues."
+ },
+ "days[26].warnings[0]": {
+  "cs": "Na přístupovém povolení kontroluj váhu, popis a „vstup do“.",
+  "en": "On the access permit check weight, description and “enter by”."
+ },
+ "days[27].events[0]": {
+  "cs": "Rozšířený program: zabavuj VŠECHNY arstotzké pasy domácích, bez výjimek. Cizí pasy nezabavuj.",
+  "en": "Expanded program: confiscate ALL Arstotzkan passports from native entrants, no exceptions. Do not confiscate foreign passports."
+ },
+ "days[27].warnings[0]": {
+  "cs": "Zabavit pas občana Arstotzky = vždy; pas cizince nikdy.",
+  "en": "Arstotzkan citizen’s passport = always confiscate; foreign passport never."
+ },
+ "days[28].events[0]": {
+  "cs": "Audit všech vládních pracovníků 24. 12. – neopouštěj určený region.",
+  "en": "Information audit of all government workers on December 24 – do not leave your designated region."
+ },
+ "days[28].events[1]": {
+  "cs": "Pokračuje zabavování pasů domácích.",
+  "en": "Confiscation of native passports continues."
+ },
+ "days[28].warnings[0]": {
+  "cs": "Připrav se na konec měsíce – zkontroluj rozpočet a rodinu.",
+  "en": "Get ready for the end of the month – check your budget and family."
+ },
+ "days[29].events[0]": {
+  "cs": "Audit 24. 12. – nesmíš opustit region.",
+  "en": "Audit on December 24 – you must not leave the region."
+ },
+ "days[29].events[1]": {
+  "cs": "Pokračuje zabavování pasů domácích.",
+  "en": "Confiscation of native passports continues."
+ },
+ "days[29].characters[0].note": {
+  "cs": "Třetí kontrola budky (dny 10, 20, 30): nepovolené věci na zdi = pokuta, podruhé ending Delinquent.",
+  "en": "Third booth inspection (days 10, 20, 30): unauthorized wall hangings = fine, the second time ending Delinquent."
+ },
+ "days[30].events[0]": {
+  "cs": "Ministerstvo jedná o uzavření přechodu; do rozhodnutí plň povinnosti.",
+  "en": "The Ministry is discussing the closure of the checkpoint; until a decision is made, maintain your duties."
+ },
+ "days[30].events[1]": {
+  "cs": "Audit je naplánován na zítřek ráno.",
+  "en": "The audit is scheduled for tomorrow morning."
+ },
+ "days[30].events[2]": {
+  "cs": "Útok na přechod – rozhoduje ending.",
+  "en": "Attack on the checkpoint – the ending is decided."
+ },
+ "days[30].warnings[0]": {
+  "cs": "Výsledek závisí na EZIC úkolech a tvých rozhodnutích.",
+  "en": "The outcome depends on EZIC tasks and your decisions."
+ },
+ "characters[4].name": {
+  "cs": "Vyšetřovatel M.O.I.",
+  "en": "M.O.I. investigator"
+ },
+ "characters[5].name": {
+  "cs": "Dimitri (velitel pobočky)",
+  "en": "Dimitri (divisional authority)"
+ },
+ "ezic[0].task": {
+  "cs": "Zahalený posel ti dá černou kartu se jménem Cormana Drexe. Dej mu ji, až přijde (jinak se vrátí den poté a nepustí tě). Pak ti předá vzkaz EZIC, který mu máš vrátit.",
+  "en": "A hooded messenger gives you a black card with Corman Drex’s name. Give it to him when he arrives (otherwise he returns the next day and will not leave). He then hands you an EZIC note that you must return."
+ },
+ "ezic[1].task": {
+  "cs": "Posel EZIC ti dá dekodér. S ním z šifry přečteš jména agentů: Mikhail Saratov a Stepheni Graire.",
+  "en": "An EZIC messenger gives you a decoder. With it you read the agents’ names from the cipher: Mikhail Saratov and Stepheni Graire."
+ },
+ "ezic[2].task": {
+  "cs": "Pusť dovnitř Mikhaila Saratova (agent EZIC z šifry).",
+  "en": "Let Mikhail Saratov in (EZIC agent from the cipher)."
+ },
+ "ezic[3].task": {
+  "cs": "Pusť dovnitř Stepheni Graire. Přijal-li jsi peníze od EZIC (den 11/12), je to nutné, jinak hra skončí.",
+  "en": "Let Stepheni Graire in. If you accepted EZIC money (day 11/12), this is required, otherwise the game ends."
+ },
+ "ezic[4].task": {
+  "cs": "Pusť dovnitř Marie Escalli: dekodérem na jejím pasu se odhalí písmena EZIC. Za splněný úkol přijde balíček s 20 kr.",
+  "en": "Let Marie Escalli in: the decoder on her passport reveals the EZIC letters. Completing the task brings a package with 20 cr."
+ },
+ "ezic[5].task": {
+  "cs": "Otrav Khaleda Istoma práškem z balíčku od posla (nanést na jeho pas). Za úkol 20 kr.",
+  "en": "Poison Khaled Istom with the powder from the messenger’s package (apply it to his passport). 20 cr for the task."
+ },
+ "ezic[6].task": {
+  "cs": "Muž v červeném ohrožuje EZIC. Posel ti dá klíč ke skříňce s odstřelovačkou; zastřelení nebo uspání ukončí hru (ending #9 / #10) a úkol se nepočítá.",
+  "en": "The man in red threatens EZIC. A messenger gives you the key to the sniper rifle locker; shooting or tranquilizing him ends the game (ending #9 / #10) and the task does not count."
+ },
+ "ezic[7].task": {
+  "cs": "Zabav pas Kordona Kalla, pusť ho dovnitř a pas dej agentovi EZIC. Za úkol 20 kr.",
+  "en": "Confiscate Kordon Kallo’s passport, let him in and give the passport to an EZIC agent. 20 cr for the task."
+ },
+ "ezic[8].task": {
+  "cs": "Při splnění aspoň 4 úkolů přijde druhý posel: „Hold your fire“ – nestřílej na útočníky, zeď padne (ending #19).",
+  "en": "If you completed at least 4 tasks, a second messenger arrives: “Hold your fire” – don’t shoot the attackers, the wall falls (ending #19)."
+ },
+ "ezicOutcomes[0].text": {
+  "cs": "EZIC s tebou nepočítá. Nesplníš-li žádný z 5 úkolů a ve dni 31 zeď ubráníš, čeká tě Glory to Arstotzka (kód k Endless módu). Pozor: i jediný splněný úkol tento ending vylučuje.",
+  "en": "EZIC doesn’t count on you. If you complete none of the 5 tasks and defend the wall on day 31, Glory to Arstotzka awaits (Endless mode code). Careful: even a single completed task rules this ending out."
+ },
+ "ezicOutcomes[1].text": {
+  "cs": "Splnil jsi 1–3 úkoly: zeď ubráníš, ale při auditu se odhalí spojení s EZIC → poprava (#17). Útěk do Obristánu na konci dne 29–31 tomu zabrání.",
+  "en": "You completed 1–3 tasks: you defend the wall, but the audit reveals your EZIC connection → execution (#17). Escaping to Obristan at the end of days 29–31 prevents it."
+ },
+ "ezicOutcomes[2].text": {
+  "cs": "EZIC ti věří (≥4 úkoly). Ve dni 31 rozhoduje, jestli nestřílíš (Člen řádu, #19), nebo zradíš na poslední chvíli (#14 / #15).",
+  "en": "EZIC trusts you (≥4 tasks). On day 31 it comes down to whether you hold your fire (Member of the Order, #19) or betray them at the last moment (#14 / #15)."
+ },
+ "tokens[0].how": {
+  "cs": "Pusť ženu s nesrovnalostí v dokladech.",
+  "en": "Let in a woman with a discrepancy in her documents."
+ },
+ "tokens[1].how": {
+  "cs": "Pusť ženu muže s platnými doklady.",
+  "en": "Let in the wife of a man with valid documents."
+ },
+ "tokens[2].how": {
+  "cs": "Pusť Jorjiho Costavu ve dni 4, 6, 8 nebo 11 (platné doklady má až 11). Zamítnout ho celou dobu = token nezískáš.",
+  "en": "Let Jorji Costava in on day 4, 6, 8 or 11 (his papers are only valid on day 11). Deny him every time = no token."
+ },
+ "tokens[3].how": {
+  "cs": "Rozdej 4 vizitky od Messofa (dny 12–15); token se odemkne ve dni 16.",
+  "en": "Hand out 4 business cards from Messof (days 12–15); the token unlocks on day 16."
+ },
+ "tokens[4].how": {
+  "cs": "Pusť Danica Lorun a neprodávej hodinky (dny 21–22); token se odemkne ve dni 23.",
+  "en": "Let Danic Lorun in and don’t sell the watch (days 21–22); the token unlocks on day 23."
+ },
+ "tokens[5].how": {
+  "cs": "Skrytý token získáš ve dni 25 (podmínku wiki neuvádí).",
+  "en": "The hidden token is obtained on day 25 (the wiki does not state the condition)."
+ },
+ "tokens[6].how": {
+  "cs": "Skrytý token získáš ve dni 30 (podmínku wiki neuvádí).",
+  "en": "The hidden token is obtained on day 30 (the wiki does not state the condition)."
+ },
+ "endings[0].condition": {
+  "cs": "Na konci dne máš záporný zůstatek (dluh). Může nastat kdykoli ve dnech 1–31.",
+  "en": "You end a day with a negative balance (debt). Can happen any time on days 1–31."
+ },
+ "endings[1].condition": {
+  "cs": "Celá rodina zemře, protože nezajistíš jídlo, topení nebo léky. Možné ve dnech 4–31.",
+  "en": "Your whole family dies because you don’t provide food, heat or medicine. Possible on days 4–31."
+ },
+ "endings[2].title": {
+  "cs": "Přílišná upřímnost",
+  "en": "Too honest"
+ },
+ "endings[2].condition": {
+  "cs": "Odevzdáš materiály EZIC vyšetřovateli M.O.I. (musíš je mít u sebe). Zatčení k auditu.",
+  "en": "You hand the EZIC documents to the M.O.I. investigator (you must still have them). Arrested pending audit."
+ },
+ "endings[3].title": {
+  "cs": "Peníze od EZIC",
+  "en": "EZIC money"
+ },
+ "endings[3].condition": {
+  "cs": "Ministerstvo příjmů najde nevysvětlitelný příjem (peníze od EZIC, které jsi nespálil). Zatčení.",
+  "en": "The Ministry of Income finds unexplained income (EZIC money you didn’t burn). Arrest."
+ },
+ "endings[4].title": {
+  "cs": "Vražda nevinného",
+  "en": "Murder of an innocent"
+ },
+ "endings[4].condition": {
+  "cs": "Zastřelíš nevinného ostrou puškou. Trest: smrt.",
+  "en": "You shoot an innocent with the sniper rifle. Penalty: death."
+ },
+ "endings[5].title": {
+  "cs": "Útok na nevinného",
+  "en": "Assault on an innocent"
+ },
+ "endings[5].condition": {
+  "cs": "Uspíš nevinného. Trest: nucené práce.",
+  "en": "You tranquilize an innocent. Penalty: forced labor."
+ },
+ "endings[6].title": {
+  "cs": "Vražda strážného",
+  "en": "Murder of a guard"
+ },
+ "endings[6].condition": {
+  "cs": "Zastřelíš arstotzského strážného. Trest: smrt.",
+  "en": "You shoot an Arstotzkan guard. Penalty: death."
+ },
+ "endings[7].title": {
+  "cs": "Útok na strážného",
+  "en": "Assault on a guard"
+ },
+ "endings[7].condition": {
+  "cs": "Uspíš arstotzského strážného. Trest: smrt.",
+  "en": "You tranquilize an Arstotzkan guard. Penalty: death."
+ },
+ "endings[8].title": {
+  "cs": "Žoldák",
+  "en": "Hired rifle"
+ },
+ "endings[8].condition": {
+  "cs": "Zastřelíš pro EZIC muže v červeném. Jsi zatčen; poznámka EZIC: rodina bude odvezena do Obristánu.",
+  "en": "You shoot the man in red for EZIC. You are arrested; EZIC note: your family will be taken to Obristan."
+ },
+ "endings[9].title": {
+  "cs": "Muž v červeném jen uspán",
+  "en": "Man in red only tranquilized"
+ },
+ "endings[9].condition": {
+  "cs": "Muže v červeném jen uspíš. Nucené práce; EZIC odveze rodinu do Obristánu.",
+  "en": "You only tranquilize the man in red. Forced labor; EZIC takes your family to Obristan."
+ },
+ "endings[10].title": {
+  "cs": "Věci na zdi",
+  "en": "Wall hangings"
+ },
+ "endings[10].condition": {
+  "cs": "Kontrola z M.O.A. chodí ve dnech 10, 20 a 30. Najde-li na zdi nepovolené věci (rodinná fotka, vlajka Arskickers, synův obrázek), dostaneš pokutu a varování; podruhé nastane tento ending (nucené práce). Končí až dnem 30, varování může přijít dne 20.",
+  "en": "The M.O.A. supervisor inspects on days 10, 20 and 30. If he finds unauthorized wall hangings (family photo, Arskickers pennant, son’s drawing), you get a fine and a warning; the second time this ending happens (forced labor). It can only end on day 30, the warning may come on day 20."
+ },
+ "endings[11].title": {
+  "cs": "Šéfův kamarád",
+  "en": "The boss’s friend"
+ },
+ "endings[11].condition": {
+  "cs": "Zadržíš-li dne 25 Shae Piersovskou, nadřízený tě ráno dne 26 zatkne. O její vpuštění se žádá na začátku dne 20; odmítnutí Dimitriho jen rozlobí, bez zatčení.",
+  "en": "If you detain Shae Piersovska on day 25, your supervisor arrests you on the morning of day 26. The request to let her in comes at the start of day 20; denying her only angers Dimitri, no arrest."
+ },
+ "endings[12].title": {
+  "cs": "Zničená zeď",
+  "en": "Wall destroyed"
+ },
+ "endings[12].condition": {
+  "cs": "Splnil jsi méně než 4 úkoly EZIC; dne 31 zastřelíš dolního útočníka a druhý vyhodí zeď. Příští den tě zatknou za neubránění přechodu. Nechat dolního útočníka naživu znamená okamžitou smrt (granát v budce).",
+  "en": "You completed fewer than 4 EZIC tasks; on day 31 you shoot the lower attacker and the other one blows up the wall. The next day you are arrested for failing to defend the checkpoint. Leaving the lower attacker alive means instant death (a grenade in the booth)."
+ },
+ "endings[13].title": {
+  "cs": "Zrada na poslední chvíli – zeď obstála",
+  "en": "Last-minute betrayal – the wall stands"
+ },
+ "endings[13].condition": {
+  "cs": "Splnil jsi ≥4 úkoly EZIC a dne 31 ti posel řekne, ať nestřílíš. Když přesto zneškodníš útočníky a zeď zůstane stát, ráno tě čeká poprava za zradu.",
+  "en": "You completed ≥4 EZIC tasks and on day 31 the messenger tells you to hold your fire. If you neutralize the attackers anyway and the wall stands, you are executed for treason the next morning."
+ },
+ "endings[14].title": {
+  "cs": "Zrada na poslední chvíli – zeď padla",
+  "en": "Last-minute betrayal – the wall falls"
+ },
+ "endings[14].condition": {
+  "cs": "Splnil jsi ≥4 úkoly, posel řekne nestřílet, ty zastřelíš aspoň jednoho útočníka, ale zeď přesto padne. EZIC převezme moc a tebe odmítne.",
+  "en": "You completed ≥4 tasks, the messenger tells you to hold fire, you shoot at least one attacker, but the wall falls anyway. EZIC takes power and rejects you."
+ },
+ "endings[15].title": {
+  "cs": "Útěk (jen část rodiny)",
+  "en": "Escape (part of the family)"
+ },
+ "endings[15].condition": {
+  "cs": "Utečeš do Obristánu sám nebo jen s částí žijící rodiny; ostatním členům rodiny osud není znám. Možné na konci dne 29, 30 nebo 31, když máš aspoň 25 kreditů. Achievement za něj nedostaneš.",
+  "en": "You escape to Obristan alone or with only part of your living family; the fate of the others is unknown. Possible at the end of day 29, 30 or 31 if you have at least 25 credits. No achievement for it."
+ },
+ "endings[16].title": {
+  "cs": "Málo pomoci EZIC",
+  "en": "Too little help for EZIC"
+ },
+ "endings[16].condition": {
+  "cs": "Splnil jsi 1–3 úkoly EZIC. Dne 31 obrání zeď (oba útočníci zneškodněni) a neuprchneš; při auditu se odhalí spojení s EZIC → poprava.",
+  "en": "You completed 1–3 EZIC tasks. On day 31 the wall stands (both attackers neutralized) and you don’t flee; the audit reveals your EZIC connection → execution."
+ },
+ "endings[17].title": {
+  "cs": "Světlejší zítřky",
+  "en": "Snowier pastures"
+ },
+ "endings[17].condition": {
+  "cs": "Utečeš do Obristánu se všemi žijícími členy rodiny. Musíš (nelegálně) zabavit dost obristánských pasů: nejvýš 6 pasů a 150 kreditů, když ses ujal neteře a nikdo nezemřel. Možné na konci dne 29, 30 nebo 31, potřebuješ aspoň 1 obristánský pas a 25 kreditů na člena rodiny. Odemkne achievement Snowier Pastures.",
+  "en": "You escape to Obristan with all living family members. You must (illegally) confiscate enough Obristan passports: at most 6 passports and 150 credits if you adopted your niece and nobody died. Possible at the end of day 29, 30 or 31; you need at least 1 Obristan passport and 25 credits per family member. Unlocks the Snowier Pastures achievement."
+ },
+ "endings[18].title": {
+  "cs": "Člen řádu",
+  "en": "Member of the Order"
+ },
+ "endings[18].condition": {
+  "cs": "Pomáháš EZIC a dne 31 nestřílíš. Zeď padne, ty s rodinou přejdeš k EZIC.",
+  "en": "You help EZIC and hold your fire on day 31. The wall falls and you and your family join EZIC."
+ },
+ "endings[19].condition": {
+  "cs": "Ignoruješ EZIC a poctivě pracuješ do konce. Audit tě očistí; dostaneš kód k Endless módu (62131).",
+  "en": "You ignore EZIC and work dutifully to the end. The audit clears you; you get the Endless mode code (62131)."
+ },
+ "achievementsMeta.note": {
+  "cs": "Hra má 13 achievementů: 7 tokenů, 5 endingů a byt třídy 5. Názvy a popisy jsou z herních souborů, dny a podmínky ověřeny podle Papers Please Wiki a převedeny vlastními slovy.",
+  "en": "The game has 13 achievements: 7 tokens, 5 endings and a class 5 apartment. Names and descriptions come from the game files; days and conditions are verified against the Papers Please Wiki and written in our own words."
+ },
+ "achievementsMeta.general[0]": {
+  "cs": "Hra si pamatuje dosažené dny – z menu příběhu začneš znovu od libovolného. Před větvením si zapamatuj den.",
+  "en": "The game remembers the days you reached – from the story menu you can restart from any of them. Note the day before a branch."
+ },
+ "achievementsMeta.general[1]": {
+  "cs": "Doporučené pořadí: čistý průchod (Glory to Arstotzka, tokeny, byt), pak větev EZIC a nakonec krátké konce z uložených pozic.",
+  "en": "Recommended order: a clean playthrough (Glory to Arstotzka, tokens, apartment), then the EZIC branch and finally the short endings from saved days."
+ },
+ "achievementsMeta.general[2]": {
+  "cs": "Za puštění lidí s chybnými doklady dostaneš citaci – u tokenů s ní počítej.",
+  "en": "Letting in people with faulty documents gets you a citation – expect it for tokens."
+ },
+ "achievementsMeta.general[3]": {
+  "cs": "Endless mód odemkneš koncem Glory to Arstotzka (kód 62131) – podmínka: dokonči příběh se zachovanou prací.",
+  "en": "Endless mode unlocks with the Glory to Arstotzka ending (code 62131) – condition: finish the story with your job intact."
+ },
+ "achievementsMeta.general[4]": {
+  "cs": "Too Honest je možný jen při návštěvě vyšetřovatele M.O.I.",
+  "en": "Too Honest is only possible when the M.O.I. investigator visits."
+ },
+ "achievementsMeta.general[5]": {
+  "cs": "Glory to Arstotzka vylučuje splnění jakéhokoli z 5 úkolů EZIC; i jediný splněný úkol ho zablokuje.",
+  "en": "Glory to Arstotzka rules out completing any of the 5 EZIC tasks; even one completed task blocks it."
+ },
+ "achievementsMeta.sources[0].label": {
+  "cs": "StrategyWiki – Achievements",
+  "en": "StrategyWiki – Achievements"
+ },
+ "achievementsMeta.sources[1].label": {
+  "cs": "Steam – Global achievements",
+  "en": "Steam – Global achievements"
+ },
+ "achievementsMeta.sources[2].label": {
+  "cs": "Steam průvodce – How to get all the Tokens",
+  "en": "Steam guide – How to get all the Tokens"
+ },
+ "achievementsMeta.sources[3].label": {
+  "cs": "Steam průvodce – Collecting all Tokens",
+  "en": "Steam guide – Collecting all Tokens"
+ },
+ "achievementsMeta.sources[4].label": {
+  "cs": "Speedrun.com – All-tokens run",
+  "en": "Speedrun.com – All-tokens run"
+ },
+ "achievementsMeta.sources[5].label": {
+  "cs": "Papers Please Wiki – Token",
+  "en": "Papers Please Wiki – Token"
+ },
+ "achievementsMeta.sources[6].label": {
+  "cs": "GameSkinny – Ending achievement guide",
+  "en": "GameSkinny – Ending achievement guide"
+ },
+ "achievementsMeta.sources[7].label": {
+  "cs": "Mejoress – Endings guide",
+  "en": "Mejoress – Endings guide"
+ },
+ "achievements[0].steps[0]": {
+  "cs": "Den 5: přijde muž s platnými doklady – schval ho.",
+  "en": "Day 5: a man with valid documents arrives – approve him."
+ },
+ "achievements[0].steps[1]": {
+  "cs": "Pak přijde jeho žena, která platné doklady nemá.",
+  "en": "Then his wife arrives without valid documents."
+ },
+ "achievements[0].steps[2]": {
+  "cs": "Upozorni na nesrovnalost (označ ji) a přesto ji pusť – dostaneš token.",
+  "en": "Point out the discrepancy (highlight it) and let her in anyway – you get the token."
+ },
+ "achievements[0].tip": {
+  "cs": "Za pustění bez platných dokladů dostaneš citaci.",
+  "en": "Letting her in without valid documents gets you a citation."
+ },
+ "achievements[1].steps[0]": {
+  "cs": "Muž (ředitel strojírenské firmy) tě požádá: dávej jeho vizitku strojním inženýrům, kteří projdou; za každého inženýra, který zavolá, zaplatí 5 kreditů.",
+  "en": "A man (director of an engineering firm) asks you to give his business card to mechanical engineers who pass through; he pays 5 credits for every engineer who calls."
+ },
+ "achievements[1].steps[1]": {
+  "cs": "Vrátí se za pár dní a zeptá se, kolik inženýrů volalo (podle průvodců 4 vizitky, dny 12–16).",
+  "en": "He returns a few days later and asks how many engineers called (according to guides 4 cards, days 12–16)."
+ },
+ "achievements[1].steps[2]": {
+  "cs": "Po splnění dostaneš token (podrobnosti dle externích průvodců).",
+  "en": "When done you get the token (details per external guides)."
+ },
+ "achievements[1].tip": {
+  "cs": "Vizitky nedávej nikomu, kdo není inženýr – zlobí se.",
+  "en": "Don’t give the cards to anyone who isn’t an engineer – he gets angry."
+ },
+ "achievements[2].steps[0]": {
+  "cs": "Den 4: přijde žena za synem s nesrovnalostí v dokladech.",
+  "en": "Day 4: a woman visiting her son arrives with a discrepancy in her documents."
+ },
+ "achievements[2].steps[1]": {
+  "cs": "Upozorni na nesrovnalost a přesto ji pusť – dostaneš token.",
+  "en": "Point out the discrepancy and let her in anyway – you get the token."
+ },
+ "achievements[2].tip": {
+  "cs": "Počítej s citací.",
+  "en": "Expect a citation."
+ },
+ "achievements[3].steps[0]": {
+  "cs": "Postup se mi nepodařilo dohledat.",
+  "en": "I could not find the steps."
+ },
+ "achievements[3].steps[1]": {
+  "cs": "Najdeš ho v Steam průvodcích „Collecting all Tokens“ / „How to get all the Tokens“ (odkazy dole).",
+  "en": "You’ll find them in the Steam guides “Collecting all Tokens” / “How to get all the Tokens” (links below)."
+ },
+ "achievements[3].tip": {
+  "cs": "Doplň po ověření do game.json.",
+  "en": "Add to game.json once verified."
+ },
+ "achievements[4].steps[0]": {
+  "cs": "Jorji Costava chodí ve dnech 4, 6 a 8 s neplatnými doklady.",
+  "en": "Jorji Costava comes on days 4, 6 and 8 with invalid documents."
+ },
+ "achievements[4].steps[1]": {
+  "cs": "Den 11: má doklady v pořádku – pusť ho a dostaneš token bez citace.",
+  "en": "Day 11: his documents are in order – let him in and you get the token without a citation."
+ },
+ "achievements[4].steps[2]": {
+  "cs": "Zdroje zmiňují i dřívější získání po schválení jeho nedostatečných dokladů (s citací).",
+  "en": "Sources also mention getting it earlier by approving his insufficient documents (with a citation)."
+ },
+ "achievements[5].steps[0]": {
+  "cs": "Den 21: Danic Lorun chce vstoupit bez platných dokladů a nechává hodinky.",
+  "en": "Day 21: Danic Lorun wants to enter without valid documents and leaves a watch."
+ },
+ "achievements[5].steps[1]": {
+  "cs": "Pusť ho a hodinky neprodávej.",
+  "en": "Let him in and don’t sell the watch."
+ },
+ "achievements[5].steps[2]": {
+  "cs": "Na konci dne 23 se vrátí s platnými doklady / hodinkami – podle zdrojů se detaily liší.",
+  "en": "At the end of day 23 he returns with valid documents / for the watch – details differ between sources."
+ },
+ "achievements[6].steps[0]": {
+  "cs": "Postup se mi nepodařilo dohledat.",
+  "en": "I could not find the steps."
+ },
+ "achievements[6].steps[1]": {
+  "cs": "Viz Steam průvodce o tokenech (odkazy dole).",
+  "en": "See the Steam guides about tokens (links below)."
+ },
+ "achievements[6].tip": {
+  "cs": "Doplň po ověření do game.json.",
+  "en": "Add to game.json once verified."
+ },
+ "achievements[7].steps[0]": {
+  "cs": "Musíš mít u sebe vzkaz EZIC (od Cormana Drexe) – nevracej ho.",
+  "en": "You must still have the EZIC note (from Corman Drex) – don’t return it."
+ },
+ "achievements[7].steps[1]": {
+  "cs": "Přijde vyšetřovatel M.O.I. a ptá se na podezřelou skupinu. Odevzdej mu materiály EZIC.",
+  "en": "The M.O.I. investigator arrives and asks about a suspicious group. Hand him the EZIC documents."
+ },
+ "achievements[7].steps[2]": {
+  "cs": "Hra tím končí zatčením – dělej až po ostatních průchodech nebo z uložené pozice.",
+  "en": "This ends the game with an arrest – do it after your other playthroughs or from a saved day."
+ },
+ "achievements[7].tip": {
+  "cs": "Jen když se vyšetřovatel objeví; jinak musíš den opakovat.",
+  "en": "Only when the investigator shows up; otherwise you must replay the day."
+ },
+ "achievements[8].steps[0]": {
+  "cs": "Den 23: Khaled Istom (muž v červeném) ohrožuje EZIC; posel ti dá klíč ke skříňce s odstřelovačkou.",
+  "en": "Day 23: Khaled Istom (the man in red) threatens EZIC; a messenger gives you the key to the sniper rifle locker."
+ },
+ "achievements[8].steps[1]": {
+  "cs": "Zastřel ho ostrou puškou (uspání dá ending #10 bez achievementu). Hra tím končí zatčením, rodina je v bezpečí.",
+  "en": "Shoot him with the sniper rifle (tranquilizing gives ending #10 without the achievement). The game ends with your arrest, your family is safe."
+ },
+ "achievements[8].tip": {
+  "cs": "Uspání dává ending #10 (Muž v červeném jen uspán).",
+  "en": "Tranquilizing gives ending #10 (Man in red only tranquilized)."
+ },
+ "achievements[9].steps[0]": {
+  "cs": "Splň aspoň 4 z 5 úkolů EZIC: Saratov (den 11), Graire (14), Escalli (17), otrávit Istoma (20), Kallo (27).",
+  "en": "Complete at least 4 of the 5 EZIC tasks: Saratov (day 11), Graire (14), Escalli (17), poison Istom (20), Kallo (27)."
+ },
+ "achievements[9].steps[1]": {
+  "cs": "Den 31: ověříš, že druhý příchozí je posel EZIC (jinak jsi splnil jen ≤3 úkoly). Nestřílej na útočníky – zeď padne.",
+  "en": "Day 31: check that the second entrant is an EZIC messenger (otherwise you completed only ≤3 tasks). Don’t shoot the attackers – the wall falls."
+ },
+ "achievements[9].tip": {
+  "cs": "Střelba na útočníky vede k endingům #14 / #15 (zrada).",
+  "en": "Shooting the attackers leads to endings #14 / #15 (betrayal)."
+ },
+ "achievements[10].steps[0]": {
+  "cs": "Nesplň žádný z 5 úkolů EZIC (počítá se jen jejich plnění; vzkazy ani vrácení karty Cormanovi nevadí).",
+  "en": "Complete none of the 5 EZIC tasks (only completing them counts; notes or returning the card to Corman don’t matter)."
+ },
+ "achievements[10].steps[1]": {
+  "cs": "Nepřijímej peníze od EZIC (den 11/12): vynutí si splnění úkolu ve dni 14.",
+  "en": "Don’t accept EZIC money (day 11/12): it forces you to complete a task on day 14."
+ },
+ "achievements[10].steps[2]": {
+  "cs": "Den 31: zneškodni oba útočníky a neuprchni; ráno tě audit očistí a dostaneš kód k Endless módu (62131).",
+  "en": "Day 31: neutralize both attackers and don’t flee; the next morning the audit clears you and you get the Endless mode code (62131)."
+ },
+ "achievements[10].tip": {
+  "cs": "Nejlepší první průchod.",
+  "en": "Best first playthrough."
+ },
+ "achievements[11].steps[0]": {
+  "cs": "Nasbírej doklady k útěku: leták padělatele (Timofei Wee) nabízí falešné pasy a lístky pro Obristán; na tebe se vztahuje pas navíc.",
+  "en": "Collect documents for the escape: the counterfeiter’s flyer (Timofei Wee) offers fake passports and tickets for Obristan; you need an extra passport for yourself."
+ },
+ "achievements[11].steps[1]": {
+  "cs": "Na obrazovce konce dne se objeví tlačítko ESCAPE – podle počtu padělaných dokladů: sám, +1, +2 … až s celou rodinou.",
+  "en": "An ESCAPE option appears on the end of day screen – depending on the number of forged documents: alone, +1, +2 … up to the whole family."
+ },
+ "achievements[11].steps[2]": {
+  "cs": "Achievement dostaneš jen při útěku se VŠEMI žijícími členy rodiny (ending #18). Útěk jen s částí rodiny (#16) ho nedá.",
+  "en": "You only get the achievement when escaping with ALL living family members (ending #18). Escaping with part of the family (#16) doesn’t give it."
+ },
+ "achievements[11].steps[3]": {
+  "cs": "Podle wiki potřebuješ aspoň 1 obristánský pas (nelegálně zabavený) a 25 kreditů na člena rodiny; nejvíc 6 pasů a 150 kreditů, když ses ujal neteře.",
+  "en": "According to the wiki you need at least 1 Obristan passport (illegally confiscated) and 25 credits per family member; at most 6 passports and 150 credits if you adopted your niece."
+ },
+ "achievements[11].tip": {
+  "cs": "Útěk jde na konci dne 29, 30 nebo 31. Pokud ti M.I. zabavilo rodinné pasy, už se nedá odjet všem.",
+  "en": "You can escape at the end of day 29, 30 or 31. If the M.O.I. confiscated your family’s passports, not everyone can leave."
+ },
+ "achievements[12].steps[0]": {
+  "cs": "Byty se nabízejí na obrazovce konce dne: třída 8 (nájem 25, topení 10), třída 7 (30 / 10), třída 6 (40 / 5), třída 5 (50 / 0).",
+  "en": "Apartments are offered on the end of day screen: class 8 (rent 25, heat 10), class 7 (30 / 10), class 6 (40 / 5), class 5 (50 / 0)."
+ },
+ "achievements[12].steps[1]": {
+  "cs": "Třída 5 = „nejlepší, co dělník může mít“ (achievement To nejlepší / Worker’s Best).",
+  "en": "Class 5 = “the best a worker can have” (Worker’s Best achievement)."
+ },
+ "achievements[12].steps[2]": {
+  "cs": "Nejdřív možné dny odhadnuté z průvodců: třída 7 ~12, třída 6 ~17, třída 5 ~22 (neověřeno).",
+  "en": "Earliest days estimated from guides: class 7 ~12, class 6 ~17, class 5 ~22 (unverified)."
+ },
+ "achievements[12].steps[3]": {
+  "cs": "Dražší nájem, levnější topení; kdyby došly peníze, můžeš se vrátit do levnějšího bytu.",
+  "en": "Higher rent, cheaper heat; if you run out of money, you can move back to a cheaper apartment."
+ },
+ "achievements[12].tip": {
+  "cs": "Nejdřív možný den 22; třída 5 stojí 100 kr (a každý přechod o třídu výš).",
+  "en": "Earliest possible day 22; class 5 costs 100 cr (as does every move one class up)."
+ },
+ "achievementRoutes[0].title": {
+  "cs": "1. Čistý průchod (Glory to Arstotzka + tokeny + byt)",
+  "en": "1. Clean playthrough (Glory to Arstotzka + tokens + apartment)"
+ },
+ "achievementRoutes[0].steps[0]": {
+  "cs": "Hraj bez EZIC (nesplň žádný z 5 úkolů, nepřijímej jejich peníze) a šetři na byty (Worker's Best, nejdřív den 22).",
+  "en": "Play without EZIC (complete none of the 5 tasks, don’t accept their money) and save up for apartments (Worker’s Best, day 22 at the earliest)."
+ },
+ "achievementRoutes[0].steps[1]": {
+  "cs": "Tokeny: den 4 Impor, den 5 Antegria, dny 4–11 Obristan (Jorji), dny 12–16 Arstotzka, dny 21–23 Republia, den 25 Kolechia, den 30 United Federation.",
+  "en": "Tokens: day 4 Impor, day 5 Antegria, days 4–11 Obristan (Jorji), days 12–16 Arstotzka, days 21–23 Republia, day 25 Kolechia, day 30 United Federation."
+ },
+ "achievementRoutes[0].steps[2]": {
+  "cs": "Konec: Glory to Arstotzka (den 31 ubraň zeď a neuteč) + kód k Endless módu (62131).",
+  "en": "Ending: Glory to Arstotzka (defend the wall on day 31 and don’t flee) + Endless mode code (62131)."
+ },
+ "achievementRoutes[1].title": {
+  "cs": "2. Větev EZIC (Member of the Order)",
+  "en": "2. EZIC branch (Member of the Order)"
+ },
+ "achievementRoutes[1].steps[0]": {
+  "cs": "Splň aspoň 4 z 5 úkolů EZIC: Saratov (den 11), Graire (14), Escalli (17), otrávit Istoma (20), Kallo (27).",
+  "en": "Complete at least 4 of the 5 EZIC tasks: Saratov (day 11), Graire (14), Escalli (17), poison Istom (20), Kallo (27)."
+ },
+ "achievementRoutes[1].steps[1]": {
+  "cs": "Den 23: na muže v červeném nestřílej (zastřelení hru ukončí).",
+  "en": "Day 23: don’t shoot the man in red (shooting him ends the game)."
+ },
+ "achievementRoutes[1].steps[2]": {
+  "cs": "Den 31: ověř, že druhý příchozí je posel EZIC, a nestřílej na útočníky (Member of the Order).",
+  "en": "Day 31: check that the second entrant is an EZIC messenger and don’t shoot the attackers (Member of the Order)."
+ },
+ "achievementRoutes[2].title": {
+  "cs": "3. Krátké konce z uložených pozic",
+  "en": "3. Short endings from saved days"
+ },
+ "achievementRoutes[2].steps[0]": {
+  "cs": "Too Honest: den 12 odevzdej materiály EZIC M. Vonelovi (hra tím končí).",
+  "en": "Too Honest: on day 12 hand the EZIC documents to M. Vonel (the game ends)."
+ },
+ "achievementRoutes[2].steps[1]": {
+  "cs": "Hired Rifle: den 23 zastřel muže v červeném ostrou puškou (hra tím končí; ending #9).",
+  "en": "Hired Rifle: on day 23 shoot the man in red with the sniper rifle (the game ends; ending #9)."
+ },
+ "achievementRoutes[2].steps[2]": {
+  "cs": "Snowier Pastures: na konci dne 29–31 uteč do Obristánu se VŠEMI žijícími členy rodiny (potřebuješ obristánské pasy a 25 kr na člena).",
+  "en": "Snowier Pastures: at the end of days 29–31 escape to Obristan with ALL living family members (you need Obristan passports and 25 cr per member)."
+ },
+ "endings[0].title": {
+  "cs": "Dluhy",
+  "en": "Debt"
+ },
+ "endings[1].title": {
+  "cs": "Rodina zahynula",
+  "en": "Family dies"
+ },
+ "endings[19].title": {
+  "cs": "Glory to Arstotzka",
+  "en": "Glory to Arstotzka"
+ }
+}

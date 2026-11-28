@@ -61,15 +61,16 @@ try {
   const root = join(tmp, 'steam-root'); const lib2 = join(tmp, 'library 2');
   mkdirSync(join(root, 'steamapps'), { recursive: true }); mkdirSync(gameLoc(lib2), { recursive: true });
   writeFileSync(join(root, 'steamapps', 'libraryfolders.vdf'), `"libraryfolders"\n{\n\t"1"\n\t{\n\t\t"path"\t\t"${lib2.replace(/\\/g, '\\\\')}"\n\t}\n}\n`);
-  writeFileSync(join(gameLoc(lib2), 'cs.zip'), zip);
-  const outA = join(tmp, 'out-a'); runImport(outA, ['--steam', root]); verify(outA, 'knihovna z libraryfolders.vdf');
+  writeFileSync(join(gameLoc(lib2), 'cs.zip'), zip); writeFileSync(join(gameLoc(lib2), 'en.zip'), zip);
+  const outA = join(tmp, 'out-a'); runImport(outA, ['--steam', root]);
+  verify(join(outA, 'cs'), 'knihovna z libraryfolders.vdf (cs)'); verify(join(outA, 'en'), 'knihovna z libraryfolders.vdf (en)');
 
   // B) autodetekce v domovské složce (Linux: ~/.local/share/Steam, Flatpak…) – na Windows se výchozí místa netýkají HOME
   if (process.platform !== 'win32') {
     for (const rel of [['.local', 'share', 'Steam'], ['.var', 'app', 'com.valvesoftware.Steam', '.local', 'share', 'Steam']]) {
       const home = join(tmp, `home-${rel[0]}`); const s = join(home, ...rel);
       mkdirSync(gameLoc(s), { recursive: true }); writeFileSync(join(gameLoc(s), 'cs.zip'), zip);
-      const out = join(tmp, `out-${rel[0]}`); runImport(out, [], { HOME: home }); verify(out, `autodetekce ~/${rel.join('/')}`);
+      const out = join(tmp, `out-${rel[0]}`); runImport(out, ['--lang', 'cs'], { HOME: home }); verify(join(out, 'cs'), `autodetekce ~/${rel.join('/')}`);
     }
   }
 

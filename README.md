@@ -12,13 +12,13 @@
 <p align="center">
   <a href="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence MIT (jen kód)" src="https://img.shields.io/badge/licence-MIT%20(k%C3%B3d)-3a2f2a"></a>
-  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.4.1-8e1f2f"></a>
+  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.5.0-8e1f2f"></a>
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-2d6b3c">
 </p>
 
 > **Neoficiální fanouškovský projekt.** Není spojený s Lucasem Popem ani 3909 LLC. Repo neobsahuje žádnou grafiku, font ani doslovné texty ze hry – viz [NOTICE.md](NOTICE.md).
 >
-> *English: an unofficial, Czech-language day-by-day cheat sheet for Papers, Please. It ships no game assets; it extracts graphics and ending texts from your own installed copy of the game at startup.*
+> *English: an unofficial day-by-day cheat sheet for Papers, Please, in Czech and English (`/en/`). It ships no game assets; it extracts graphics and ending texts from your own installed copy of the game at startup – in English, exactly like the game.*
 
 ---
 
@@ -33,6 +33,7 @@
 | **Postup ze Steamu** | `npm run sync-progress` přečte odemčené achievementy z lokálního Steamu a sám je odškrtne. Nic neodesílá. |
 | **Ověřená data** | Dny událostí, úkoly EZIC a podmínky endingů ověřené podle herních souborů a wiki; neověřené položky mají „?“. |
 | **Offline a mobil** | Funguje offline (service worker), světlý i tmavý motiv, mobil first. |
+| **Čeština i angličtina** | Anglická verze na `/en/` jako ve hře: názvy, texty endingů i grafika (doklady, tlačítka, razítka) z anglické lokalizace tvé hry, vlastní texty přeložené. Přepínač jazyka v hlavičce, postup je společný. |
 
 <p align="center">
   <img src="docs/screenshots/den.webp" alt="Tahák jednoho dne ve světlém motivu" width="860">

@@ -6,17 +6,21 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SPRITES, type SpriteDef } from '../data/sprites';
+import { langOf } from '../i18n';
+import { gameAsset } from '../data/assets';
 interface Props { id: string; label?: string; class?: string }
 const { id, label, class: cls = '' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const raw = SPRITES[id];
 const defs: SpriteDef[] = raw ? (Array.isArray(raw) ? raw : [raw]) : [];
-const ok = defs.length > 0 && defs.every((d) => existsSync(join(process.cwd(), 'public', 'game', `${d.file}.png`)));
+const lang = langOf(Astro.currentLocale);
+const srcs = defs.map((d) => gameAsset(lang, `${d.file}.png`));
+const ok = defs.length > 0 && srcs.every(Boolean);
 ---
 {ok ? (
   <span class={`gs ${cls}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
-    {defs.map((d) => (
-      <span class="gs-part" style={`--sprite:url(${base}/game/${d.file}.png);--sx:${d.x};--sy:${d.y};--w:${d.w};--h:${d.h};--sw:${d.sw};--sh:${d.sh}`}></span>
+    {defs.map((d, i) => (
+      <span class="gs-part" style={`--sprite:url(${srcs[i]});--sx:${d.x};--sy:${d.y};--w:${d.w};--h:${d.h};--sw:${d.sw};--sh:${d.sh}`}></span>
     ))}
   </span>
 ) : <slot />}
