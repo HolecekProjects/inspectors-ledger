@@ -1,5 +1,8 @@
 # Změny
 
+## 1.5.1
+- Spouštěč bez příkazové řádky: `start.cmd` (Windows, dvojklik) a `start.sh` (Linux) – nainstaluje závislosti, spustí server a otevře prohlížeč.
+
 ## 1.5.0
 - **Anglická verze** na `/en/` (stejně jako hra): názvy dokladů, polí, měst a pravidel z anglické lokalizace hry, texty endingů a grafika (doklady, tlačítka, razítka, pečetě) z `en.zip` tvé hry; rozhraní a vlastní texty (podmínky, postupy, poznámky) přeložené. Datum jako v anglickém bulletinu (11.23.1982).
 - Přepínač jazyka v hlavičce, `hreflang`, postup (checklist) je společný pro oba jazyky.

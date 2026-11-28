@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence MIT (jen kód)" src="https://img.shields.io/badge/licence-MIT%20(k%C3%B3d)-3a2f2a"></a>
-  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.5.0-8e1f2f"></a>
+  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.5.1-8e1f2f"></a>
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-2d6b3c">
 </p>
 
@@ -59,6 +59,9 @@ cd papers-please
 npm install
 npm run dev          # http://localhost:4321
 ```
+
+**Bez příkazové řádky:** dvojklik na `start.cmd` – při prvním spuštění sám nainstaluje závislosti, spustí server a otevře prohlížeč
+(zavřením okna server zastavíš). Zástupce na plochu: pravým tlačítkem na `start.cmd` → Odeslat → Plocha.
 
 Při startu `npm run dev` sám najde hru ve Steamu (`C:\Program Files (x86)\Steam` a všechny další knihovny Steamu),
 rozbalí z ní grafiku a texty endingů do gitignorovaného `public/game/` a načte tvůj postup. Steam jinde:
