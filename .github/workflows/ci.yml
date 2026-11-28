@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Kontrola dat
+        run: npm run check:data
+      # prebuild hru nenajde (v CI není) a skončí bez chyby; web se postaví s vlastními SVG doklady
+      - name: Build bez herní grafiky
+        run: npm run build

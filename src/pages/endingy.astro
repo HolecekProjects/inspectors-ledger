@@ -1,10 +1,20 @@
 ---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import Base from '../layouts/Base.astro';
 import EzicCounter from '../components/EzicCounter.astro';
 import Check from '../components/Check.astro';
 import { data } from '../data/model';
 import { t } from '../i18n';
 const cats = ['ezic', 'escape', 'death', 'arrest', 'loyal'];
+// Doslovné texty endingů se čtou z public/game/loc.json (vytvoří je `npm run import-assets` z TVÉ nainstalované hry);
+// v repu nejsou. Bez nich se ukáže jen popis podmínky.
+let loc: Record<string, string[]> = {};
+try {
+  const f = join(process.cwd(), 'public', 'game', 'loc.json');
+  if (existsSync(f)) loc = JSON.parse(readFileSync(f, 'utf8')).endings ?? {};
+} catch { /* bez herních textů */ }
+const linesOf = (e: { key: string; locKey?: string }) => loc[e.locKey ?? e.key] ?? [];
 ---
 <Base title={t('ui.endings.heading')} current="endings">
   <div class="page-head">
@@ -53,10 +63,10 @@ const cats = ['ezic', 'escape', 'death', 'arrest', 'loyal'];
         <p><span class="tag detain">{t(`ui.endings.cats.${e.cat}`)}</span></p>
         <Check id={`end-${e.key}`}>{t('ui.endings.have')}</Check>
         <p>{e.condition}</p>
-        {e.lines && e.lines.length > 0 && (
+        {linesOf(e).length > 0 && (
           <details>
             <summary>{t('ui.endings.official')}</summary>
-            <p class="muted ending-text">{e.lines.map((l) => <>{l}<br /></>)}</p>
+            <p class="muted ending-text">{linesOf(e).flatMap((l) => l.split(/<br\s*\/?>/i)).map((l) => <>{l}<br /></>)}</p>
           </details>
         )}
       </li>

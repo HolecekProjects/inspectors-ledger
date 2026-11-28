@@ -5,7 +5,40 @@
     "sealsFrom": 11,
     "ezicMax": 5,
     "dataNote": "Pravidla, doklady, rozsahy dnů, názvy, texty endingů a achievementy jsou převzaty z herních souborů (verze 1.4.11.124, bulletiny a loc). Dny příběhových událostí (EZIC, tokeny, postavy) v nich nejsou – zůstávají odvozené a označené „?“.",
-    "gameVersion": "1.4.11.124"
+    "gameVersion": "1.4.11.124",
+    "sources": [
+      {
+        "id": "loc",
+        "label": "Herní soubory (loc/Loc.csv, hra 1.4.11.124)",
+        "note": "názvy, pravidla, texty"
+      },
+      {
+        "id": "wiki:Endings",
+        "label": "Papers Please Wiki – Endings",
+        "url": "https://papersplease.fandom.com/wiki/Endings"
+      },
+      {
+        "id": "wiki:Achievements",
+        "label": "Papers Please Wiki – Achievements",
+        "url": "https://papersplease.fandom.com/wiki/Achievements"
+      },
+      {
+        "id": "wiki:EZIC",
+        "label": "Papers Please Wiki – EZIC",
+        "url": "https://papersplease.fandom.com/wiki/EZIC"
+      },
+      {
+        "id": "wiki:End_of_day_screen",
+        "label": "Papers Please Wiki – End of day screen",
+        "url": "https://papersplease.fandom.com/wiki/End_of_day_screen"
+      },
+      {
+        "id": "wiki:Jorji_Costava",
+        "label": "Papers Please Wiki – Jorji Costava",
+        "url": "https://papersplease.fandom.com/wiki/Jorji_Costava"
+      }
+    ],
+    "sourcesLicense": "Údaje z wiki jsou převedeny vlastními slovy; wiki je pod licencí CC-BY-SA."
   },
   "countries": [
     {
@@ -1028,21 +1061,24 @@
         "from": 1,
         "amount": 20,
         "required": true,
-        "overit": true
+        "note": "dny 1–3: 20; od dne 4 se zvedne na 25 (třída 8); podle třídy bytu 25 / 30 / 40 / 50",
+        "src": "wiki:End_of_day_screen"
       },
       {
         "id": "food",
         "from": 1,
-        "amount": 10,
+        "amount": 5,
         "required": false,
-        "overit": true
+        "note": "5 kr za každého žijícího člena rodiny (kromě tebe)",
+        "src": "wiki:End_of_day_screen"
       },
       {
         "id": "heat",
         "from": 1,
         "amount": 10,
         "required": false,
-        "overit": true
+        "note": "podle třídy bytu: 8 → 10, 7 → 10, 6 → 5, 5 → 0",
+        "src": "wiki:End_of_day_screen"
       },
       {
         "id": "medicine",
@@ -1050,7 +1086,8 @@
         "amount": 5,
         "required": false,
         "note": "za každého nemocného",
-        "overit": true
+        "overit": true,
+        "src": "wiki:End_of_day_screen"
       }
     ],
     "apartments": [
@@ -1112,7 +1149,7 @@
         {
           "id": "jorji",
           "note": "Přijde bez pasu. Zamítnout.",
-          "overit": true
+          "src": "wiki:Jorji_Costava"
         }
       ],
       "warnings": [
@@ -1168,13 +1205,7 @@
         "Nainstalován SKENER (SEARCH). Podezření na kolečské extremisty: prohledej všechny Kolečany před schválením.",
         "Noviny: Teroristé zaútočili na Grestin."
       ],
-      "characters": [
-        {
-          "id": "corman",
-          "note": "První kontakt EZIC: přečti vzkaz a vrať ho.",
-          "overit": true
-        }
-      ],
+      "characters": [],
       "warnings": [
         "Kolečan = vždy prohlídka skenerem; zbraně a kontraband → zadržet."
       ]
@@ -1185,7 +1216,13 @@
         "Kolečie podala stížnost – automatické prohlídky Kolečanů už nejsou povoleny.",
         "Přijde diplomat. Diplomaté potřebují jen PAS a platnou DIPLOMATICKOU AUTORIZACI."
       ],
-      "characters": [],
+      "characters": [
+        {
+          "id": "corman",
+          "note": "Zahalený posel ti dá černou kartu se jménem Cormana Drexe; Corman přijde ten den (případně i ve dni 9), předá vzkaz EZIC a chce ho zpět.",
+          "src": "wiki:EZIC"
+        }
+      ],
       "warnings": [
         "Autorizace musí udělovat přístup do Arstotzky; pečeť země musí sedět se stránkou země v pravidlech."
       ]
@@ -1209,7 +1246,7 @@
         {
           "id": "dimitri",
           "note": "Přinese plaketu, kterou máš pověsit na zeď; vrátí se za 10 dní.",
-          "overit": true
+          "src": "wiki:Endings"
         }
       ],
       "warnings": []
@@ -1234,13 +1271,12 @@
         {
           "id": "moi",
           "note": "Vyslýchá po útoku na metro. Odevzdáš-li mu vzkaz EZIC, hra končí (Too Honest).",
-          "overit": true
+          "src": "wiki:EZIC"
         }
       ],
       "warnings": [
         "Přijde vyšetřovatel M.O.I. a ptá se na symbol podezřelé skupiny."
-      ],
-      "overit": true
+      ]
     },
     {
       "n": 13,
@@ -1290,7 +1326,7 @@
         {
           "id": "calensk",
           "note": "Strážný: dává ti část prémie za zadržené.",
-          "overit": true
+          "src": "wiki:End_of_day_screen"
         }
       ],
       "warnings": [
@@ -1327,8 +1363,8 @@
       "characters": [
         {
           "id": "jorji",
-          "note": "Vrací se s dalším dokladem.",
-          "overit": true
+          "note": "Pašerák: ID supplement s nesprávnou váhou. Skener a výslech odhalí drogy; nabízí 10 kr za razítko. Zadržení ho nezastaví, vrátí se ve dni 22.",
+          "src": "wiki:Jorji_Costava"
         }
       ],
       "warnings": [
@@ -1346,7 +1382,7 @@
         {
           "id": "dimitri",
           "note": "Nepovolené věci na zdi = srážka z platu; žádá, abys pustil jeho starou známou.",
-          "overit": true
+          "src": "wiki:Endings"
         }
       ],
       "warnings": [],
@@ -1467,13 +1503,12 @@
       "characters": [
         {
           "id": "dimitri",
-          "note": "Třetí návštěva velitele?",
-          "overit": true
+          "note": "Třetí kontrola budky (dny 10, 20, 30): nepovolené věci na zdi = pokuta, podruhé ending Delinquent.",
+          "src": "wiki:Endings"
         }
       ],
       "warnings": [],
-      "wanted": 3,
-      "overit": true
+      "wanted": 3
     },
     {
       "n": 31,
@@ -1533,82 +1568,101 @@
   ],
   "ezic": [
     {
-      "id": "ezic-0",
-      "day": 7,
+      "id": "ezic-card",
+      "day": 8,
       "counts": false,
-      "task": "Corman Drex ti dá vzkaz „Read quickly“: přečti a vrať mu ho. Nic nespouští.",
-      "overit": true
+      "task": "Zahalený posel ti dá černou kartu se jménem Cormana Drexe. Dej mu ji, až přijde (jinak se vrátí den poté a nepustí tě). Pak ti předá vzkaz EZIC, který mu máš vrátit.",
+      "src": "wiki:EZIC"
     },
     {
-      "id": "ezic-1",
+      "id": "ezic-decoder",
       "day": 10,
-      "counts": true,
-      "task": "Agenti Řádu přijdou (od zítřka): „Let them pass“ – pusť je dál. Poté Corman chce zpět šifrované dokumenty (oba).",
-      "overit": true
+      "counts": false,
+      "task": "Posel EZIC ti dá dekodér. S ním z šifry přečteš jména agentů: Mikhail Saratov a Stepheni Graire.",
+      "src": "wiki:EZIC"
     },
     {
-      "id": "ezic-2",
+      "id": "ezic-saratov",
+      "day": 11,
+      "counts": true,
+      "task": "Pusť dovnitř Mikhaila Saratova (agent EZIC z šifry).",
+      "src": "wiki:EZIC"
+    },
+    {
+      "id": "ezic-graire",
       "day": 14,
       "counts": true,
-      "task": "Vražda z Antegrie míří na agenta EZIC (Khaled Istom): zastav ho. Balíček s práškem: „Align powder over passport“.",
-      "overit": true
+      "task": "Pusť dovnitř Stepheni Graire. Přijal-li jsi peníze od EZIC (den 11/12), je to nutné, jinak hra skončí.",
+      "src": "wiki:EZIC"
     },
     {
-      "id": "ezic-3",
-      "day": 18,
+      "id": "ezic-escalli",
+      "day": 17,
       "counts": true,
-      "task": "Útoky na přechod nejsou práce EZIC. Dnes přijde agent, který odhalí extremisty – pusť ho.",
-      "overit": true
+      "task": "Pusť dovnitř Marie Escalli: dekodérem na jejím pasu se odhalí písmena EZIC. Za splněný úkol přijde balíček s 20 kr.",
+      "src": "wiki:EZIC"
     },
     {
-      "id": "ezic-4",
+      "id": "ezic-istom",
+      "day": 20,
+      "counts": true,
+      "task": "Otrav Khaleda Istoma práškem z balíčku od posla (nanést na jeho pas). Za úkol 20 kr.",
+      "src": "wiki:EZIC"
+    },
+    {
+      "id": "ezic-redman",
       "day": 23,
-      "counts": true,
-      "task": "Khaled se vrací s informacemi o všech agentech: zastřel muže v červeném (EZIC zajistí příležitost). Tebe chytí, rodina bude v bezpečí.",
-      "overit": true
+      "counts": false,
+      "task": "Muž v červeném ohrožuje EZIC. Posel ti dá klíč ke skříňce s odstřelovačkou; zastřelení nebo uspání ukončí hru (ending #9 / #10) a úkol se nepočítá.",
+      "src": "wiki:EZIC"
     },
     {
-      "id": "ezic-5",
+      "id": "ezic-kallo",
       "day": 27,
       "counts": true,
-      "task": "Kolečský diplomat: pusť ho, ale nejdřív zabav pas. Agent EZIC za ním převezme identitu – schval jeho vízum."
+      "task": "Zabav pas Kordona Kalla, pusť ho dovnitř a pas dej agentovi EZIC. Za úkol 20 kr.",
+      "src": "wiki:EZIC"
     },
     {
-      "id": "ezic-6",
+      "id": "ezic-hold",
       "day": 31,
       "counts": false,
-      "task": "Poslední vzkaz: „Hold your fire“ – nestřílej na útočníky. Zeď padne."
+      "task": "Při splnění aspoň 4 úkolů přijde druhý posel: „Hold your fire“ – nestřílej na útočníky, zeď padne (ending #19).",
+      "src": "wiki:EZIC"
     }
   ],
   "ezicOutcomes": [
     {
       "min": 0,
-      "max": 1,
+      "max": 0,
       "level": "low",
-      "text": "EZIC s tebou nepočítá. Ignoruješ-li ho celý, čeká tě Glory to Arstotzka (kód k Endless módu).",
+      "text": "EZIC s tebou nepočítá. Nesplníš-li žádný z 5 úkolů a ve dni 31 zeď ubráníš, čeká tě Glory to Arstotzka (kód k Endless módu). Pozor: i jediný splněný úkol tento ending vylučuje.",
       "endings": [
         20
-      ]
+      ],
+      "src": "wiki:EZIC"
     },
     {
-      "min": 2,
+      "min": 1,
       "max": 3,
       "level": "mid",
-      "text": "Pomáháš EZIC jen napůl: M.I. tě odhalí → poprava, EZIC rozdrcen (hranice počtu úkolů je neověřená).",
+      "text": "Splnil jsi 1–3 úkoly: zeď ubráníš, ale při auditu se odhalí spojení s EZIC → poprava (#17). Útěk do Obristánu na konci dne 29–31 tomu zabrání.",
       "endings": [
         17
-      ]
+      ],
+      "src": "wiki:EZIC"
     },
     {
       "min": 4,
       "max": 5,
       "level": "high",
-      "text": "EZIC ti věří. Ve dni 31 rozhoduje, jestli nestřílíš (Člen řádu), nebo zradíš na poslední chvíli.",
+      "text": "EZIC ti věří (≥4 úkoly). Ve dni 31 rozhoduje, jestli nestřílíš (Člen řádu, #19), nebo zradíš na poslední chvíli (#14 / #15).",
       "endings": [
         19,
         14,
         15
-      ]
+      ],
+      "src": "wiki:EZIC"
     }
   ],
   "tokens": [
@@ -1617,49 +1671,49 @@
       "day": 4,
       "name": "Impor Token",
       "how": "Pusť ženu s nesrovnalostí v dokladech.",
-      "overit": true
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-antegria",
       "day": 5,
       "name": "Antegria Token",
       "how": "Pusť ženu muže s platnými doklady.",
-      "overit": true
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-obristan",
       "day": 11,
       "name": "Obristan Token",
-      "how": "Pusť Jorjiho Costavu s platnými doklady.",
-      "overit": true
+      "how": "Pusť Jorjiho Costavu ve dni 4, 6, 8 nebo 11 (platné doklady má až 11). Zamítnout ho celou dobu = token nezískáš.",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-arstotzka",
       "day": 12,
       "name": "Arstotzka Token",
-      "how": "Rozdej 4 vizitky od Messofa (dny 12–15).",
-      "overit": true
+      "how": "Rozdej 4 vizitky od Messofa (dny 12–15); token se odemkne ve dni 16.",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-republia",
       "day": 21,
       "name": "Republia Token",
-      "how": "Pusť Danica Lorun a neprodávej hodinky.",
-      "overit": true
+      "how": "Pusť Danica Lorun a neprodávej hodinky (dny 21–22); token se odemkne ve dni 23.",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-kolechia",
-      "day": null,
+      "day": 25,
       "name": "Kolechia Token",
-      "how": "Postup nedohledán – viz Steam průvodce.",
-      "overit": true
+      "how": "Skrytý token získáš ve dni 25 (podmínku wiki neuvádí).",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-united-federation",
-      "day": null,
+      "day": 30,
       "name": "United Federation Token",
-      "how": "Postup nedohledán – viz Steam průvodce.",
-      "overit": true
+      "how": "Skrytý token získáš ve dni 30 (podmínku wiki neuvádí).",
+      "src": "wiki:Achievements"
     }
   ],
   "endings": [
@@ -1668,16 +1722,16 @@
       "key": "in-debt",
       "cat": "arrest",
       "title": "Dluhy",
-      "condition": "Máš dluhy a nezvládneš je splatit: rodina je poslána zpět do vesnice, tebe zatknou.",
-      "overit": true
+      "condition": "Na konci dne máš záporný zůstatek (dluh). Může nastat kdykoli ve dnech 1–31.",
+      "src": "wiki:Endings"
     },
     {
       "n": 2,
       "key": "family-dead",
       "cat": "death",
       "title": "Rodina zahynula",
-      "condition": "Všichni členové rodiny zemřeli (nemoc, zima, hlad). Na tvé místo nastoupí vhodnější inspektor.",
-      "overit": true
+      "condition": "Celá rodina zemře, protože nezajistíš jídlo, topení nebo léky. Možné ve dnech 4–31.",
+      "src": "wiki:Endings"
     },
     {
       "n": 3,
@@ -1740,62 +1794,64 @@
       "key": "stuff-on-walls",
       "cat": "arrest",
       "title": "Věci na zdi",
-      "condition": "Opakovaně vyvěsíš na zeď nepovolené věci navzdory příkazům (vlastní kresby, fotky). Zatčení za porušení příkazů.",
-      "overit": true
+      "condition": "Kontrola z M.O.A. chodí ve dnech 10, 20 a 30. Najde-li na zdi nepovolené věci (rodinná fotka, vlajka Arskickers, synův obrázek), dostaneš pokutu a varování; podruhé nastane tento ending (nucené práce). Končí až dnem 30, varování může přijít dne 20.",
+      "src": "wiki:Endings"
     },
     {
       "n": 12,
       "key": "arrested-boss-buddy",
       "cat": "arrest",
       "title": "Šéfův kamarád",
-      "condition": "Nadřízený (Dimitri) tě udá za krádež státního majetku – souvisí s jeho známou, kterou měl jít pustit (podmínka neověřena).",
-      "overit": true
+      "condition": "Zadržíš-li dne 25 Shae Piersovskou, nadřízený tě ráno dne 26 zatkne. O její vpuštění se žádá na začátku dne 20; odmítnutí Dimitriho jen rozlobí, bez zatčení.",
+      "src": "wiki:Endings"
     },
     {
       "n": 13,
       "key": "wall-destroyed",
       "cat": "arrest",
       "title": "Zničená zeď",
-      "condition": "Dne 31 útočníci zničí zeď a ty jsi přechod neubránil. Zatčení.",
-      "overit": true
+      "condition": "Splnil jsi méně než 4 úkoly EZIC; dne 31 zastřelíš dolního útočníka a druhý vyhodí zeď. Příští den tě zatknou za neubránění přechodu. Nechat dolního útočníka naživu znamená okamžitou smrt (granát v budce).",
+      "src": "wiki:Endings"
     },
     {
       "n": 14,
       "key": "help-ezic-kill-attackers-wall-safe",
       "cat": "ezic",
       "title": "Zrada na poslední chvíli – zeď obstála",
-      "condition": "Pomáhal jsi EZIC, ale dne 31 postřílíš útočníky a zeď zůstane stát. Poprava; EZIC: „zradil jsi nás“.",
-      "overit": true
+      "condition": "Splnil jsi ≥4 úkoly EZIC a dne 31 ti posel řekne, ať nestřílíš. Když přesto zneškodníš útočníky a zeď zůstane stát, ráno tě čeká poprava za zradu.",
+      "src": "wiki:Endings"
     },
     {
       "n": 15,
       "key": "help-ezic-kill-attackers-wall-destroyed",
       "cat": "ezic",
       "title": "Zrada na poslední chvíli – zeď padla",
-      "condition": "Pomáhal jsi EZIC, na útočníky střílíš, ale zeď přesto padne. EZIC tě odmítne: „Glory to the New Arstotzka“.",
-      "overit": true
+      "condition": "Splnil jsi ≥4 úkoly, posel řekne nestřílet, ty zastřelíš aspoň jednoho útočníka, ale zeď přesto padne. EZIC převezme moc a tebe odmítne.",
+      "src": "wiki:Endings"
     },
     {
       "n": 16,
       "key": "escape-partial",
       "cat": "escape",
       "title": "Útěk (jen část rodiny)",
-      "condition": "Utečeš do Obristánu sám nebo jen s částí žijící rodiny; ostatním členům rodiny osud není znám. Možné na konci dne 29, 30 nebo 31, když máš aspoň 25 kreditů. Achievement za něj nedostaneš."
+      "condition": "Utečeš do Obristánu sám nebo jen s částí žijící rodiny; ostatním členům rodiny osud není znám. Možné na konci dne 29, 30 nebo 31, když máš aspoň 25 kreditů. Achievement za něj nedostaneš.",
+      "locKey": "escape"
     },
     {
       "n": 17,
       "key": "help-few-ezic",
       "cat": "ezic",
       "title": "Málo pomoci EZIC",
-      "condition": "Pomůžeš EZIC, ale málo. M.I. odhalí spojení → poprava, EZIC rozdrcen (hranice úkolů neověřena).",
-      "overit": true
+      "condition": "Splnil jsi 1–3 úkoly EZIC. Dne 31 obrání zeď (oba útočníci zneškodněni) a neuprchneš; při auditu se odhalí spojení s EZIC → poprava.",
+      "src": "wiki:Endings"
     },
     {
       "n": 18,
       "key": "escape-all",
       "cat": "escape",
       "title": "Světlejší zítřky",
-      "condition": "Utečeš do Obristánu se všemi žijícími členy rodiny. Musíš (nelegálně) zabavit dost obristánských pasů: nejvýš 6 pasů a 150 kreditů, když ses ujal neteře a nikdo nezemřel. Možné na konci dne 29, 30 nebo 31, potřebuješ aspoň 1 obristánský pas a 25 kreditů na člena rodiny. Odemkne achievement Snowier Pastures."
+      "condition": "Utečeš do Obristánu se všemi žijícími členy rodiny. Musíš (nelegálně) zabavit dost obristánských pasů: nejvýš 6 pasů a 150 kreditů, když ses ujal neteře a nikdo nezemřel. Možné na konci dne 29, 30 nebo 31, potřebuješ aspoň 1 obristánský pas a 25 kreditů na člena rodiny. Odemkne achievement Snowier Pastures.",
+      "locKey": "escape"
     },
     {
       "n": 19,
@@ -1813,13 +1869,14 @@
     }
   ],
   "achievementsMeta": {
-    "note": "Hra má 13 achievementů: 7 tokenů, 5 endingů a byt třídy 5. Názvy a popisy jsou z herních souborů; postupy a dny jsou ze souhrnů externích průvodců a mohou se v detailech lišit (označeno „?“).",
+    "note": "Hra má 13 achievementů: 7 tokenů, 5 endingů a byt třídy 5. Názvy a popisy jsou z herních souborů, dny a podmínky ověřeny podle Papers Please Wiki a převedeny vlastními slovy.",
     "general": [
       "Hra si pamatuje dosažené dny – z menu příběhu začneš znovu od libovolného. Před větvením si zapamatuj den.",
-      "Nejdřív čistý průchod (Glory to Arstotzka, tokeny, byt), pak EZIC větev a nakonec krátké konce.",
+      "Doporučené pořadí: čistý průchod (Glory to Arstotzka, tokeny, byt), pak větev EZIC a nakonec krátké konce z uložených pozic.",
       "Za puštění lidí s chybnými doklady dostaneš citaci – u tokenů s ní počítej.",
       "Endless mód odemkneš koncem Glory to Arstotzka (kód 62131) – podmínka: dokonči příběh se zachovanou prací.",
-      "Too Honest je možný jen při návštěvě vyšetřovatele M.O.I."
+      "Too Honest je možný jen při návštěvě vyšetřovatele M.O.I.",
+      "Glory to Arstotzka vylučuje splnění jakéhokoli z 5 úkolů EZIC; i jediný splněný úkol ho zablokuje."
     ],
     "sources": [
       {
@@ -1873,9 +1930,9 @@
         "Upozorni na nesrovnalost (označ ji) a přesto ji pusť – dostaneš token."
       ],
       "tip": "Za pustění bez platných dokladů dostaneš citaci.",
-      "overit": true,
       "officialCs": "Antegrijský žeton",
-      "officialDescCs": "Získejte tajný žeton Antegrie"
+      "officialDescCs": "Získejte tajný žeton Antegrie",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-arstotzka",
@@ -1897,9 +1954,9 @@
         "Po splnění dostaneš token (podrobnosti dle externích průvodců)."
       ],
       "tip": "Vizitky nedávej nikomu, kdo není inženýr – zlobí se.",
-      "overit": true,
       "officialCs": "Arstotzký žeton",
-      "officialDescCs": "Získejte tajný žeton Arstotzky"
+      "officialDescCs": "Získejte tajný žeton Arstotzky",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-impor",
@@ -1916,9 +1973,9 @@
         "Upozorni na nesrovnalost a přesto ji pusť – dostaneš token."
       ],
       "tip": "Počítej s citací.",
-      "overit": true,
       "officialCs": "Imporský žeton",
-      "officialDescCs": "Získejte tajný žeton Imporu"
+      "officialDescCs": "Získejte tajný žeton Imporu",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-kolechia",
@@ -1926,16 +1983,18 @@
       "official": "Kolechia Token",
       "officialDesc": "Collect the hidden Kolechia Token",
       "cat": "tokens",
-      "days": [],
+      "days": [
+        25
+      ],
       "missable": true,
       "steps": [
         "Postup se mi nepodařilo dohledat.",
         "Najdeš ho v Steam průvodcích „Collecting all Tokens“ / „How to get all the Tokens“ (odkazy dole)."
       ],
       "tip": "Doplň po ověření do game.json.",
-      "overit": true,
       "officialCs": "Kolečijský žeton",
-      "officialDescCs": "Získejte tajný žeton Kolečie"
+      "officialDescCs": "Získejte tajný žeton Kolečie",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-obristan",
@@ -1956,9 +2015,9 @@
         "Zdroje zmiňují i dřívější získání po schválení jeho nedostatečných dokladů (s citací)."
       ],
       "tip": null,
-      "overit": true,
       "officialCs": "Obristánský žeton",
-      "officialDescCs": "Získejte tajný žeton Obristánu"
+      "officialDescCs": "Získejte tajný žeton Obristánu",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-republia",
@@ -1978,9 +2037,9 @@
         "Na konci dne 23 se vrátí s platnými doklady / hodinkami – podle zdrojů se detaily liší."
       ],
       "tip": null,
-      "overit": true,
       "officialCs": "Republijský žeton",
-      "officialDescCs": "Získejte tajný žeton Republie"
+      "officialDescCs": "Získejte tajný žeton Republie",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-token-united-federation",
@@ -1988,16 +2047,18 @@
       "official": "United Federation Token",
       "officialDesc": "Collect the hidden United Federation Token",
       "cat": "tokens",
-      "days": [],
+      "days": [
+        30
+      ],
       "missable": true,
       "steps": [
         "Postup se mi nepodařilo dohledat.",
         "Viz Steam průvodce o tokenech (odkazy dole)."
       ],
       "tip": "Doplň po ověření do game.json.",
-      "overit": true,
       "officialCs": "Žeton Spojené Federace",
-      "officialDescCs": "Získejte tajný žeton Spojené Federace"
+      "officialDescCs": "Získejte tajný žeton Spojené Federace",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-too-honest",
@@ -2018,9 +2079,9 @@
       "endings": [
         3
       ],
-      "overit": true,
       "officialCs": "Přílišná upřímnost",
-      "officialDescCs": "Předej EZIC dokumenty vyšetřovateli z M.I."
+      "officialDescCs": "Předej EZIC dokumenty vyšetřovateli z M.I.",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-hired-rifle",
@@ -2033,17 +2094,16 @@
       ],
       "missable": true,
       "steps": [
-        "Plň úkoly EZIC. Vzkaz: Khaled Istom (muž v červeném) nese informace o všech agentech – musíš ho dnes zabít.",
-        "EZIC zajistí příležitost. Zastřel ho ostrou puškou (uspání = jiný ending bez achievementu).",
-        "Budeš chycen, rodina bude v bezpečí a odvezena do Obristánu."
+        "Den 23: Khaled Istom (muž v červeném) ohrožuje EZIC; posel ti dá klíč ke skříňce s odstřelovačkou.",
+        "Zastřel ho ostrou puškou (uspání dá ending #10 bez achievementu). Hra tím končí zatčením, rodina je v bezpečí."
       ],
       "tip": "Uspání dává ending #10 (Muž v červeném jen uspán).",
-      "overit": true,
       "officialCs": "Žoldák",
       "officialDescCs": "Zabij pro EZIC muže v červeném oblečení",
       "endings": [
         9
-      ]
+      ],
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-member-order",
@@ -2056,16 +2116,16 @@
       ],
       "missable": true,
       "steps": [
-        "Pomáhej EZIC (úkoly s agenty, diplomat dne 27 …) – hranice počtu úkolů je neověřená.",
-        "Den 31: přijde poslední vzkaz „Hold your fire“. Nestřílej na útočníky – zeď padne."
+        "Splň aspoň 4 z 5 úkolů EZIC: Saratov (den 11), Graire (14), Escalli (17), otrávit Istoma (20), Kallo (27).",
+        "Den 31: ověříš, že druhý příchozí je posel EZIC (jinak jsi splnil jen ≤3 úkoly). Nestřílej na útočníky – zeď padne."
       ],
       "tip": "Střelba na útočníky vede k endingům #14 / #15 (zrada).",
       "endings": [
         19
       ],
-      "overit": true,
       "officialCs": "Člen řádu",
-      "officialDescCs": "Pomož řádu EZIC v převržení vlády"
+      "officialDescCs": "Pomož řádu EZIC v převržení vlády",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-glory",
@@ -2078,17 +2138,17 @@
       ],
       "missable": false,
       "steps": [
-        "Ignoruj všechny žádosti EZIC a plň práci až do dne 31.",
-        "Nesbírej peníze od EZIC a nevěš na zeď nepovolené věci.",
-        "Odemkne se Endless mód – kód z obrazovky konce: 62131."
+        "Nesplň žádný z 5 úkolů EZIC (počítá se jen jejich plnění; vzkazy ani vrácení karty Cormanovi nevadí).",
+        "Nepřijímej peníze od EZIC (den 11/12): vynutí si splnění úkolu ve dni 14.",
+        "Den 31: zneškodni oba útočníky a neuprchni; ráno tě audit očistí a dostaneš kód k Endless módu (62131)."
       ],
       "tip": "Nejlepší první průchod.",
       "endings": [
         20
       ],
-      "overit": true,
       "officialCs": "Glory to Arstotzka",
-      "officialDescCs": "Ignoruj všechny požadavky EZIC poslů a pečlivě odveď svou práci"
+      "officialDescCs": "Ignoruj všechny požadavky EZIC poslů a pečlivě odveď svou práci",
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-snowier",
@@ -2109,12 +2169,12 @@
         "Podle wiki potřebuješ aspoň 1 obristánský pas (nelegálně zabavený) a 25 kreditů na člena rodiny; nejvíc 6 pasů a 150 kreditů, když ses ujal neteře."
       ],
       "tip": "Útěk jde na konci dne 29, 30 nebo 31. Pokud ti M.I. zabavilo rodinné pasy, už se nedá odjet všem.",
-      "overit": true,
       "officialCs": "Světlejší zítřky",
       "officialDescCs": "Uteč do Obristánu",
       "endings": [
         18
-      ]
+      ],
+      "src": "wiki:Achievements"
     },
     {
       "id": "ach-workers-best",
@@ -2123,8 +2183,6 @@
       "officialDesc": "Acquire a Class-5 Apartment",
       "cat": "money",
       "days": [
-        12,
-        17,
         22
       ],
       "missable": false,
@@ -2134,10 +2192,10 @@
         "Nejdřív možné dny odhadnuté z průvodců: třída 7 ~12, třída 6 ~17, třída 5 ~22 (neověřeno).",
         "Dražší nájem, levnější topení; kdyby došly peníze, můžeš se vrátit do levnějšího bytu."
       ],
-      "tip": "Šetři od začátku; příchozí po šesté hodině nejsou placeni.",
-      "overit": true,
+      "tip": "Nejdřív možný den 22; třída 5 stojí 100 kr (a každý přechod o třídu výš).",
       "officialCs": "To nejlepší",
-      "officialDescCs": "Získej byt páté třídy"
+      "officialDescCs": "Získej byt páté třídy",
+      "src": "wiki:Achievements"
     }
   ],
   "achievementRoutes": [
@@ -2145,9 +2203,9 @@
       "id": "route-1",
       "title": "1. Čistý průchod (Glory to Arstotzka + tokeny + byt)",
       "steps": [
-        "Hraj bez EZIC, šetři na byty (Worker's Best).",
-        "Tokeny: den 4 Impor, den 5 Antegria, den 11 Obristan, dny 12–16 Arstotzka, dny 21–23 Republia (Kolechia a United Federation viz Steam průvodce).",
-        "Konec: Glory to Arstotzka + kód k Endless módu (62131)."
+        "Hraj bez EZIC (nesplň žádný z 5 úkolů, nepřijímej jejich peníze) a šetři na byty (Worker's Best, nejdřív den 22).",
+        "Tokeny: den 4 Impor, den 5 Antegria, dny 4–11 Obristan (Jorji), dny 12–16 Arstotzka, dny 21–23 Republia, den 25 Kolechia, den 30 United Federation.",
+        "Konec: Glory to Arstotzka (den 31 ubraň zeď a neuteč) + kód k Endless módu (62131)."
       ],
       "covers": [
         "ach-glory",
@@ -2163,14 +2221,13 @@
     },
     {
       "id": "route-2",
-      "title": "2. Větev EZIC",
+      "title": "2. Větev EZIC (Member of the Order)",
       "steps": [
-        "Plň úkoly EZIC (alespoň 4 z 5).",
-        "Den 23: zastřel muže v červeném ostrou puškou (Hired Rifle).",
-        "Den 31: nezasahuj (Member of the Order)."
+        "Splň aspoň 4 z 5 úkolů EZIC: Saratov (den 11), Graire (14), Escalli (17), otrávit Istoma (20), Kallo (27).",
+        "Den 23: na muže v červeném nestřílej (zastřelení hru ukončí).",
+        "Den 31: ověř, že druhý příchozí je posel EZIC, a nestřílej na útočníky (Member of the Order)."
       ],
       "covers": [
-        "ach-hired-rifle",
         "ach-member-order"
       ]
     },
@@ -2178,11 +2235,13 @@
       "id": "route-3",
       "title": "3. Krátké konce z uložených pozic",
       "steps": [
-        "Too Honest: den 12 odevzdej materiály EZIC M. Vonelovi.",
-        "Snowier Pastures: útěk do Obristánu."
+        "Too Honest: den 12 odevzdej materiály EZIC M. Vonelovi (hra tím končí).",
+        "Hired Rifle: den 23 zastřel muže v červeném ostrou puškou (hra tím končí; ending #9).",
+        "Snowier Pastures: na konci dne 29–31 uteč do Obristánu se VŠEMI žijícími členy rodiny (potřebuješ obristánské pasy a 25 kr na člena)."
       ],
       "covers": [
         "ach-too-honest",
+        "ach-hired-rifle",
         "ach-snowier"
       ]
     }

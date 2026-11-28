@@ -1,6 +1,7 @@
 # Papers, Please – cheat sheet po dnech
 
-Neoficiální fanouškovský tahák pro osobní použití. **Nešířit.**
+Neoficiální fanouškovský tahák, není spojený s autorem hry. Kód je pod licencí MIT ([LICENSE](LICENSE)); grafika, texty a názvy ze hry
+patří Lucasi Popeovi / 3909 LLC a v repu nejsou (viz [NOTICE.md](NOTICE.md)).
 Šablony dokladů, pečetě a tlačítka nástrojů se berou z grafiky hry (© Lucas Pope / 3909 LLC). Ta **není v repu**
 a nikdy se necommituje: každý si ji vytáhne z **vlastní nainstalované kopie hry**.
 
@@ -24,6 +25,7 @@ npm install
 npm run dev          # vývojový server na http://localhost:4321 (před startem načte herní grafiku a postup)
 npm run build        # statický build do dist/ (vč. dist/sw.js pro offline)
 npm run preview      # náhled buildu
+npm run check:data   # kontrola dat: odkazy endingů/EZIC/achievementů, zdroje, meze spritů, žádné doslovné texty ze hry
 npm run check:print  # (při běžícím preview) ověří, že každý den = 1 strana A4; --pdf uloží PDF do dist-print/
 npm run import-loc -- <složka s rozbaleným loc> [--dry]   # převezme názvy z herní lokalizace (Loc.csv)
 npm run import-achievements -- seznam.txt [--dry]   # doplní oficiální názvy a popisy achievementů

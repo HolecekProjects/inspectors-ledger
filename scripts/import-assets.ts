@@ -110,6 +110,39 @@ if (positional) {
   else if (existsSync(resolve(`../gamedata/${lang}`))) { source = resolve(`../gamedata/${lang}`); jobs = jobsFromDir(source); }
 }
 
+// ---- texty endingů z herní lokalizace (data/Loc.csv, řádky `end:<klíč>`) → public/game/loc.json ----
+// Doslovné texty hry se do repa nedávají; každý si je vytáhne ze své kopie hry.
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = []; let row: string[] = []; let f = ''; let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); f = ''; if (row.length > 1) rows.push(row); row = []; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); if (row.length > 1) rows.push(row); }
+  return rows;
+}
+function readLocCsv(): string | undefined {
+  if (!source) return undefined;
+  if (source.toLowerCase().endsWith('.zip')) {
+    const e = readZip(readFileSync(source)).find((x) => /^\/?data\/Loc\.csv$/i.test(x.name));
+    return e ? e.get().toString('utf8') : undefined;
+  }
+  const f = join(source, 'data', 'Loc.csv');
+  return existsSync(f) ? readFileSync(f, 'utf8') : undefined;
+}
+function endingTexts(csv: string): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const [ctx, , text] of parseCsv(csv.replace(/^﻿/, ''))) {
+    if (!ctx.startsWith('end:')) continue;
+    (out[ctx.slice(4)] ??= []).push(text);
+  }
+  return out;
+}
+
 if (!jobs.length) {
   const msg = `Hru Papers, Please jsem nenašel (Steam, appid 239030) – web poběží s vlastními SVG doklady a pixel-art ikonami. Jinou cestu zadej: npm run import-assets -- --steam "D:\\Steam"`;
   if (soft) { console.log(msg); process.exit(0); }
@@ -120,5 +153,7 @@ if (dry) { console.log(`[dry] zkopíroval bych ${jobs.length} souborů z ${sourc
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'papers'), { recursive: true });
 for (const j of jobs) { mkdirSync(dirname(j.to), { recursive: true }); writeFileSync(j.to, j.read()); }
+const locCsv = readLocCsv();
+if (locCsv) writeFileSync(join(out, 'loc.json'), JSON.stringify({ lang, endings: endingTexts(locCsv) }, null, 1));
 writeFileSync(join(out, 'README.txt'), 'Grafika ze hry Papers, Please (c) Lucas Pope / 3909 LLC, vytažená z TVÉ nainstalované kopie. Jen pro osobní použití, nešířit. Složka je v .gitignore.\n');
 console.log(`Grafika ze hry: ${jobs.length} souborů z ${source} → ${out}`);

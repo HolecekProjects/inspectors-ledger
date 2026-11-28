@@ -124,6 +124,8 @@
       "docs": "Doklady",
       "seals": "Pečetě",
       "apartments": "Byty (konec dne)",
+      "sources": "Zdroje a ověření",
+      "sourcesIntro": "Názvy a texty pocházejí ze hry. Dny událostí, podmínky endingů a úkoly EZIC jsou ověřené podle uvedených stránek a převedené vlastními slovy. Položky s „?“ zatím nemají ověřený zdroj.",
       "apartmentClass": "Třída",
       "rent": "Nájem",
       "heat": "Topení"

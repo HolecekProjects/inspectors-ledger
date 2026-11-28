@@ -2,7 +2,7 @@
   "name": "papers-please-cheatsheet",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "scripts": {
     "predev": "tsx scripts/import-assets.ts --if-missing && tsx scripts/sync-progress.ts --quiet",
     "prebuild": "tsx scripts/import-assets.ts --if-missing",
@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:print": "tsx scripts/check-print.ts",
+    "check:data": "tsx scripts/check-data.ts",
     "import-loc": "tsx scripts/import-loc.ts",
     "import-assets": "tsx scripts/import-assets.ts",
     "sync-progress": "tsx scripts/sync-progress.ts",

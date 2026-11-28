@@ -77,6 +77,17 @@ const q = t('ui.unverified');
       ))}
     </section>
 
+    <section class="panel wide" aria-labelledby="r-s">
+      <h2 id="r-s"><Icon name="book" />{t('ui.reference.sources')}</h2>
+      <p class="muted">{t('ui.reference.sourcesIntro')}</p>
+      <ul>
+        {data.meta.sources.map((s) => (
+          <li>{s.url ? <a href={s.url} rel="noopener noreferrer">{s.label}</a> : s.label}{s.note && <span class="muted"> – {s.note}</span>}</li>
+        ))}
+      </ul>
+      <p class="muted">{data.meta.sourcesLicense}</p>
+    </section>
+
     <section class="wide" aria-labelledby="r-d">
       <h2 id="r-d" class="docs-h"><Icon name="doc" />{t('ui.reference.docs')}</h2>
       <div class="docs-grid">

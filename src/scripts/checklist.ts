@@ -37,6 +37,7 @@ function renderGame() {
     const g = fromGame(el.dataset.ck!);
     el.disabled = g;
     el.closest('.check')?.classList.toggle('from-game', g);
+    el.closest('.ending')?.classList.toggle('is-done', el.checked || g); // karta achievementu/endingu = splněno (razítko)
     const label = el.nextElementSibling as HTMLElement | null;
     const badge = label?.querySelector<HTMLElement>('[data-game-badge]');
     if (badge) badge.hidden = !g;
