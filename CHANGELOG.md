@@ -1,5 +1,11 @@
 # Změny
 
+## 1.4.0
+- **Dvě větve:** `windows` a `linux` (stejný kód, návod a CI pro daný systém).
+- **Linux:** hledání Steamu na Linuxu (nativní `~/.local/share/Steam`, `~/.steam`, Flatpak, Snap) i na macOS; nově i v `sync-progress`, který dřív hledal jen na Windows. Společný modul `scripts/steam.ts`.
+- **Test importu** (`npm test`): falešná instalace Steamu se syntetickým zipem ověří hledání hry, další knihovny Steamu, rozbalení obrázků a textů endingů – bez herních souborů, i v CI.
+- `import-assets --out <složka>`.
+
 ## 1.3.0
 - **Připraveno na zveřejnění:** nové README se screenshoty (z verze bez herních souborů), CONTRIBUTING, šablony issues (oprava dat, chyba) a pull requestů, metadata v `package.json`.
 - **Bezpečnost:** Astro 5 → 7 (`npm audit` bez zranitelností); vyžaduje Node.js 22.23+, CI běží na Node 24.

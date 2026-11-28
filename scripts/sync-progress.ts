@@ -14,11 +14,12 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync, watchFile, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { APP_ID, findStatsRoot, steamRoots } from './steam';
 
-const APP_ID = '239030';
 const args = process.argv.slice(2);
 const opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
-const steamDir = resolve(opt('steam') ?? process.env.STEAM_DIR ?? 'C:\\Program Files (x86)\\Steam');
+// Steam se hledá stejně jako u import-assets (Windows, Linux vč. Flatpak/Snap, macOS; viz scripts/steam.ts)
+const steamDir = resolve(findStatsRoot(opt('steam')) ?? steamRoots(opt('steam'))[0] ?? opt('steam') ?? 'Steam');
 const account = opt('account');
 const outPath = resolve('public/progress.json');
 const game = JSON.parse(readFileSync(resolve('src/data/game.json'), 'utf8'));

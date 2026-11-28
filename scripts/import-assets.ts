@@ -12,20 +12,19 @@
  *   --quiet       jen jeden řádek výstupu
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
+import { findGameZip } from './steam';
 
-const APP_FOLDER = 'PapersPlease';
 const args = process.argv.slice(2);
 const flag = (n: string) => args.includes(`--${n}`);
 const opt = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
-const optValues = new Set(['--lang', '--steam'].flatMap((o) => (args.includes(o) ? [args[args.indexOf(o) + 1]] : [])));
+const optValues = new Set(['--lang', '--steam', '--out'].flatMap((o) => (args.includes(o) ? [args[args.indexOf(o) + 1]] : [])));
 const positional = args.find((a) => !a.startsWith('--') && !optValues.has(a));
 const lang = opt('lang') ?? 'cs';
 const dry = flag('dry');
 const quiet = flag('quiet') || flag('if-missing');
-const out = resolve('public/game');
+const out = resolve(opt('out') ?? 'public/game');
 const say = (m: string) => { if (!quiet) console.log(m); };
 const soft = flag('if-missing') || flag('quiet'); // chybějící hra není chyba
 
@@ -60,28 +59,6 @@ function readZip(buf: Buffer): ZipEntry[] {
   return entries;
 }
 
-// ---- hledání nainstalované hry ----
-function steamRoots(): string[] {
-  const h = homedir();
-  const c = [opt('steam'), process.env.STEAM_DIR, 'C:\\Program Files (x86)\\Steam', 'C:\\Program Files\\Steam',
-    join(h, '.steam', 'steam'), join(h, '.local', 'share', 'Steam'), join(h, 'Library', 'Application Support', 'Steam')];
-  return c.filter((x): x is string => !!x && existsSync(x));
-}
-function libraries(root: string): string[] {
-  const libs = [root];
-  const vdf = join(root, 'steamapps', 'libraryfolders.vdf');
-  if (existsSync(vdf)) for (const m of readFileSync(vdf, 'utf8').matchAll(/"path"\s+"([^"]+)"/g)) libs.push(m[1].replace(/\\\\/g, '\\'));
-  return libs;
-}
-function findGameZip(): string | undefined {
-  for (const r of steamRoots())
-    for (const lib of libraries(r)) {
-      const z = join(lib, 'steamapps', 'common', APP_FOLDER, `${APP_FOLDER}_Data`, 'StreamingAssets', 'loc', `${lang}.zip`);
-      if (existsSync(z)) return z;
-    }
-  return undefined;
-}
-
 // ---- zdroj: argument (složka / zip), nebo nainstalovaná hra, nebo vývojová složka ../gamedata/<jazyk> ----
 type Job = { to: string; read: () => Buffer };
 const isGameImage = (rel: string) => /^(papers\/)?[^/]+\.png$/i.test(rel);
@@ -105,7 +82,7 @@ if (positional) {
   if (!existsSync(source)) { console.error(`Zdroj ${source} neexistuje.`); process.exit(1); }
   jobs = source.toLowerCase().endsWith('.zip') ? jobsFromZip(source) : jobsFromDir(source);
 } else {
-  source = findGameZip();
+  source = findGameZip(lang, opt('steam'));
   if (source) jobs = jobsFromZip(source);
   else if (existsSync(resolve(`../gamedata/${lang}`))) { source = resolve(`../gamedata/${lang}`); jobs = jobsFromDir(source); }
 }

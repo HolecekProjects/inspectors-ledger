@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence MIT (jen kód)" src="https://img.shields.io/badge/licence-MIT%20(k%C3%B3d)-3a2f2a"></a>
-  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.3.0-8e1f2f"></a>
+  <a href="CHANGELOG.md"><img alt="Verze" src="https://img.shields.io/badge/verze-1.4.0-8e1f2f"></a>
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-2d6b3c">
 </p>
 
@@ -99,6 +99,7 @@ Ostatní endingy hra ukládá jen do šifrovaných savů, takže se odškrtávaj
 | `npm run dev` | vývojový server na http://localhost:4321 (před startem načte herní grafiku a postup) |
 | `npm run build` / `npm run preview` | statický build do `dist/` (vč. `sw.js` pro offline) a jeho náhled |
 | `npm run check:data` | kontrola dat: odkazy endingů / EZIC / achievementů, zdroje, meze spritů, žádné doslovné texty ze hry |
+| `npm test` | test importu na falešné instalaci Steamu se syntetickým zipem (bez herních souborů) |
 | `npm run check:print` | (při běžícím serveru) ověří, že každý den = 1 strana A4; `--pdf` uloží PDF do `dist-print/` |
 | `npm run import-assets` | grafika a texty endingů z nainstalované hry → `public/game/`; volby `--steam`, `--lang`, `--dry`, nebo cesta ke složce / `cs.zip` |
 | `npm run sync-progress` | postup ze Steamu → `public/progress.json`; volby `--steam`, `--account`, `--watch` |

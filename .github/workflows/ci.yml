@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [windows, linux]
   pull_request:
 jobs:
   build:
@@ -15,6 +15,8 @@ jobs:
       - run: npm ci
       - name: Kontrola dat
         run: npm run check:data
+      - name: Test importu (falešný Steam se syntetickým zipem)
+        run: npm test
       # prebuild hru nenajde (v CI není) a skončí bez chyby; web se postaví s vlastními SVG doklady
       - name: Build bez herní grafiky
         run: npm run build
