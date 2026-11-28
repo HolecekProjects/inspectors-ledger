@@ -46,23 +46,31 @@
 
 <sub>Screenshoty jsou z verze bez herních souborů (vlastní SVG doklady a pixel-art ikony). S nainstalovanou hrou se místo nich zobrazí originální grafika.</sub>
 
-## Rychlý start
+## Rychlý start (Linux)
 
-Potřebuješ [Node.js](https://nodejs.org/) 22.23+ a (volitelně) *Papers, Please* nainstalované ve Steamu.
+> Tahle větev je pro **Linux**. Pro Windows je větev [`windows`](https://github.com/HolecekProjects/papers-please/tree/windows).
+
+Potřebuješ Node.js 22.23+ (např. přes [nvm](https://github.com/nvm-sh/nvm): `nvm install 24`) a (volitelně)
+*Papers, Please* ze Steamu – nativní linuxovou verzi i verzi spouštěnou přes Proton.
 
 ```bash
-git clone https://github.com/HolecekProjects/papers-please.git
+git clone -b linux https://github.com/HolecekProjects/papers-please.git
 cd papers-please
 npm install
 npm run dev          # http://localhost:4321
 ```
 
-Při startu `npm run dev` sám najde hru ve Steamu (i v dalších knihovnách), rozbalí z ní grafiku a texty endingů do
-gitignorovaného `public/game/` a načte tvůj postup. Hru v jiné složce zadáš:
+Při startu `npm run dev` sám najde hru ve Steamu a rozbalí z ní grafiku a texty endingů do gitignorovaného `public/game/`.
+Hledá v `~/.local/share/Steam`, `~/.steam/steam`, `~/.steam/root`, ve Flatpaku (`~/.var/app/com.valvesoftware.Steam/.local/share/Steam`)
+a ve Snapu, včetně dalších knihoven Steamu. Steam jinde:
 
 ```bash
-npm run import-assets -- --steam "D:\Steam"
+npm run import-assets -- --steam ~/cesta/ke/Steam
+npm run sync-progress -- --steam ~/cesta/ke/Steam
 ```
+
+Hledání a rozbalení na Linuxu ověřuje `npm test` v CI (na falešné instalaci Steamu). Kdyby tvou hru nenašel,
+dej vědět přes issue *Chyba webu*.
 
 Bez hry web funguje dál – jen s vlastními SVG doklady, pixel-art ikonami a bez textů endingů.
 
