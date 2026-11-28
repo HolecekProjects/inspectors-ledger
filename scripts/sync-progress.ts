@@ -139,6 +139,9 @@ try {
     watchFile(f, { interval: 2000 }, () => { try { sync(); } catch (e) { console.error(String(e)); } });
   }
 } catch (e) {
-  console.error(String((e as Error).message ?? e));
+  const msg = String((e as Error).message ?? e);
+  // --quiet (predev): chybějící Steam data nejsou chyba, web prostě poběží bez postupu ze hry
+  if (args.includes('--quiet')) { console.log(`Postup ze hry nenačten (${msg.split('\n')[0]})`); process.exit(0); }
+  console.error(msg);
   process.exit(1);
 }

@@ -4,6 +4,8 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
+    "predev": "tsx scripts/import-assets.ts --if-missing && tsx scripts/sync-progress.ts --quiet",
+    "prebuild": "tsx scripts/import-assets.ts --if-missing",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

@@ -1,21 +1,33 @@
 # Papers, Please – cheat sheet po dnech
 
 Neoficiální fanouškovský tahák pro osobní použití. **Nešířit.**
-Šablony dokladů se berou z grafiky hry (© Lucas Pope / 3909 LLC). Ta se **nikdy necommituje**: leží v `../gamedata`
-a `npm run import-assets` ji zkopíruje do gitignorovaného `public/game/`. Bez ní web funguje dál s vlastními vektorovými SVG
-(ikony, razítka a pečetě jsou vždy vlastní SVG). Build s herní grafikou nikam nezveřejňuj.
+Šablony dokladů, pečetě a tlačítka nástrojů se berou z grafiky hry (© Lucas Pope / 3909 LLC). Ta **není v repu**
+a nikdy se necommituje: každý si ji vytáhne z **vlastní nainstalované kopie hry**.
+
+## Rychlý start (stejný vzhled jako u autora)
+
+Potřebuješ Papers, Please nainstalované ve Steamu a Node.js.
+
+```bash
+npm install
+npm run dev          # http://localhost:4321
+```
+
+`npm run dev` sám (přes `predev`) najde hru ve Steamu, rozbalí z ní grafiku do gitignorovaného `public/game/` a načte
+odemčené achievementy do `public/progress.json`. Když hru nenajde (jiná složka Steamu: `npm run import-assets -- --steam "D:\Steam"`,
+nebo hra není nainstalovaná), web poběží dál s vlastními SVG doklady a pixel-art ikonami. Build s herní grafikou nikam nezveřejňuj.
 
 ## Příkazy
 
 ```bash
 npm install
-npm run dev          # vývojový server na http://localhost:4321
+npm run dev          # vývojový server na http://localhost:4321 (před startem načte herní grafiku a postup)
 npm run build        # statický build do dist/ (vč. dist/sw.js pro offline)
 npm run preview      # náhled buildu
 npm run check:print  # (při běžícím preview) ověří, že každý den = 1 strana A4; --pdf uloží PDF do dist-print/
 npm run import-loc -- <složka s rozbaleným loc> [--dry]   # převezme názvy z herní lokalizace (Loc.csv)
 npm run import-achievements -- seznam.txt [--dry]   # doplní oficiální názvy a popisy achievementů
-npm run import-assets [-- <složka s PNG>] [--dry]   # zkopíruje herní PNG (výchozí ../gamedata/cs) do public/game/
+npm run import-assets [-- <složka s PNG | cs.zip>] [--lang cs] [--steam "D:\Steam"] [--dry]   # rozbalí grafiku z nainstalované hry (loc/<jazyk>.zip) do public/game/
 npm run sync-progress [-- --steam "D:\Steam"] [--watch]   # zapíše public/progress.json z lokálního Steamu
 ```
 
