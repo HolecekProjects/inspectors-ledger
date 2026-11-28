@@ -1,0 +1,22 @@
+---
+/**
+ * Skutečná herní grafika jako ikona (výřez ze sprite sheetu, pixel art, 1×). Bez herních souborů (public/game)
+ * nebo bez záznamu v registru se vykreslí obsah slotu (vlastní vektorová ikona).
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { SPRITES, type SpriteDef } from '../data/sprites';
+interface Props { id: string; label?: string; class?: string }
+const { id, label, class: cls = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const raw = SPRITES[id];
+const defs: SpriteDef[] = raw ? (Array.isArray(raw) ? raw : [raw]) : [];
+const ok = defs.length > 0 && defs.every((d) => existsSync(join(process.cwd(), 'public', 'game', `${d.file}.png`)));
+---
+{ok ? (
+  <span class={`gs ${cls}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+    {defs.map((d) => (
+      <span class="gs-part" style={`--sprite:url(${base}/game/${d.file}.png);--sx:${d.x};--sy:${d.y};--w:${d.w};--h:${d.h};--sw:${d.sw};--sh:${d.sh}`}></span>
+    ))}
+  </span>
+) : <slot />}

@@ -1,5 +1,7 @@
 ---
-/** Vlastní geometrické pečetě (bez herních motivů). Lze vložit samostatně nebo do SVG dokladu (inline=true). */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+/** Pečeť: skutečný sprite ze hry (M.O.A., M.O.L.), jinak vlastní geometrické SVG. Lze vložit samostatně nebo do SVG dokladu (inline=true). */
 interface Props { id: string; x?: number; y?: number; r?: number; inline?: boolean; size?: number; label?: string }
 const { id, x = 50, y = 50, r = 40, inline = false, size = 64, label } = Astro.props;
 const shapes: Record<string, { text: string; color: string }> = {
@@ -23,7 +25,21 @@ else if (id === 'foreign') outline = `<polygon points="${pts(3, r, r * 0.866, -9
 else outline = `<polygon points="${pts(8, r, r * 0.8, -78, 4)}" />`;
 const inner = `<g fill="none" stroke="${s.color}" stroke-width="${(r * 0.07).toFixed(2)}" opacity="0.9">${outline}<circle cx="${x}" cy="${y}" r="${(r * 0.62).toFixed(2)}"/></g>` +
   `<text x="${x}" y="${(y + r * 0.13).toFixed(2)}" text-anchor="middle" font-size="${(r * 0.34).toFixed(2)}" font-family="system-ui,sans-serif" font-weight="700" fill="${s.color}">${s.text}</text>`;
+// Skutečná pečeť ze hry: sprite sheet 140×140 = mřížka 4×4 buněk 35×35 (public/game/Emblems*.png, plní `npm run import-assets`).
+// Buňka [0,0] je základní provedení (M.O.A. = červený štít, M.O.L. = fialové kladivo). `foreign` a `forgery` ve hře svůj sprite nemají → SVG.
+// `foreign` a `forgery` sprite ve hře nemají: jsou to vlastní pixel-art pečetě (public/seals, kreslené herním písmem), ne grafika ze hry.
+const SPRITE: Record<string, { dir: string; file: string; col: number; row: number; sheet: number }> = {
+  moa: { dir: 'game', file: 'EmblemsMOA', col: 0, row: 0, sheet: 140 },
+  mol: { dir: 'game', file: 'EmblemsMOL', col: 0, row: 0, sheet: 140 },
+  foreign: { dir: 'seals', file: 'gov', col: 0, row: 0, sheet: 35 },
+  forgery: { dir: 'seals', file: 'forgery', col: 0, row: 0, sheet: 35 },
+};
+const sp = SPRITE[id];
+const spriteSrc = !inline && sp && existsSync(join(process.cwd(), 'public', sp.dir, `${sp.file}.png`))
+  ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${sp.dir}/${sp.file}.png` : null;
 ---
-{inline ? <g set:html={inner} /> : (
+{spriteSrc && sp ? (
+  <span class="seal-sprite" role="img" aria-label={label ?? s.text} style={`--sprite:url(${spriteSrc});--col:${sp.col};--row:${sp.row};--sw:${sp.sheet}`}></span>
+) : inline ? <g set:html={inner} /> : (
   <svg class="seal" viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={label ?? s.text} set:html={inner} />
 )}

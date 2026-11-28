@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EzicCounter from '../components/EzicCounter.astro';
+import Check from '../components/Check.astro';
 import { data } from '../data/model';
 import { t } from '../i18n';
 const cats = ['ezic', 'escape', 'death', 'arrest', 'loyal'];
@@ -13,19 +14,57 @@ const cats = ['ezic', 'escape', 'death', 'arrest', 'loyal'];
   <section class="panel ezic-box" style="margin-bottom:var(--gap)" aria-label={t('ui.ezic.counter')}>
     <EzicCounter />
   </section>
+  <section class="panel end-overview" aria-labelledby="end-overview-h" style="margin-bottom:var(--gap)">
+    <h2 id="end-overview-h">{t('ui.endings.overview')}</h2>
+    <div class="ezic-meter" data-progress data-ids={data.endings.map((e) => `end-${e.key}`).join(',')}>
+      <span>{t('ui.ach.progress')}:</span>
+      <span class="count"><span data-progress-count>0</span>/{data.endings.length}</span>
+      <progress max={data.endings.length} value="0" data-progress-bar aria-label={t('ui.ach.progress')}></progress>
+    </div>
+    <ol class="end-grid">
+      {data.endings.map((e) => (
+        <li>
+          <a class={`end-tile cat-${e.cat}`} href={`#ending-${e.n}`} data-end-tile={e.key} data-n={e.n} data-title={e.title}
+            data-st-game={t('ui.endings.state.game')} data-st-manual={t('ui.endings.state.manual')} data-st-none={t('ui.endings.state.none')}
+            aria-label={`${e.n}. ${e.title} – ${t('ui.endings.state.none')}`}>
+            <span class="mark" aria-hidden="true"></span>
+            <span class="n">{e.n}</span>
+            <span class="t">{e.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <ul class="end-legend" aria-label={t('ui.endings.overview')}>
+      <li><span class="sw is-game"></span>{t('ui.endings.legend.game')}</li>
+      <li><span class="sw is-manual"></span>{t('ui.endings.legend.manual')}</li>
+      <li><span class="sw"></span>{t('ui.endings.legend.none')}</li>
+    </ul>
+    <p class="muted" data-game-status data-kind="endings" data-tpl={t('ui.progress.endStatus')} hidden></p>
+    <p class="muted no-print">{t('ui.endings.hint')}</p>
+  </section>
   <div class="chips no-print" role="group" aria-label={t('ui.home.filters')} style="margin-bottom:var(--gap)">
     <button type="button" class="btn" aria-pressed="true" data-cat="">{t('ui.endings.all')}</button>
     {cats.map((c) => <button type="button" class="btn" aria-pressed="false" data-cat={c}>{t(`ui.endings.cats.${c}`)}</button>)}
   </div>
   <ul class="endings" id="endings">
     {data.endings.map((e) => (
-      <li class={`ending cat-${e.cat}`} id={`ending-${e.n}`} data-cat={e.cat}>
+      <li class={`ending cat-${e.cat}`} id={`ending-${e.n}`} data-cat={e.cat} data-ending-key={e.key}>
         <h2><span class="num">#{e.n}</span> {e.title}{e.overit && <span class="q" title={t('ui.unverified')}>?</span>}</h2>
         <p><span class="tag detain">{t(`ui.endings.cats.${e.cat}`)}</span></p>
+        <Check id={`end-${e.key}`}>{t('ui.endings.have')}</Check>
         <p>{e.condition}</p>
+        {e.lines && e.lines.length > 0 && (
+          <details>
+            <summary>{t('ui.endings.official')}</summary>
+            <p class="muted ending-text">{e.lines.map((l) => <>{l}<br /></>)}</p>
+          </details>
+        )}
       </li>
     ))}
   </ul>
+  <script>
+    import '../scripts/checklist';
+  </script>
   <script>
     const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')].filter((b) => b.tagName === 'BUTTON');
     const items = [...document.querySelectorAll<HTMLElement>('#endings > li')];

@@ -42,8 +42,14 @@ export const getDoc = (id: string) => docById.get(id)!;
 export const character = (id: string) => game.characters.find((c) => c.id === id);
 export const cityCountry = (city: string) => game.countries.find((c) => c.cities.includes(city));
 
-export type Achievement = Game['achievements'][number] & { official?: string; officialDesc?: string; tip?: string; endings?: number[] };
-export const achName = (a: Achievement) => a.official || a.name;
+export type Achievement = Game['achievements'][number] & {
+  official?: string; officialDesc?: string; officialCs?: string; officialDescCs?: string; tip?: string; endings?: number[];
+};
+/** Český název ze hry; anglický originál v závorce, pokud se liší. */
+export const achName = (a: Achievement) => {
+  const en = a.official || a.name;
+  return a.officialCs && a.officialCs !== en ? `${a.officialCs} (${en})` : en;
+};
 
 export function dayInfo(d: number) {
   const day = game.days.find((x) => x.n === d)!;

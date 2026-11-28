@@ -5,4 +5,6 @@ loc/
 *.pdf
 src/i18n/cs.backup.json
 dist-print/
+public/game/
+public/progress.json
 src/data/game.backup.json

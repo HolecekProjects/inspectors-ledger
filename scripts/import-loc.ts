@@ -1,89 +1,115 @@
 /**
- * Import názvů z herní lokalizace (složka loc) do src/i18n/cs.json.
+ * Import názvů z herní lokalizace do src/i18n/cs.json.
  *
- *   npm run import-loc -- <cesta/k/loc> [--dry]
+ *   npm run import-loc -- <složka s rozbaleným loc> [--dry]
  *
- * 1. Načte všechny textové soubory ve složce (rekurzivně) a vytáhne páry klíč → text.
- *    Podporované řádky:  KEY=text  |  KEY: text  |  KEY<TAB>text  |  "KEY","text" (CSV)  |  JSON objekty.
- * 2. Pro každou položku ze scripts/loc-map.json (names.<skupina>.<id> → klíč v loc) nahradí text v cs.json.
- *    Pokud mapa nic neuvádí, zkusí se automaticky klíč shodný s id (bez ohledu na velikost písmen a _/-).
- * 3. Před zápisem uloží zálohu cs.backup.json. S --dry jen vypíše změny.
+ * Vstup: rozbalený archiv jazyka ze hry, tj. PapersPlease_Data/StreamingAssets/loc/<jazyk>.zip.
+ * Čte soubor data/Loc.csv (sloupce CONTEXT, ID, TEXT; ID = anglický text, TEXT = překlad;
+ * hodnoty jsou v uvozovkách a mohou obsahovat zalomení řádku). Složka může být i ta, kde přímo leží Loc.csv.
  *
- * Formát herních loc souborů neznám, proto je parser tolerantní – po dodání složky
- * stačí upravit funkci parseLine() nebo vyplnit loc-map.json.
+ * Mapování je v scripts/loc-map.json: "names.<skupina>.<id>": "CONTEXT|ID" (nebo pole víc řádků spojených mezerou).
+ * HTML značky (<br>, <span>) se odstraní, VERZÁLKY v polích „fields“ a „rules“ se převedou na větu.
+ * Před zápisem se uloží záloha cs.backup.json. S --dry se jen vypíše, co by se změnilo.
  */
-import { readFileSync, writeFileSync, readdirSync, statSync, copyFileSync } from 'node:fs';
-import { join, resolve, extname } from 'node:path';
+import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
 const [locDir, ...flags] = process.argv.slice(2);
 const dry = flags.includes('--dry');
 if (!locDir) {
-  console.error('Použití: npm run import-loc -- <cesta/k/loc> [--dry]');
+  console.error('Použití: npm run import-loc -- <složka s rozbaleným loc> [--dry]');
   process.exit(1);
 }
+
+const base = resolve(locDir);
+const csvPath = [join(base, 'data', 'Loc.csv'), join(base, 'Loc.csv')].find(existsSync);
+if (!csvPath) {
+  console.error(`Soubor Loc.csv nenalezen v ${base}`);
+  process.exit(1);
+}
+
+/** Minimální CSV parser: hodnoty v uvozovkách ("" = uvozovka), čárka, mezera za čárkou, zalomení v hodnotě. */
+function parseCsv(src: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    while (src[i] === ' ' || src[i] === '\t') i++;
+    let field = '';
+    if (src[i] === '"') {
+      i++;
+      while (i < n) {
+        if (src[i] === '"') {
+          if (src[i + 1] === '"') { field += '"'; i += 2; continue; }
+          i++;
+          break;
+        }
+        field += src[i++];
+      }
+      while (i < n && src[i] !== ',' && src[i] !== '\n' && src[i] !== '\r') i++;
+    } else {
+      while (i < n && src[i] !== ',' && src[i] !== '\n' && src[i] !== '\r') field += src[i++];
+    }
+    row.push(field);
+    if (src[i] === ',') { i++; continue; }
+    if (src[i] === '\r') i++;
+    if (src[i] === '\n') i++;
+    rows.push(row);
+    row = [];
+  }
+  if (row.length) rows.push(row);
+  return rows.filter((r) => r.length >= 3);
+}
+
+const text = readFileSync(csvPath, 'utf8').replace(/^﻿/, '');
+const loc = new Map<string, string>();
+for (const [context, id, value] of parseCsv(text).slice(1)) {
+  const key = `${context}|${id}`;
+  if (!loc.has(key)) loc.set(key, value);
+}
+console.log(`Načteno ${loc.size} řetězců z ${csvPath}`);
 
 const csPath = resolve('src/i18n/cs.json');
 const mapPath = resolve('scripts/loc-map.json');
 const cs = JSON.parse(readFileSync(csPath, 'utf8'));
-const map = JSON.parse(readFileSync(mapPath, 'utf8')) as Record<string, Record<string, string>>;
-const GROUPS = ['docs', 'fields', 'rules', 'cities', 'countries', 'districts', 'seals'] as const;
+const map = JSON.parse(readFileSync(mapPath, 'utf8')) as Record<string, string | string[] | Record<string, string>>;
+const fixes = (map._fixes ?? {}) as Record<string, string>;
 
-const norm = (k: string) => k.toLowerCase().replace(/[^a-z0-9]/g, '');
-const unq = (s: string) => s.trim().replace(/^"(.*)"$/, '$1').replace(/""/g, '"').trim();
-
-function parseLine(line: string): [string, string] | null {
-  const l = line.trim();
-  if (!l || l.startsWith('#') || l.startsWith('//') || l.startsWith(';')) return null;
-  let m = l.match(/^"([^"]+)"\s*[,;]\s*"(.*)"$/); // CSV
-  if (m) return [m[1], unq(`"${m[2]}"`)];
-  m = l.match(/^([\w.\-]+)\s*(?:=|:|\t)\s*(.+)$/);
-  if (m) return [m[1], unq(m[2])];
-  return null;
-}
-
-function flatten(obj: unknown, prefix = '', out: Map<string, string> = new Map()) {
-  if (typeof obj === 'string') out.set(prefix, obj);
-  else if (obj && typeof obj === 'object') for (const [k, v] of Object.entries(obj)) flatten(v, prefix ? `${prefix}.${k}` : k, out);
-  return out;
-}
-
-const entries = new Map<string, string>();
-const walk = (dir: string) => {
-  for (const f of readdirSync(dir)) {
-    const p = join(dir, f);
-    if (statSync(p).isDirectory()) { walk(p); continue; }
-    if (!['.txt', '.csv', '.tsv', '.ini', '.json', '.loc', ''].includes(extname(f).toLowerCase())) continue;
-    const text = readFileSync(p, 'utf8').replace(/^﻿/, '');
-    if (extname(f).toLowerCase() === 'json') {
-      try { flatten(JSON.parse(text)).forEach((v, k) => entries.set(k, v)); continue; } catch { /* není JSON */ }
-    }
-    for (const line of text.split(/\r?\n/)) {
-      const kv = parseLine(line);
-      if (kv) entries.set(kv[0], kv[1]);
-    }
-  }
-};
-walk(resolve(locDir));
-const byNorm = new Map([...entries].map(([k, v]) => [norm(k.split('.').pop()!), v]));
-console.log(`Načteno ${entries.size} řetězců z ${locDir}`);
+const stripTags = (s: string) => s.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const sentence = (s: string) => (s === s.toUpperCase() && s !== s.toLowerCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s);
+const applyFixes = (s: string) => Object.entries(fixes).reduce((acc, [bad, good]) => acc.split(bad).join(good), s);
+const lookup = (ref: string) => loc.get(ref) ?? loc.get(ref.replace(/<br>/g, '\n')) ?? loc.get(ref.replace(/<br>/g, ' '));
 
 let changed = 0;
-for (const g of GROUPS) {
-  const target = cs.names[g] as Record<string, string>;
-  for (const id of Object.keys(target)) {
-    const locKey = map[g]?.[id];
-    const value = locKey ? entries.get(locKey) : byNorm.get(norm(id));
-    if (value && value !== target[id]) {
-      console.log(`  ${g}.${id}: "${target[id]}" → "${value}"`);
-      target[id] = value;
-      changed++;
-    }
+let missing = 0;
+for (const [path, ref] of Object.entries(map)) {
+  if (path.startsWith('_')) continue;
+  const [, group, id] = path.split('.');
+  const target = cs.names?.[group] as Record<string, string> | undefined;
+  if (!target || !(id in target)) continue;
+  const refs = Array.isArray(ref) ? ref : [ref as string];
+  const parts = refs.map(lookup);
+  if (parts.some((p) => p === undefined)) {
+    console.warn(`  ! ${path}: v Loc.csv chybí ${refs.filter((_, k) => parts[k] === undefined).join(', ')}`);
+    missing++;
+    continue;
+  }
+  let value = applyFixes(stripTags(parts.join(' '))).replace(/:$/, '');
+  if (group === 'fields' || group === 'rules') value = sentence(value);
+  if (value && value !== target[id]) {
+    console.log(`  ${group}.${id}: "${target[id]}" → "${value}"`);
+    target[id] = value;
+    changed++;
   }
 }
 
-if (dry) { console.log(`\n(dry) ${changed} změn by bylo zapsáno.`); process.exit(0); }
+if (dry) {
+  console.log(`\n(dry) ${changed} změn by bylo zapsáno, ${missing} klíčů chybí.`);
+  process.exit(0);
+}
 if (changed) {
   copyFileSync(csPath, csPath.replace(/\.json$/, '.backup.json'));
   writeFileSync(csPath, JSON.stringify(cs, null, 2) + '\n');
 }
-console.log(`\nHotovo: ${changed} změn. Záloha: src/i18n/cs.backup.json`);
+console.log(`\nHotovo: ${changed} změn, ${missing} klíčů chybí.${changed ? ' Záloha: src/i18n/cs.backup.json' : ''}`);

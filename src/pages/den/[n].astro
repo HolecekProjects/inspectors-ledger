@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import DocCard from '../../components/DocCard.astro';
 import Seal from '../../components/Seal.astro';
+import GameSprite from '../../components/GameSprite.astro';
 import Check from '../../components/Check.astro';
 import EzicCounter from '../../components/EzicCounter.astro';
 import { data, dayInfo, days, character, DAY_COUNT, achName } from '../../data/model';
@@ -115,8 +116,8 @@ const day = info.day as typeof info.day & { overit?: boolean; wanted?: number };
       <h2 id="h-tools"><Icon name="stamp" />{t('ui.day.tools')}</h2>
       <ul class="list-plain">
         {info.tools.map((x) => (
-          <li class={x.status === 'new' ? 'rule-new' : ''}>
-            <Icon name={x.icon} /><span>{nm('tools', x.id)}{x.status === 'new' && <span class="badge">{t('ui.day.new')}</span>}{x.overit && <span class="q" title={t('ui.unverified')}>?</span>}</span>
+          <li class={`tool ${x.status === 'new' ? 'rule-new' : ''}`}>
+            <span class="tool-ico"><GameSprite id={`tool:${x.id}`}><Icon name={x.icon} /></GameSprite></span><span>{nm('tools', x.id)}{x.status === 'new' && <span class="badge">{t('ui.day.new')}</span>}{x.overit && <span class="q" title={t('ui.unverified')}>?</span>}</span>
           </li>
         ))}
       </ul>
@@ -184,7 +185,7 @@ const day = info.day as typeof info.day & { overit?: boolean; wanted?: number };
         <ul class="seals">
           {data.seals.map((s) => (
             <li class={s.id === 'forgery' ? 'forgery' : ''}>
-              <Seal id={s.id} size={48} label={nm('seals', s.id)} />
+              <Seal id={s.id} size={70} label={nm('seals', s.id)} />
               <strong>{nm('seals', s.id)}</strong>
               <span class="muted">{nm('sealHints', s.id)}</span>
             </li>
@@ -200,7 +201,7 @@ const day = info.day as typeof info.day & { overit?: boolean; wanted?: number };
         <tbody>
           {info.costs.map((c) => (
             <tr>
-              <th scope="row">{nm('costs', c.id)}</th>
+              <th scope="row"><GameSprite id={`cost:${c.id}`} class="cost-ico" /> {nm('costs', c.id)}</th>
               <td class="muted">{c.required ? t('ui.day.required') : t('ui.day.optional')}{c.note && ` · ${c.note}`}</td>
               <td>−{c.amount} {cur}</td>
             </tr>

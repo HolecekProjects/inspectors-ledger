@@ -1,10 +1,30 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Seal from './Seal.astro';
 import { n, t } from '../i18n';
 import type { Doc, Status } from '../data/model';
 interface Props { doc: Doc & { status?: Status }; showChecks?: boolean; headingLevel?: 'h3' | 'h4' }
 const { doc, showChecks = true, headingLevel: H = 'h3' } = Astro.props;
 const name = n('docs', doc.id);
+
+// Skutečná šablona dokladu ze hry (public/game/papers, naplní ji `npm run import-assets`).
+// Když soubor chybí, zůstane vlastní SVG níž – web se postaví i bez herní grafiky.
+const REAL: Record<string, [file: string, w: number, h: number]> = {
+  passport: ['PassportInnerArstotzka', 130, 162],
+  entryTicket: ['EntryTicketInner', 140, 51],
+  entryPermit: ['EntryPermitInner', 150, 201],
+  idCard: ['IdCardInner', 126, 71],
+  workPass: ['WorkPermitInner', 147, 135],
+  diplomaticAuth: ['DiplomaticAuthInner', 150, 200],
+  idSupplement: ['IdSupplementInner', 90, 150],
+  grantOfAsylum: ['AsylumGrantInner', 160, 187],
+  vaccination: ['VaccineCertInner', 135, 156],
+  accessPermit: ['AccessPermitInner', 147, 196],
+};
+const real = REAL[doc.id];
+const realSrc = real && existsSync(join(process.cwd(), 'public', 'game', 'papers', `${real[0]}.png`))
+  ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/game/papers/${real[0]}.png` : null;
 const fill = doc.color === 'country' ? '#7d5a50' : doc.color;
 const W = 120, Hh = 80;
 const titleId = `doc-${doc.id}-${Math.random().toString(36).slice(2, 7)}`;
@@ -16,7 +36,11 @@ const badge = doc.status === 'new' ? t('ui.day.new') : doc.status === 'todayOnly
     {badge && <span class="badge">{badge}</span>}
     {doc.overit && <span class="q" title={t('ui.unverified')}>?<span class="sr">{t('ui.unverified')}</span></span>}
   </H>
-  <svg viewBox={`0 0 ${W} ${Hh}`} class="doc-svg" role="img" aria-labelledby={titleId}>
+  {realSrc && real && (
+    <img class="doc-img" src={realSrc} width={real[1]} height={real[2]} style={`--w:${real[1]}`} loading="lazy" decoding="async"
+      alt={`${t('ui.day.doc')}: ${name} – ${doc.fields.map((f) => n('fields', f.id)).join(', ')}`} />
+  )}
+  {!realSrc && <svg viewBox={`0 0 ${W} ${Hh}`} class="doc-svg" role="img" aria-labelledby={titleId}>
     <title id={titleId}>{`${t('ui.day.doc')}: ${name} – ${doc.fields.map((f) => n('fields', f.id)).join(', ')}`}</title>
     <rect x="0.5" y="0.5" width={W - 1} height={Hh - 1} rx="3" fill={fill} fill-opacity="0.22" stroke={fill} stroke-width="1" />
     <rect x="0.5" y="0.5" width={W - 1} height="11" rx="3" fill={fill} />
@@ -37,7 +61,7 @@ const badge = doc.status === 'new' ? t('ui.day.new') : doc.status === 'todayOnly
       </g>
     ))}
     {doc.sealBox && doc.seal && <Seal inline id={doc.seal} x={doc.sealBox.x} y={doc.sealBox.y} r={doc.sealBox.r} />}
-  </svg>
+  </svg>}
   {showChecks && (
     <ul class="checks">
       {doc.checks.map((c) => <li>{n('checks', c)}</li>)}

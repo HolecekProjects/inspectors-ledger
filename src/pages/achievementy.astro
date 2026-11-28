@@ -25,6 +25,7 @@ const dayRange = (ds: number[]) => (ds.length > 6 ? `${ds[0]}–${ds[ds.length -
       <progress max={list.length} value="0" data-progress-bar aria-label={t('ui.ach.progress')}></progress>
       <button type="button" class="btn no-print" data-ck-reset data-confirm={t('ui.ezic.resetConfirm')}><Icon name="reset" /> {t('ui.ezic.reset')}</button>
     </div>
+    <p class="muted" data-game-status data-kind="ach" data-tpl={t('ui.progress.achStatus')} hidden></p>
     <p class="muted ach-note">{data.achievementsMeta.note}</p>
   </section>
 
@@ -57,7 +58,7 @@ const dayRange = (ds: number[]) => (ds.length > 6 ? `${ds[0]}–${ds[ds.length -
     {list.map((a) => (
       <li class={`ending ach cat-${a.cat}`} id={a.id} data-cat={a.cat}>
         <Check id={a.id}><strong>{achName(a)}</strong>{!a.official && <span class="muted"> ({t('ui.ach.working')})</span>}{a.overit && <span class="q" title={q}>?</span>}</Check>
-        {a.officialDesc && <p class="muted">{a.officialDesc}</p>}
+        {(a.officialDescCs || a.officialDesc) && <p class="muted">{a.officialDescCs ?? a.officialDesc}{a.officialDescCs && a.officialDesc && a.officialDescCs !== a.officialDesc && <span lang="en"> · {a.officialDesc}</span>}</p>}
         <p class="chips">
           <span class="tag detain">{t(`ui.ach.cats.${a.cat}`)}</span>
           {a.missable && <span class="tag deny">{t('ui.ach.missable')}</span>}

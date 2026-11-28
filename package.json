@@ -9,6 +9,8 @@
     "preview": "astro preview",
     "check:print": "tsx scripts/check-print.ts",
     "import-loc": "tsx scripts/import-loc.ts",
+    "import-assets": "tsx scripts/import-assets.ts",
+    "sync-progress": "tsx scripts/sync-progress.ts",
     "import-achievements": "tsx scripts/import-achievements.ts"
   },
   "dependencies": {

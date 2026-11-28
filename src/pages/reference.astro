@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import GameSprite from '../components/GameSprite.astro';
 import Icon from '../components/Icon.astro';
 import Seal from '../components/Seal.astro';
 import DocCard from '../components/DocCard.astro';
@@ -44,6 +45,18 @@ const q = t('ui.unverified');
               <td><a href={`${base}/den/${r.from}/`}>{r.from}</a></td>
               <td>{r.to ? <a href={`${base}/den/${r.to}/`}>{r.to}</a> : '—'}</td>
             </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="panel" aria-labelledby="r-a">
+      <h2 id="r-a"><Icon name="coin" />{t('ui.reference.apartments')}</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">{t('ui.reference.apartmentClass')}</th><th scope="col">{t('ui.reference.rent')}</th><th scope="col">{t('ui.reference.heat')}</th></tr></thead>
+        <tbody>
+          {data.economy.apartments.map((a) => (
+            <tr><td><GameSprite id={`apt:${a.class}`} label={String(a.class)}>{a.class}</GameSprite></td><td>{a.rent} {data.economy.currency}</td><td>{a.heat} {data.economy.currency}</td></tr>
           ))}
         </tbody>
       </table></div>

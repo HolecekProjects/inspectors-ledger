@@ -46,6 +46,18 @@
   .doc-card { padding: 1mm; break-inside: avoid; }
   .doc-title { font-size: 6.8pt; margin-bottom: 0.5mm; }
   .doc-svg { margin-bottom: 0.5mm; }
+  .docs-grid:has(.doc-img) { grid-template-columns: repeat(5, 1fr); }
+  .doc-img { width: auto; height: 24mm; image-rendering: auto; margin-bottom: 0.5mm; }
+  .game-badge { display: none; }
+  .panel, .doc-card, .day-tile a, .btn, .ending, .end-tile { box-shadow: none; }
+  .panel, .doc-card { border-top-width: 1px; }
+  .panel h2 { padding-bottom: 0; margin-bottom: 0.8mm; border-bottom: 0; gap: 0.8mm; }
+  h1, h2, th, .tag, .badge, .doc-title { letter-spacing: 0.02em; }
+  .doc-img { padding: 0; background: none; box-shadow: none; max-width: 100%; }
+  .seal-sprite { --k: 1; }
+  /* tisk je jen text: sprity ikon (a jejich vektorové zálohy) se netisknou, aby se den vešel na A4 */
+  .gs, .tool-ico { display: none; }
+  .list-plain li.tool { display: flex; padding: 0; }
   .checks { font-size: 6pt; padding-left: 3mm; }
   a { color: inherit; text-decoration: none; }
   .ending, .panel, .doc-card { break-inside: avoid; }
