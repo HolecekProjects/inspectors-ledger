@@ -46,22 +46,25 @@
 
 <sub>Screenshoty jsou z verze bez herních souborů (vlastní SVG doklady a pixel-art ikony). S nainstalovanou hrou se místo nich zobrazí originální grafika.</sub>
 
-## Rychlý start
+## Rychlý start (Windows)
 
-Potřebuješ [Node.js](https://nodejs.org/) 22.23+ a (volitelně) *Papers, Please* nainstalované ve Steamu.
+> Tahle větev je pro **Windows**. Pro Linux je větev [`linux`](https://github.com/HolecekProjects/papers-please/tree/linux).
 
-```bash
-git clone https://github.com/HolecekProjects/papers-please.git
+Potřebuješ [Node.js](https://nodejs.org/) 22.23+ (např. `winget install OpenJS.NodeJS.LTS`) a (volitelně) *Papers, Please* ze Steamu.
+
+```powershell
+git clone -b windows https://github.com/HolecekProjects/papers-please.git
 cd papers-please
 npm install
 npm run dev          # http://localhost:4321
 ```
 
-Při startu `npm run dev` sám najde hru ve Steamu (i v dalších knihovnách), rozbalí z ní grafiku a texty endingů do
-gitignorovaného `public/game/` a načte tvůj postup. Hru v jiné složce zadáš:
+Při startu `npm run dev` sám najde hru ve Steamu (`C:\Program Files (x86)\Steam` a všechny další knihovny Steamu),
+rozbalí z ní grafiku a texty endingů do gitignorovaného `public/game/` a načte tvůj postup. Steam jinde:
 
-```bash
+```powershell
 npm run import-assets -- --steam "D:\Steam"
+npm run sync-progress -- --steam "D:\Steam"
 ```
 
 Bez hry web funguje dál – jen s vlastními SVG doklady, pixel-art ikonami a bez textů endingů.
