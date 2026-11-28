@@ -63,7 +63,7 @@ function renderGame() {
   document.querySelectorAll<HTMLElement>('[data-game-status]').forEach((p) => {
     p.hidden = !game;
     if (!game) return;
-    const date = game.generatedAt ? new Date(game.generatedAt).toLocaleString('cs-CZ') : '';
+    const date = game.generatedAt ? new Date(game.generatedAt).toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'cs-CZ') : '';
     p.textContent = (p.dataset.tpl ?? '')
       .replace('{n}', String(Object.keys(p.dataset.kind === 'endings' ? game.endings : game.achievements).length))
       .replace('{date}', date);

@@ -37,6 +37,8 @@ function serviceWorker() {
 
 export default defineConfig({
   trailingSlash: 'ignore',
+  // čeština na /, angličtina na /en/ (Astro.currentLocale v komponentách)
+  i18n: { defaultLocale: 'cs', locales: ['cs', 'en'], routing: { prefixDefaultLocale: false } },
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
   integrations: [serviceWorker()],

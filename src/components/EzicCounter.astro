@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
-import { data } from '../data/model';
-import { t } from '../i18n';
+import { model } from '../data/model';
+import { i18n } from '../i18n';
+const { t, url } = i18n(Astro.currentLocale);
+const { data } = model(Astro.currentLocale);
 const max = data.meta.ezicMax;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <div class="ezic-meter" data-ezic-meter data-max={max} data-ezic-ids={data.ezic.filter((e) => e.counts).map((e) => e.id).join(",")}>
   <span class="sr" aria-live="polite" data-ezic-live></span>
@@ -16,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </div>
 {data.ezicOutcomes.map((o) => (
   <p class="ezic-msg" data-ezic-outcome data-min={o.min} data-max={o.max} hidden={o.min !== 0}>
-    {o.text} {o.endings.map((e, i) => <>{i ? ', ' : ''}<a href={`${base}/endingy/#ending-${e}`}>#{e}</a></>)}
+    {o.text} {o.endings.map((e, i) => <>{i ? ', ' : ''}<a href={`${url('endings')}#ending-${e}`}>#{e}</a></>)}
   </p>
 ))}
 <script>

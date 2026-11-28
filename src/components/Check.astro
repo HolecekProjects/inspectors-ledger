@@ -1,6 +1,7 @@
 ---
 /** Odškrtávací položka; stav ukládá scripts/checklist.ts do localStorage. */
-import { t } from '../i18n';
+import { i18n } from '../i18n';
+const { t, url } = i18n(Astro.currentLocale);
 interface Props { id: string; ezic?: boolean }
 const { id, ezic = false } = Astro.props;
 const inputId = `ck-${id}`;

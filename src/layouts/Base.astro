@@ -4,23 +4,30 @@ import '../styles/print.css';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Icon from '../components/Icon.astro';
-import { t } from '../i18n';
+import { i18n, counterpart, LANGS } from '../i18n';
+import { gameAsset } from '../data/assets';
 interface Props { title?: string; description?: string; current?: 'home' | 'endings' | 'reference' | 'day' | 'achievements' }
+const { t, url, lang } = i18n(Astro.currentLocale);
 const { title, description = t('ui.siteDescription'), current } = Astro.props;
 const fullTitle = title ? `${title} · ${t('ui.siteShort')}` : t('ui.siteTitle');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Herní grafika (public/game) je volitelná: když existuje, zapne razítka a sprity pečetí; jinak zůstávají vlastní SVG.
-const hasGame = existsSync(join(process.cwd(), 'public', 'game', 'InkApproved.png'));
-const gameVars = hasGame ? `--stamp-ok:url(${base}/game/InkApproved.png);--stamp-no:url(${base}/game/InkDenied.png)` : undefined;
+const stampOk = gameAsset(lang, 'InkApproved.png');
+const stampNo = gameAsset(lang, 'InkDenied.png');
+const hasGame = !!stampOk;
+const gameVars = hasGame ? `--stamp-ok:url(${stampOk});--stamp-no:url(${stampNo})` : undefined;
 const links = [
-  { href: `${base}/`, key: 'home', label: t('ui.nav.home') },
-  { href: `${base}/endingy/`, key: 'endings', label: t('ui.nav.endings') },
-  { href: `${base}/achievementy/`, key: 'achievements', label: t('ui.nav.achievements') },
-  { href: `${base}/reference/`, key: 'reference', label: t('ui.nav.reference') },
+  { href: url('home'), key: 'home', label: t('ui.nav.home') },
+  { href: url('endings'), key: 'endings', label: t('ui.nav.endings') },
+  { href: url('achievements'), key: 'achievements', label: t('ui.nav.achievements') },
+  { href: url('reference'), key: 'reference', label: t('ui.nav.reference') },
 ];
+// přepínač jazyka: stejná stránka v druhém jazyce
+const other = lang === 'cs' ? 'en' : 'cs';
+const switchHref = counterpart(Astro.url.pathname, other);
 ---
 <!doctype html>
-<html lang="cs" data-game={hasGame ? '' : undefined} style={gameVars}>
+<html lang={lang} data-game={hasGame ? '' : undefined} style={gameVars}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +37,7 @@ const links = [
     <meta name="theme-color" content="#3a2f2a" />
     <link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml" />
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={counterpart(Astro.url.pathname, l)} />)}
     <script is:inline>
       try { var th = localStorage.getItem('pp-theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
     </script>
@@ -37,7 +45,7 @@ const links = [
   <body>
     <a class="skip" href="#main">{t('ui.skip')}</a>
     <header class="site-header">
-      <a class="brand" href={`${base}/`}>{t('ui.siteShort')}</a>
+      <a class="brand" href={url('home')}>{t('ui.siteShort')}</a>
       <nav aria-label={t('ui.nav.main')}>
         <ul>
           {links.map((l) => (
@@ -45,6 +53,7 @@ const links = [
           ))}
         </ul>
       </nav>
+      <a class="lang-switch" href={switchHref} hreflang={other} lang={other} title={t('ui.lang.label')}>{t('ui.lang.switch')}</a>
       <button type="button" class="icon-btn" id="theme-toggle" aria-label={t('ui.theme.toggle')} title={t('ui.theme.toggle')}>
         <span class="theme-dark"><Icon name="moon" /></span><span class="theme-light"><Icon name="sun" /></span>
       </button>

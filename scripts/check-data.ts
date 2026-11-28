@@ -50,6 +50,32 @@ let unverified = 0;
   }
 })(g, '');
 
+// lokalizace: cs.json a en.json mají stejné klíče
+const csDict = JSON.parse(readFileSync(resolve('src/i18n/cs.json'), 'utf8'));
+const enDict = JSON.parse(readFileSync(resolve('src/i18n/en.json'), 'utf8'));
+const keysOf = (o: Record<string, unknown>, p = ''): string[] =>
+  Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keysOf(v as Record<string, unknown>, `${p}${k}.`) : [`${p}${k}`]));
+const kCs = new Set(keysOf(csDict)), kEn = new Set(keysOf(enDict));
+for (const k of kCs) if (!kEn.has(k)) fail(`en.json: chybí ${k}`);
+for (const k of kEn) if (!kCs.has(k)) fail(`en.json: přebývá ${k}`);
+
+// anglické texty vlastní prózy (game.en.json): platná cesta, překlad vznikl z aktuálního českého textu, nic nechybí
+const overlay: Record<string, { cs: string; en: string }> = JSON.parse(readFileSync(resolve('src/data/game.en.json'), 'utf8'));
+const at = (o: unknown, path: string) => path.replace(/\[(\d+)\]/g, '.$1').split('.').reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], o);
+for (const [p, { cs }] of Object.entries(overlay)) {
+  const cur = at(g, p);
+  if (cur === undefined) fail(`game.en.json: cesta ${p} v game.json neexistuje`);
+  else if (cur !== cs) fail(`game.en.json: zastaralý překlad ${p} (český text se mezitím změnil)`);
+}
+const CZECH = /[ěščřžýáíéůúťďňĚŠČŘŽÝÁÍÉŮÚ„“–]/;
+const NOT_TRANSLATED = new Set(['officialCs', 'officialDescCs']); // v angličtině se použije official / officialDesc ze hry
+(function walkCz(o: unknown, path: string, key: string) {
+  if (NOT_TRANSLATED.has(key)) return;
+  if (Array.isArray(o)) o.forEach((v, i) => walkCz(v, `${path}[${i}]`, key));
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walkCz(v, path ? `${path}.${k}` : k, k);
+  else if (typeof o === 'string' && CZECH.test(o) && !(path in overlay)) fail(`game.en.json: chybí anglický překlad ${path}`);
+})(g, '', '');
+
 // sprity: výřez musí ležet uvnitř sheetu
 for (const [id, def] of Object.entries(SPRITES))
   for (const d of Array.isArray(def) ? def : [def])

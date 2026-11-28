@@ -21,14 +21,15 @@ const flag = (n: string) => args.includes(`--${n}`);
 const opt = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
 const optValues = new Set(['--lang', '--steam', '--out'].flatMap((o) => (args.includes(o) ? [args[args.indexOf(o) + 1]] : [])));
 const positional = args.find((a) => !a.startsWith('--') && !optValues.has(a));
-const lang = opt('lang') ?? 'cs';
+// jazyky grafiky a textů: výchozí čeština i angličtina (každý do public/game/<jazyk>/); s cestou-argumentem jen jeden
+const langs = opt('lang') ? [opt('lang')!] : positional ? ['cs'] : ['cs', 'en'];
 const dry = flag('dry');
 const quiet = flag('quiet') || flag('if-missing');
 const out = resolve(opt('out') ?? 'public/game');
 const say = (m: string) => { if (!quiet) console.log(m); };
 const soft = flag('if-missing') || flag('quiet'); // chybějící hra není chyba
 
-if (flag('if-missing') && existsSync(join(out, 'papers'))) process.exit(0);
+if (flag('if-missing') && langs.every((l) => existsSync(join(out, l, 'papers')))) process.exit(0);
 
 // ---- minimální čtečka ZIPu (bez závislostí): uložené i deflate položky ----
 type ZipEntry = { name: string; get: () => Buffer };
@@ -62,29 +63,36 @@ function readZip(buf: Buffer): ZipEntry[] {
 // ---- zdroj: argument (složka / zip), nebo nainstalovaná hra, nebo vývojová složka ../gamedata/<jazyk> ----
 type Job = { to: string; read: () => Buffer };
 const isGameImage = (rel: string) => /^(papers\/)?[^/]+\.png$/i.test(rel);
-function jobsFromZip(zipPath: string): Job[] {
+function jobsFromZip(zipPath: string, dest: string): Job[] {
   return readZip(readFileSync(zipPath))
     .map((e) => ({ rel: e.name.replace(/^\/+/, ''), e }))
     .filter(({ rel }) => isGameImage(rel))
-    .map(({ rel, e }) => ({ to: join(out, rel), read: e.get }));
+    .map(({ rel, e }) => ({ to: join(dest, rel), read: e.get }));
 }
-function jobsFromDir(dir: string): Job[] {
+function jobsFromDir(dir: string, dest: string): Job[] {
   const jobs: Job[] = [];
   const pngs = (d: string) => (existsSync(d) ? readdirSync(d).filter((f) => f.toLowerCase().endsWith('.png') && statSync(join(d, f)).isFile()) : []);
-  for (const f of pngs(dir)) jobs.push({ to: join(out, f), read: () => readFileSync(join(dir, f)) });
-  for (const f of pngs(join(dir, 'papers'))) jobs.push({ to: join(out, 'papers', f), read: () => readFileSync(join(dir, 'papers', f)) });
+  for (const f of pngs(dir)) jobs.push({ to: join(dest, f), read: () => readFileSync(join(dir, f)) });
+  for (const f of pngs(join(dir, 'papers'))) jobs.push({ to: join(dest, 'papers', f), read: () => readFileSync(join(dir, 'papers', f)) });
   return jobs;
 }
 
-let source: string | undefined; let jobs: Job[] = [];
-if (positional) {
-  source = resolve(positional);
-  if (!existsSync(source)) { console.error(`Zdroj ${source} neexistuje.`); process.exit(1); }
-  jobs = source.toLowerCase().endsWith('.zip') ? jobsFromZip(source) : jobsFromDir(source);
-} else {
-  source = findGameZip(lang, opt('steam'));
-  if (source) jobs = jobsFromZip(source);
-  else if (existsSync(resolve(`../gamedata/${lang}`))) { source = resolve(`../gamedata/${lang}`); jobs = jobsFromDir(source); }
+/** Plán pro jeden jazyk: odkud (zip / složka) a co zkopírovat do public/game/<jazyk>/. */
+type Plan = { lang: string; source: string; jobs: Job[] };
+const plans: Plan[] = [];
+for (const l of langs) {
+  const dest = join(out, l);
+  let source: string | undefined; let jobs: Job[] = [];
+  if (positional) {
+    source = resolve(positional);
+    if (!existsSync(source)) { console.error(`Zdroj ${source} neexistuje.`); process.exit(1); }
+    jobs = source.toLowerCase().endsWith('.zip') ? jobsFromZip(source, dest) : jobsFromDir(source, dest);
+  } else {
+    source = findGameZip(l, opt('steam'));
+    if (source) jobs = jobsFromZip(source, dest);
+    else if (existsSync(resolve(`../gamedata/${l}`))) { source = resolve(`../gamedata/${l}`); jobs = jobsFromDir(source, dest); }
+  }
+  if (source && jobs.length) plans.push({ lang: l, source, jobs });
 }
 
 // ---- texty endingů z herní lokalizace (data/Loc.csv, řádky `end:<klíč>`) → public/game/loc.json ----
@@ -102,8 +110,7 @@ function parseCsv(text: string): string[][] {
   if (f || row.length) { row.push(f); if (row.length > 1) rows.push(row); }
   return rows;
 }
-function readLocCsv(): string | undefined {
-  if (!source) return undefined;
+function readLocCsv(source: string): string | undefined {
   if (source.toLowerCase().endsWith('.zip')) {
     const e = readZip(readFileSync(source)).find((x) => /^\/?data\/Loc\.csv$/i.test(x.name));
     return e ? e.get().toString('utf8') : undefined;
@@ -120,17 +127,20 @@ function endingTexts(csv: string): Record<string, string[]> {
   return out;
 }
 
-if (!jobs.length) {
+if (!plans.length) {
   const msg = `Hru Papers, Please jsem nenašel (Steam, appid 239030) – web poběží s vlastními SVG doklady a pixel-art ikonami. Jinou cestu zadej: npm run import-assets -- --steam "D:\\Steam"`;
   if (soft) { console.log(msg); process.exit(0); }
   console.error(msg); process.exit(1);
 }
-if (dry) { console.log(`[dry] zkopíroval bych ${jobs.length} souborů z ${source} do ${out}`); process.exit(0); }
+if (dry) { for (const p of plans) console.log(`[dry] ${p.lang}: zkopíroval bych ${p.jobs.length} souborů z ${p.source} do ${join(out, p.lang)}`); process.exit(0); }
 
 rmSync(out, { recursive: true, force: true });
-mkdirSync(join(out, 'papers'), { recursive: true });
-for (const j of jobs) { mkdirSync(dirname(j.to), { recursive: true }); writeFileSync(j.to, j.read()); }
-const locCsv = readLocCsv();
-if (locCsv) writeFileSync(join(out, 'loc.json'), JSON.stringify({ lang, endings: endingTexts(locCsv) }, null, 1));
+for (const p of plans) {
+  const dest = join(out, p.lang);
+  mkdirSync(join(dest, 'papers'), { recursive: true });
+  for (const j of p.jobs) { mkdirSync(dirname(j.to), { recursive: true }); writeFileSync(j.to, j.read()); }
+  const locCsv = readLocCsv(p.source);
+  if (locCsv) writeFileSync(join(dest, 'loc.json'), JSON.stringify({ lang: p.lang, endings: endingTexts(locCsv) }, null, 1));
+}
 writeFileSync(join(out, 'README.txt'), 'Grafika ze hry Papers, Please (c) Lucas Pope / 3909 LLC, vytažená z TVÉ nainstalované kopie. Jen pro osobní použití, nešířit. Složka je v .gitignore.\n');
-console.log(`Grafika ze hry: ${jobs.length} souborů z ${source} → ${out}`);
+console.log(`Grafika ze hry: ${plans.map((p) => `${p.lang} ${p.jobs.length} souborů`).join(', ')} (${plans[0].source.replace(/[\\/][^\\/]+$/, '')}) → ${out}`);
