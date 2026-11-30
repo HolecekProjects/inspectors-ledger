@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/prehled.webp" alt="Overview of all 31 days at the border in the dark theme" width="860">
+  <img src="docs/screenshots/en/overview.webp" alt="Overview of all 31 days at the border in the dark theme" width="860">
 </p>
 
 <h1 align="center">Papers, Please – day-by-day cheat sheet</h1>
@@ -37,13 +37,13 @@
 | **Czech and English** | The English version lives at `/en/` and matches the game: names, ending texts and graphics (documents, buttons, stamps) come from your game's English localization, custom texts are translated. Language switch in the header, progress is shared. |
 
 <p align="center">
-  <img src="docs/screenshots/den.webp" alt="Cheat sheet for a single day in the light theme" width="860">
+  <img src="docs/screenshots/en/day.webp" alt="Cheat sheet for a single day in the light theme" width="860">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/endingy.webp" alt="Endings overview: ticked and unticked tiles" width="640">
+  <img src="docs/screenshots/en/endings.webp" alt="Endings overview: ticked and unticked tiles" width="640">
   &nbsp;
-  <img src="docs/screenshots/mobil.webp" alt="Endings on mobile" width="190">
+  <img src="docs/screenshots/en/mobile.webp" alt="Endings on mobile" width="190">
 </p>
 
 <sub>Screenshots are from the version without game files (custom SVG documents and pixel-art icons). With the game installed, the original graphics are shown instead.</sub>
