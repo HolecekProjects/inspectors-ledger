@@ -62,7 +62,8 @@ function readZip(buf: Buffer): ZipEntry[] {
 
 // ---- zdroj: argument (složka / zip), nebo nainstalovaná hra, nebo vývojová složka ../gamedata/<jazyk> ----
 type Job = { to: string; read: () => Buffer };
-const isGameImage = (rel: string) => /^(papers\/)?[^/]+\.png$/i.test(rel);
+// Pojistka proti path traversal: žádné `\`, `..` ani dvojtečky (Windows) v názvu položky.
+const isGameImage = (rel: string) => !/[\\:]|(^|\/)\.\.(\/|$)/.test(rel) && /^(papers\/)?[^/]+\.png$/i.test(rel);
 function jobsFromZip(zipPath: string, dest: string): Job[] {
   return readZip(readFileSync(zipPath))
     .map((e) => ({ rel: e.name.replace(/^\/+/, ''), e }))
