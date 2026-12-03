@@ -4,7 +4,7 @@ const tiles = [...document.querySelectorAll<HTMLElement>('#days > li')];
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
 const empty = document.getElementById('empty');
 const count = document.getElementById('count');
-const KEY = 'pp-filter';
+const KEY = 'inspectors-ledger-filter';
 
 function apply() {
   const term = (q?.value ?? '').trim().toLowerCase();

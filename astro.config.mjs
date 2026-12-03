@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 function serviceWorker() {
   let base = '/';
   return {
-    name: 'pp-service-worker',
+    name: 'inspectors-ledger-service-worker',
     hooks: {
       'astro:config:done': ({ config }) => { base = config.base.endsWith('/') ? config.base : config.base + '/'; },
       'astro:build:done': ({ dir }) => {

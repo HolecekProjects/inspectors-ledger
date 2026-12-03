@@ -1,8 +1,8 @@
 @echo off
-rem Spusteni taháku Papers, Please na http://localhost:4321 – dvojklik staci.
+rem Spusteni Inspector's Ledger (tahák pro Papers, Please) na http://localhost:4321 – dvojklik staci.
 rem Zavreni tohoto okna server zastavi.
 chcp 65001 >nul
-title Papers, Please – cheat sheet (localhost:4321)
+title Inspector's Ledger (localhost:4321)
 cd /d "%~dp0"
 set "URL=http://localhost:4321/"
 
