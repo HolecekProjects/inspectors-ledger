@@ -1,13 +1,13 @@
 {
-  "name": "papers-please-cheatsheet",
+  "name": "inspectors-ledger",
   "private": true,
   "type": "module",
-  "version": "1.5.1",
-  "description": "Neoficiální cheat sheet po dnech pro Papers, Please – grafiku a texty bere z vlastní nainstalované hry",
+  "version": "1.6.0",
+  "description": "Inspector's Ledger – neoficiální cheat sheet po dnech pro Papers, Please – grafiku a texty bere z vlastní nainstalované hry",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/HolecekProjects/papers-please.git"
+    "url": "https://github.com/HolecekProjects/inspectors-ledger.git"
   },
   "engines": {
     "node": ">=22.23"

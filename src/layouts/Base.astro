@@ -39,7 +39,12 @@ const switchHref = counterpart(Astro.url.pathname, other);
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={counterpart(Astro.url.pathname, l)} />)}
     <script is:inline>
-      try { var th = localStorage.getItem('pp-theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+      try {
+        var th = localStorage.getItem('inspectors-ledger-theme');
+        var old = localStorage.getItem('pp-theme'); // klíč do verze 1.5.1
+        if (old !== null) { if (th === null) { th = old; localStorage.setItem('inspectors-ledger-theme', old); } localStorage.removeItem('pp-theme'); }
+        if (th) document.documentElement.dataset.theme = th;
+      } catch (e) {}
     </script>
   </head>
   <body>
@@ -70,7 +75,7 @@ const switchHref = counterpart(Astro.url.pathname, other);
         var r = document.documentElement;
         var dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         r.dataset.theme = dark ? 'light' : 'dark';
-        try { localStorage.setItem('pp-theme', r.dataset.theme); } catch (e) {}
+        try { localStorage.setItem('inspectors-ledger-theme', r.dataset.theme); } catch (e) {}
       });
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         addEventListener('load', function () { navigator.serviceWorker.register(base + '/sw.js').catch(function () {}); });

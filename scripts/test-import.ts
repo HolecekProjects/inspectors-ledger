@@ -39,7 +39,7 @@ const zip = makeZip([
   ['/data/Loc.csv', Buffer.from(loc, 'utf8')],
 ]);
 
-const tmp = mkdtempSync(join(tmpdir(), 'pp-import-test-'));
+const tmp = mkdtempSync(join(tmpdir(), 'inspectors-ledger-import-test-'));
 const gameLoc = (lib: string) => join(lib, 'steamapps', 'common', 'PapersPlease', 'PapersPlease_Data', 'StreamingAssets', 'loc');
 let failed = 0;
 const check = (ok: boolean, msg: string) => { console.log(`${ok ? 'OK  ' : 'FAIL'} ${msg}`); if (!ok) failed++; };

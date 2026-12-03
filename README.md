@@ -2,17 +2,18 @@
   <img src="docs/screenshots/en/overview.webp" alt="Overview of all 31 days at the border in the dark theme" width="860">
 </p>
 
-<h1 align="center">Papers, Please – day-by-day cheat sheet</h1>
+<h1 align="center">Inspector's Ledger</h1>
 
 <p align="center">
+  Day-by-day cheat sheet for <em>Papers, Please</em>.<br>
   A cheat sheet for every day of the game: rules, documents, seals, EZIC, tokens, endings and achievements.<br>
   Graphics and texts are taken from <strong>your own</strong> installed copy of the game. One A4 page per day.
 </p>
 
 <p align="center">
-  <a href="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/HolecekProjects/papers-please/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/HolecekProjects/inspectors-ledger/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/HolecekProjects/inspectors-ledger/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license (code only)" src="https://img.shields.io/badge/license-MIT%20(code)-3a2f2a"></a>
-  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.5.1-8e1f2f"></a>
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.6.0-8e1f2f"></a>
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-2d6b3c">
 </p>
 
@@ -50,14 +51,14 @@
 
 ## Quick start (Linux)
 
-> This branch is for **Linux**. For Windows, use the [`windows`](https://github.com/HolecekProjects/papers-please/tree/windows) branch.
+> This branch is for **Linux**. For Windows, use the [`windows`](https://github.com/HolecekProjects/inspectors-ledger/tree/windows) branch.
 
 You need Node.js 22.23+ (e.g. via [nvm](https://github.com/nvm-sh/nvm): `nvm install 24`) and (optionally)
 *Papers, Please* from Steam – both the native Linux version and the one running through Proton work.
 
 ```bash
-git clone -b linux https://github.com/HolecekProjects/papers-please.git
-cd papers-please
+git clone -b linux https://github.com/HolecekProjects/inspectors-ledger.git
+cd inspectors-ledger
 npm install
 npm run dev          # http://localhost:4321
 ```
@@ -128,7 +129,7 @@ The game stores other endings only in encrypted saves, so those are ticked off m
 | `/achievementy` | `/en/achievements` | guide to the 13 achievements, recommended playthroughs, checklist with progress |
 | `/reference` | `/en/reference` | countries and cities, districts, apartments, EZIC and tokens, all documents, sources |
 
-Checklists are saved in `localStorage` (`pp-checklist`), the theme in `pp-theme`.
+Checklists are saved in `localStorage` (`inspectors-ledger-checklist`), the theme in `inspectors-ledger-theme`.
 
 ## Structure
 
@@ -181,6 +182,7 @@ and are not covered by this license – see [NOTICE.md](NOTICE.md).
 <summary><h3>🇨🇿 Čeština</h3></summary>
 
 <p align="center">
+  Cheat sheet po dnech pro <em>Papers, Please</em>.<br>
   Tahák na každý den hry: pravidla, doklady, pečetě, EZIC, tokeny, endingy a achievementy.<br>
   Grafiku a texty si vezme z <strong>tvé vlastní</strong> nainstalované hry. Na jednu stránku A4 na den.
 </p>
@@ -216,14 +218,14 @@ and are not covered by this license – see [NOTICE.md](NOTICE.md).
 
 ## Rychlý start (Linux)
 
-> Tahle větev je pro **Linux**. Pro Windows je větev [`windows`](https://github.com/HolecekProjects/papers-please/tree/windows).
+> Tahle větev je pro **Linux**. Pro Windows je větev [`windows`](https://github.com/HolecekProjects/inspectors-ledger/tree/windows).
 
 Potřebuješ Node.js 22.23+ (např. přes [nvm](https://github.com/nvm-sh/nvm): `nvm install 24`) a (volitelně)
 *Papers, Please* ze Steamu – nativní linuxovou verzi i verzi spouštěnou přes Proton.
 
 ```bash
-git clone -b linux https://github.com/HolecekProjects/papers-please.git
-cd papers-please
+git clone -b linux https://github.com/HolecekProjects/inspectors-ledger.git
+cd inspectors-ledger
 npm install
 npm run dev          # http://localhost:4321
 ```
@@ -294,7 +296,7 @@ Ostatní endingy hra ukládá jen do šifrovaných savů, takže se odškrtávaj
 | `/achievementy` | návod ke 13 achievementům, doporučené průchody, checklist s progresem |
 | `/reference` | země a města, okrsky, byty, EZIC a tokeny, všechny doklady, zdroje |
 
-Checklisty se ukládají do `localStorage` (`pp-checklist`), motiv do `pp-theme`.
+Checklisty se ukládají do `localStorage` (`inspectors-ledger-checklist`), motiv do `inspectors-ledger-theme`.
 
 ## Struktura
 

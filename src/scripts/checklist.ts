@@ -1,5 +1,15 @@
-// Checklist úkolů/tokenů + počítadlo EZIC. Stav: localStorage['pp-checklist'] = { id: true }.
-const KEY = 'pp-checklist';
+// Checklist úkolů/tokenů + počítadlo EZIC. Stav: localStorage['inspectors-ledger-checklist'] = { id: true }.
+const KEY = 'inspectors-ledger-checklist';
+
+// Převod postupu ze starého klíče (do 1.5.1 se projekt jmenoval papers-please).
+try {
+  const old = localStorage.getItem('pp-checklist');
+  if (old !== null) {
+    if (localStorage.getItem(KEY) === null) localStorage.setItem(KEY, old);
+    localStorage.removeItem('pp-checklist');
+  }
+} catch { /* soukromý režim */ }
+
 type State = Record<string, boolean>;
 
 function load(): State {

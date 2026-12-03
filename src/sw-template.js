@@ -1,5 +1,5 @@
 // Service worker – generuje se při buildu (astro.config.mjs). Precache celého webu, cache-first.
-const CACHE = 'pp-__VERSION__';
+const CACHE = 'inspectors-ledger-__VERSION__';
 const URLS = __URLS__;
 
 self.addEventListener('install', (e) => {
@@ -8,7 +8,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pp-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => (k.startsWith('inspectors-ledger-') || k.startsWith('pp-')) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

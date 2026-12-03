@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Spuštění taháku Papers, Please na http://localhost:4321 – ./start.sh (Ctrl+C server zastaví).
+# Spuštění Inspector's Ledger (tahák pro Papers, Please) na http://localhost:4321 – ./start.sh (Ctrl+C server zastaví).
 cd "$(dirname "$0")" || exit 1
 URL="http://localhost:4321/"
 

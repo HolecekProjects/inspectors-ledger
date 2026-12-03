@@ -1,5 +1,9 @@
 # Změny
 
+## 1.6.0
+- **Nový název: Inspector's Ledger.** Repo `HolecekProjects/inspectors-ledger` (staré adresy `papers-please` GitHub přesměruje), balíček `inspectors-ledger`, titulek webu, hlavička, manifest a spouštěč.
+- Klíče v prohlížeči `inspectors-ledger-*` místo `pp-*`; odškrtnutý postup a motiv se ze starých klíčů převedou samy, staré offline cache service worker smaže.
+
 ## 1.5.1
 - Spouštěč bez příkazové řádky: `start.cmd` (Windows, dvojklik) a `start.sh` (Linux) – nainstaluje závislosti, spustí server a otevře prohlížeč.
 
