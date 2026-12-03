@@ -3,6 +3,9 @@
 ## 1.6.0
 - **Nový název: Inspector's Ledger.** Repo `HolecekProjects/inspectors-ledger` (staré adresy `papers-please` GitHub přesměruje), balíček `inspectors-ledger`, titulek webu, hlavička, manifest a spouštěč.
 - Klíče v prohlížeči `inspectors-ledger-*` místo `pp-*`; odškrtnutý postup a motiv se ze starých klíčů převedou samy, staré offline cache service worker smaže.
+- **Nové screenshoty** v README (čeština i angličtina, desktop i mobil) s novým logem; nafocené z verze bez herních souborů, takže na nich není žádná grafika ani text ze hry.
+- `NOTICE.md` má i anglický překlad pro držitele práv.
+- `import-assets` odmítne v ZIPu názvy se zpětným lomítkem, dvojtečkou nebo `..` (pojistka proti zápisu mimo cílovou složku na Windows).
 
 ## 1.5.1
 - Spouštěč bez příkazové řádky: `start.cmd` (Windows, dvojklik) a `start.sh` (Linux) – nainstaluje závislosti, spustí server a otevře prohlížeč.
