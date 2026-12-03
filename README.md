@@ -5,7 +5,7 @@
 <h1 align="center">Inspector's Ledger</h1>
 
 <p align="center">
-  Day-by-day cheat sheet for <em>Papers, Please</em>.<br>
+  A day-by-day cheat sheet for <em>Papers, Please</em>.<br>
   A cheat sheet for every day of the game: rules, documents, seals, EZIC, tokens, endings and achievements.<br>
   Graphics and texts are taken from <strong>your own</strong> installed copy of the game. One A4 page per day.
 </p>
